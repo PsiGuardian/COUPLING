@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-MEMORIA",
-  "milestone": "MEMORIA — Bibliothèque des mondes (candidat partiel)",
+  "workspace": "ARKHE-Workspace-OPTIMISATIO",
+  "milestone": "OPTIMISATIO — Performance client (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.45",
+      "version": "0.0.46",
       "path": "ARKHE"
     },
     "ZETA": {
