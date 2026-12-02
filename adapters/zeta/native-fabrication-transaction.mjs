@@ -82,6 +82,7 @@ export class NativeFabricationTransactions{
   return {a,state};
  }
  async history(){const {a}=await this.#read();return cp(a.records);}
+ async inspect(){const {a}=await this.#read();return cp(a);}
  async commit(session,raw){
   check(!this.#busy,'reentrant admission');this.#busy=true;
   try{

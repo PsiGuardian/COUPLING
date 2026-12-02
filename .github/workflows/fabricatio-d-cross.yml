@@ -15,11 +15,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/ZETA
-          ref: 20218722c2195f179467003964bad5966d2410e8
+          ref: 38c1e74d825bb80c2e277cf3b840e242a50cceb0
           path: ZETA
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/HYDROS
           ref: 3e682337d4d053f28d19c18a6d0ebedceab33036
           path: HYDROS
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 5e67d8bf93a8d74fe6b47b775f317f3f540d7ef4
+          path: MORPHOS
       - run: node --test Coupling/tests/integration/native-fabrication-transaction.test.mjs

@@ -36,6 +36,8 @@
     "./perturbatio": "./adapters/hydros/perturbatio.mjs",
     "./transfiguratio": "./adapters/hydros/transfiguratio.mjs",
     "./fab-c23": "./adapters/zeta/fab-c23-trials.mjs",
-    "./native-fabrication-transaction": "./adapters/zeta/native-fabrication-transaction.mjs"
+    "./native-fabrication-transaction": "./adapters/zeta/native-fabrication-transaction.mjs",
+    "./fabrication-authority-file": "./adapters/zeta/fabrication-authority-file.mjs",
+    "./realisatio": "./adapters/zeta/realisatio.mjs"
   }
 }
