@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import * as h from '../../../HYDROS/index.js';
 import * as m from '../../../MORPHOS/src/index.js';
-import {observeMetabolica,metabolicIntent} from '../../../ZETA/src/metabolica.mjs';
+import {observeMetabolica,metabolicIntent,receiveMetabolicFeedback} from '../../../ZETA/src/metabolica.mjs';
 import {metabolicPacket,intakeWitness} from '../../adapters/zeta/metabolica-observation.mjs';
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
@@ -15,6 +15,9 @@ test('METABOLICA native condensed intake, finite fuel ledger and regional defici
  const previous=world.observe().observation,command={id:'fuel',kind:'transfer-body-material',expectedRevision:0,actor:'agent',from:'reservoir',to:'body',purpose:'intake',phase:'liquid',constituent:1,grams:100,sourceShape:box(.045),targetShape:box(.055)},transition=world.step(command);
  const w=intakeWitness({previous,transition,command,binding,scope:'w',tick:1});assert.equal(w.workCreditedUJ,60000);assert.equal(w.handlingWorkUJ,1000);assert.equal(w.biologicalCreditAuthorized,false);
  const cp=world.nativeState(),after=observeMetabolica(packet()),intent=metabolicIntent(after).intentions[0];assert.equal(intent.kind,'request-distribution');assert.equal(intent.deficitG,25);assert.equal(after.workRemainingUJ,159000);assert.deepEqual(world.nativeState(),cp);
+ const ctx={scope:'w',tick:1,revision:1,previousRevision:0,bindings:[binding]},memory=receiveMetabolicFeedback(null,{version:1,observations:[packet()],intakes:[w]},ctx);
+ assert.deepEqual(memory.receiptIds,['fuel']);assert.equal(memory.intakes[0].workCreditedUJ,60000);assert.equal(memory.intentions[0].deficitG,25);
+ assert.throws(()=>receiveMetabolicFeedback(structuredClone(memory),{version:1,observations:[packet()],intakes:[w]},ctx));
  assert.deepEqual(pw.restore(pw.checkpoint(cp)),cp);assert.deepEqual(pw.audit(cp).constituentG,pw.audit(s).constituentG);
  const bad=structuredClone(transition);bad.receipt.result.energyConversion.workCreditedUJ++;assert.throws(()=>intakeWitness({previous,transition:bad,command,binding,scope:'w',tick:1}));
  console.log('METABOLICA_NATIVE '+JSON.stringify({intakeG:w.grams,creditedUJ:w.workCreditedUJ,regionalDeficitG:intent.deficitG}));

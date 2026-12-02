@@ -6,3 +6,13 @@ test('controller receipt is not a cognitive destination admission; actual work a
  const r=materialLocomotionBatch(input);assert.deepEqual(r.batch.rows[0].position,{x:2.01,z:3});assert.equal(r.batch.rows[0].command.status,'unobserved');assert.equal(r.mechanical[0].actorDebitUJ,3);assert.equal(r.mechanical[0].controllerSample.workUJ,3);assert.equal(r.mechanical[0].displacementM,.01);
  for(const change of [x=>x.barrier=0,x=>x.transition.receipt.result.locomotion[0].workUJ=4,x=>x.bindings[0].bodyId='other',x=>x.transition.status='retry',x=>x.transition.receipt.id='other',x=>x.previous.revision=3]){const x=structuredClone(input);change(x);assert.throws(()=>materialLocomotionBatch(x));}
 });
+
+test('native metabolic charge and motor debit are distinct in MOTUS',()=>{
+ const x=structuredClone(input),before=x.previous,after=x.observation,receipt=x.transition.receipt.result;
+ const e={actorId:'actor',vitalRateUJPerS:200,dueUJ:0,vitalSpentUJ:0,unmetUJ:0,actuationSpentUJ:0},f={...e,dueUJ:2,vitalSpentUJ:2,actuationSpentUJ:3};
+ before.actors[0].metabolism={energy:e};after.actors[0].metabolism={energy:f};after.actors[0].workRemainingUJ=95;
+ receipt.metabolism=[{actorId:'actor',physicalTimeS:.01,requestedVitalUJ:2,vitalWorkUJ:2,unmetVitalUJ:0,actuationWorkUJ:3,remainingWorkUJ:95,ledger:f}];
+ x.transition.observation=after;
+ const r=materialLocomotionBatch(x);assert.equal(r.mechanical[0].actorDebitUJ,5);assert.equal(r.mechanical[0].actuationDebitUJ,3);assert.equal(r.mechanical[0].vitalDebitUJ,2);
+ receipt.metabolism[0].vitalWorkUJ=3;assert.throws(()=>materialLocomotionBatch(x));
+});
