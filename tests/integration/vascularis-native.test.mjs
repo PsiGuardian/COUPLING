@@ -45,3 +45,21 @@ test('PERFUSIO native funded circulation, allocation and METABOLICA read-only pa
  const cognitive=zeta.observeMetabolica(packet);assert.equal(cognitive.workRemainingUJ,packet.workRemainingUJ);assert.equal(cognitive.regions.length,4);assert.deepEqual(world.nativeState(),before);
  assert.equal(world.step(prepared.command).status,'retry');assert.deepEqual(pw.restore(pw.checkpoint(before)),before);
 });
+
+test('REGENERATIO native repair prepare, commit, observation and replay',{skip:!process.env.VAS_HYDROS_ROOT||!process.env.VAS_MORPHOS_ROOT||!process.env.VAS_ZETA_ROOT},async()=>{
+ const h=await load(process.env.VAS_HYDROS_ROOT,'index.js'),m=await load(process.env.VAS_MORPHOS_ROOT,'src/index.js'),zeta=await load(process.env.VAS_ZETA_ROOT,'src/metabolica.mjs');
+ const {metabolicPacket}=await import('../../adapters/zeta/metabolica-observation.mjs');
+ const pw=h.cinematicaPhysicalWorldPort,cfg=structuredClone(createPulsatioFixture(h).genesis);
+ cfg.perfusioPolicy=[{networkId:'ring',regions:['a','b','c','d'].map(bodyId=>({bodyId,initialWorkUJ:bodyId==='a'?10000:0,targetWorkUJ:10000,vitalRateUJPerS:0}))}];
+ cfg.regeneratioPolicy=[{networkId:'ring',regions:['a','b','c','d'].map(bodyId=>({bodyId,initialDamage:bodyId==='a'?100:0,damagePerUnmetUJ:1,damagePerBrokenLink:1000,repairConstituent:0,repairPointsPerG:10,repairUJPerG:20}))}];
+ const api=connectVascularis(h),world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m,{observationVersion:5}),{scope:'reg',state:pw.create(cfg)}),state=world.nativeState();
+ const input={state,networkId:'ring',actorId:'agent',from:'b',to:'a',constituent:0,grams:10,proposal:{sourceShape:{kind:'box',halfM:[.05,.05225,.05]},targetShape:{kind:'box',halfM:[.05,.05275,.05]}},expectedRevision:0,transactionId:'repair'};
+ assert.equal(api.observeRepair(state,'ring').regions[0].damage,100);
+ const a=api.prepareRepair(input);assert.equal(a.receipt.result.repairWorkUJ,200);assert.equal(a.observation.regions[0].damage,0);assert.deepEqual(world.nativeState(),state);
+ assert.throws(()=>api.prepareRepair({...input,grams:11}));assert.deepEqual(world.nativeState(),state);
+ world.step(a.command);assert.deepEqual(world.nativeState(),a.state);assert.equal(world.step(a.command).status,'retry');
+ const packet=metabolicPacket({observation:world.observe().observation,binding:{organismId:'human-1',actorId:'agent',bodyId:'a'},scope:'reg',tick:1,barrier:1,attested:true});
+ assert.equal(packet.metabolism.vascularNetworks[0].regeneration.regions[0].damage,0);
+ assert.equal(zeta.observeMetabolica(packet).workRemainingUJ,packet.workRemainingUJ);
+ assert.deepEqual(pw.restore(pw.checkpoint(a.state)),a.state);
+});
