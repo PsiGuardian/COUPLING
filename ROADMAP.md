@@ -44,3 +44,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État du candidat UNIVERSALIS
 SDK v1 candidat à COUPLING 1.0.0 : [commit e40b711](https://github.com/PsiGuardian/COUPLING/commit/e40b711cd5eb977453abcbaac7c8fa736c14360c), [FABER 6c1eed8](https://github.com/PsiGuardian/COUPLING/commit/6c1eed8dc33450d69ad90b67704ec8eaaa48c506), [CI 1472/1472](https://github.com/PsiGuardian/COUPLING/actions/runs/46852598907), [rapport](contracts/universalis-v1-candidate.md). Huit jobs réussis, 25 tests ciblés, 548 empreintes. Promotion des versions 0.7.0 à 1.0.0 après synchronisation de la composition de référence. Finalisation de la recette FABER complète et intégration des intentions matérielles autonomes à coordonner avec ZETA INTELLIGENTIA/SAPIENTIA et les autorités natives.
+
+### Raccordement INTELLIGENTIA / FABER construction
+[Port agence et liaisons natives](contracts/intelligentia-agency-candidate.md), [CI 1473/1473 et 26/26 ciblés](https://github.com/PsiGuardian/COUPLING/actions/runs/46855738570). Recette ZETA 1.27.0, HYDROS et MORPHOS épinglés ; sauvegarde entre geste confirmé et apprentissage. Les limites de locomotion et de construction depuis matière brute restent ouvertes. Promotion UNIVERSALIS toujours conditionnée à la composition de référence.
