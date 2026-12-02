@@ -555,7 +555,7 @@
     "labs/projection/release-banner.js": "4152bfd468a66db250aa2044fe4c3db2a9f07cda4824162c4f151a7aa79f9105",
     "labs/projection/style.css": "de3c8d14b972a32f162d1ec5bfd9d6cb194b8a2546bde63833dad1897c13899c",
     "lancer.sh": "e6ba77b310a7d0a16e7eb1ed04d675461665288f9f84784ebcb7261bb1e353ab",
-    "tools/lab-server.mjs": "d2440379243c2d3d0e8e30325a2c9325ec0984f0b6e9e94bfa2a8b29777c6f1a",
+    "tools/lab-server.mjs": "4f7d1055540d7ea514204df39823e5f437f797bb8e8d43bcebb47dd23431f108",
     "tools/versions.mjs": "857fc159fc8a7f4b9347f2faba677954dbb373dabbc890b4944f2a10b0243727",
     "workspace.json": "0379f7cefe25e6afb73ddab8a6416d55787a8192c331537771f8190b19a81a51"
   }

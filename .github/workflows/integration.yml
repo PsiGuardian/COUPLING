@@ -183,3 +183,23 @@ jobs:
         env:
           HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_OBSERVATION_ROOT: ${{ github.workspace }}/MORPHOS
+  arkhe-native-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 Coupling/workspace/assemble.py
+      - run: node tools/versions.mjs --check
+      - run: node --test Coupling/tests/integration/arkhe-native-browser.test.mjs
+        env:
+          ARKHE_WORKSPACE_ROOT: ${{ github.workspace }}
+          ARKHE_SCREENSHOTS: ${{ github.workspace }}/arkhe-native-screenshots
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arkhe-native-browser-screenshots
+          path: arkhe-native-screenshots/
+          if-no-files-found: error
