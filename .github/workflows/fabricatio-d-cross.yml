@@ -1,0 +1,25 @@
+name: FABRICATIO D native physical admission
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fabricatio-d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 20218722c2195f179467003964bad5966d2410e8
+          path: ZETA
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 3e682337d4d053f28d19c18a6d0ebedceab33036
+          path: HYDROS
+      - run: node --test Coupling/tests/integration/native-fabrication-transaction.test.mjs

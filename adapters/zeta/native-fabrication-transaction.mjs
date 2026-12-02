@@ -1,0 +1,116 @@
+// FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
+// No promotion of detached FAB-C23 receipts into live physical effects.
+import {createHash} from 'node:crypto';
+const check=(b,m)=>{if(!b)throw Error('FABRICATIO TRANSACTIO: '+m);};
+const cp=structuredClone,nat=x=>Number.isSafeInteger(x)&&x>=0,id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x);
+const order=(a,b)=>a<b?-1:a>b?1:0;
+const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort(order).map(k=>[k,canonical(x[k])])):x;
+const json=x=>JSON.stringify(canonical(x)),eq=(a,b)=>json(a)===json(b),hash=x=>createHash('sha256').update(json(x)).digest('hex');
+const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+function request(x){
+ check(x&&Object.keys(x).sort().join(',')==='expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick'&&id(x.id)&&id(x.scope)&&typeof x.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(x.observer)&&nat(x.tick)&&nat(x.expectedRevision)&&(x.sourceProvenance===null||digest(x.sourceProvenance)),'request');
+ check(x.plan?.id===x.id&&x.plan.expectedRevision===x.expectedRevision&&Array.isArray(x.plan.stages)&&x.plan.stages.length>=1&&x.plan.stages.length<=32,'native plan');
+ check(Array.isArray(x.resources)&&x.resources.length>=1&&x.resources.length<=128&&x.resources.every(y=>id(y?.slotId)&&nat(y.massG)&&Object.keys(y).sort().join(',')==='massG,slotId')&&new Set(x.resources.map(y=>y.slotId)).size===x.resources.length,'resource claims');
+ return {...cp(x),resources:cp(x.resources).sort((a,b)=>order(a.slotId,b.slotId))};
+}
+function authenticate(q,actor,state,observation){
+ check(state.revision===q.expectedRevision&&observation.revision===state.revision&&state.matter.actors.some(a=>a.id===actor),'revision or actor binding');
+ const claims=new Map(q.resources.map(x=>[x.slotId,x])),slots=new Map(observation.slots.map(x=>[x.slotId,x]));
+ for(const [k,x] of claims){
+  const s=slots.get(k);check(s&&s.massG===x.massG&&s.massG>0&&s.representation!=='reserved-bond-deposit'&&s.anatomicalOwnerActorId===null&&s.heldBy.length===0,'stock unavailable or reserved: '+k);
+ }
+ const bodies=new Map(observation.slots.filter(x=>x.body).map(x=>[x.body.id,x]));
+ const live=new Set([...claims.keys()].filter(k=>slots.get(k).body!==null)),created=new Set(),grips=new Map();
+ const used=new Set();
+ const useBody=k=>{check(id(k)&&live.has(k),'undeclared or unmapped workpiece '+k);if(claims.has(k))used.add(k);};
+ const useGrip=(group,body)=>check(grips.get(group)===body,'grip not established in transaction');
+ check(q.plan.budgets?.length===1&&q.plan.budgets[0].actorId===actor&&nat(q.plan.budgets[0].maxWorkUJ),'single actor budget');
+ for(const stage of q.plan.stages){
+  const c=stage.command;check(c?.actor===actor,'foreign stage actor');
+  switch(c.kind){
+   case 'materialize-solid-stock':
+    check(claims.has(c.slotId)&&!live.has(c.slotId)&&slots.get(c.slotId).body===null,'materialization stock');used.add(c.slotId);live.add(c.slotId);break;
+   case 'funded-constrain':
+    useBody(c.body);check(id(c.group)&&!grips.has(c.group)&&!state.mechanics.grips.some(g=>g.group===c.group),'fresh grip');
+    if(c.manipulatorBody!==undefined)check(bodies.get(c.manipulatorBody)?.anatomicalOwnerActorId===actor,'foreign manipulator');
+    grips.set(c.group,c.body);break;
+   case 'cut-solid-body':
+    useBody(c.bodyId);useBody(c.toolBodyId);useGrip(c.gripGroup,c.toolBodyId);
+    check(id(c.newBodyId)&&!slots.has(c.newBodyId)&&!created.has(c.newBodyId),'fresh cut output');created.add(c.newBodyId);live.add(c.newBodyId);break;
+   case 'funded-attach-joint':
+    useBody(c.a);useBody(c.b);useBody(c.connectorBodyId);useGrip(c.gripGroup,c.connectorBodyId);break;
+   case 'release-constraint':
+    check(grips.has(c.group),'undeclared grip release');grips.delete(c.group);break;
+   default:check(false,'unsupported fabrication stage '+c.kind);
+  }
+ }
+ check(used.size===claims.size,'unused resource claim');
+}
+export class NativeFabricationTransactions{
+ #p;#f;#authority;#bind;#authorize;#source;#pin;#busy=false;
+ constructor({hydros,authority,bindActor,authorize,sourceHistory=null,pin}){
+  check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
+  check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
+  this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;
+ }
+ #validateRecord(r){
+  const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
+  const q=request(e.request);check(eq(q,e.request),'canonical request');
+  const s=this.#p.restore(cp(e.before));authenticate(q,e.actor,s,this.#f.observe(s));
+  if(e.status==='committed'){
+   const candidate=this.#f.prepare(s,cp(q.plan));check(candidate.committed===false&&eq(candidate,e.prepared),'native replay mismatch');
+  }else{
+   check(e.status==='refused'&&e.prepared===null&&typeof e.reason==='string','refusal');
+   let reason=null;try{this.#f.prepare(s,cp(q.plan));}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
+   check(reason===e.reason,'refusal replay mismatch');
+  }
+  return e;
+ }
+ async #read(){
+  const a=await this.#authority.load();check(a?.version===1&&id(a.scope)&&Array.isArray(a.records),'authority record');
+  const state=this.#p.restore(cp(a.checkpoint));check(eq(this.#p.checkpoint(state),a.checkpoint),'native checkpoint');
+  const ids=new Set();
+  for(const r of a.records){
+   const e=this.#validateRecord(r);check(e.request.scope===a.scope&&!ids.has(e.request.id)&&e.request.expectedRevision<=state.revision,'record scope or order');ids.add(e.request.id);
+   if(e.status==='committed'){
+    check(e.prepared.finalRevision<=state.revision,'receipt revision');
+    for(const stage of e.prepared.receipt.stages){const n=state.journal.find(x=>x.id===stage.command.id);check(n&&eq(n.receipt,stage.receipt)&&eq(JSON.parse(n.command),stage.command),'receipt missing from authority');}
+   }
+  }
+  return {a,state};
+ }
+ async history(){const {a}=await this.#read();return cp(a.records);}
+ async commit(session,raw){
+  check(!this.#busy,'reentrant admission');this.#busy=true;
+  try{
+   const q=request(raw),v=session.publicView();check(v.tick===q.tick&&v.individuals.some(a=>a.id===q.observer),'stale or absent observer');
+   const {a,state}=await this.#read();check(a.scope===q.scope,'scope mismatch');
+   const old=a.records.find(r=>r.evidence.request.id===q.id);
+   if(old){check(eq(old.evidence.request,q),'id conflict');return this.#result(old);}
+   if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
+   const actor=await this.#bind(q.observer,q.tick,q.scope);check(id(actor),'actor binding');
+   const observation=this.#f.observe(state);authenticate(q,actor,state,observation);
+   let source=null;
+   if(q.sourceProvenance!==null){
+    check(this.#source!==null,'source history unavailable');
+    const history=await this.#source();const r=history.records.find(x=>x.provenance===q.sourceProvenance);
+    check(r&&r.feedback.observer===q.observer&&r.feedback.tick<=q.tick,'unrelated source trial');source=r.provenance;
+   }
+   check(await this.#authorize({request:cp(q),actor,resources:cp(observation.slots.filter(x=>q.resources.some(y=>y.slotId===x.slotId))),source})===true,'unauthorized or unobserved');
+   let prepared=null,reason=null;
+   try{prepared=this.#f.prepare(state,cp(q.plan));}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
+   if(prepared)check(prepared.committed===false&&prepared.expectedRevision===state.revision&&prepared.finalRevision>state.revision,'native preparation');
+   const e={version:1,pin:this.#pin,request:q,actor,before:cp(a.checkpoint),status:prepared?'committed':'refused',prepared,reason};
+   const record={evidence:e,provenance:hash(e)};this.#validateRecord(record);
+   const next={version:1,scope:a.scope,checkpoint:prepared?cp(prepared.checkpoint):cp(a.checkpoint),records:[...a.records,record]};
+   check(session.publicView().tick===q.tick,'barrier changed');
+   // The supplied authority is the single durable world store; compare-and-swap
+   // publishes checkpoint and receipts together. No second inventory is held here.
+   const ok=await this.#authority.compareAndSwap(hash(a),cp(next));check(typeof ok==='boolean','CAS result');
+   if(!ok)return {id:q.id,status:'publication-conflict'};
+   return this.#result(record);
+  }finally{this.#busy=false;}
+ }
+ #result(r){const e=r.evidence;return {id:e.request.id,status:e.status,provenance:r.provenance,sourceProvenance:e.request.sourceProvenance,reason:e.reason,receipt:cp(e.prepared?.receipt??null),observation:cp(e.prepared?.observation??null),delta:cp(e.prepared?.delta??null)};}
+}
+export const nativeFabricationAuthorityDigest=hash;
