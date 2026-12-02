@@ -347,3 +347,32 @@ jobs:
           path: ZETA
           persist-credentials: false
       - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/integration/intentio-native.test.mjs
+  actio-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: ed9302db626971f9b1c95383298dddbf13928bd3
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 28cf77a11179399c8c6833efb55d1843abe2cef7
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 45a181e9c2c3e2eaa316252f777db8ab50ffc934
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/actio-native.test.mjs
