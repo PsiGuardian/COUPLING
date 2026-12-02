@@ -162,6 +162,7 @@
     "Coupling/adapters/fabrication/src/fixture.js": "b3e838d4d8f8b4ab9b31cbc31473c4dd60d6a55599a854e2071661f0bc24369d",
     "Coupling/adapters/fabrication/src/native-cut.js": "9b07406b1481cf0a02541f03bb49f4efd048033acae6eedb9bad8fa2e163f425",
     "Coupling/adapters/fabrication/tests/integration.test.js": "ca0960202eed33f762fa26c4e11d6f9fe29e91f2d13455c90261622c93fd5454",
+    "Coupling/adapters/hydros/anatomy-admission.mjs": "b055d400c4560e05ee06c1199e2472db0fa4e0a8e8ba3d2001fb469ac810222e",
     "Coupling/adapters/hydros/corpus-movement.js": "883225cd5a77fb0b9120aebd0947c3ea94afb6069fe5175a8909c117c68dad84",
     "Coupling/adapters/hydros/dominium-inventory.js": "67d287eefa0d60f6447f19f65a93b477f78b13b8e9b6e937c6253283778992dd",
     "Coupling/adapters/hydros/dominium-movement.js": "0b214fc1ac3086cde17b214868d7ca43b8d0c8d26ca723316a2e7a195dbb9960",

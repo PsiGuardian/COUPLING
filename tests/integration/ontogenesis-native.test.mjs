@@ -1,0 +1,20 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+import {connectAnatomyAdmission} from '../../adapters/hydros/anatomy-admission.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
+test('ONT-C01 wolf reference four branches: native stock admission, refusal, replay and release preserving material',async()=>{
+ const h=await load(process.env.ONT_HYDROS_ROOT,'index.js'),m=await load(process.env.ONT_MORPHOS_ROOT,'src/index.js'),reg=new h.HydrosMaterials();
+ reg.registerSubstance({id:'solid',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const z=[0,0,0],points=[['trunk',[0,.5,0]],['limb-a',[.1,.5,0]],['limb-b',[-.1,.5,0]],['limb-c',[0,.5,.1]],['limb-d',[0,.5,-.1]]];
+ const cfg={matter:{registry:reg.snapshot(),materials:[{ref:{id:'solid',revision:1},latentUJPerG:null}],slots:points.map(([id,positionM])=>({id,kind:'bulk',positionM,grams:[[2000,0,0]],porosity:0,areaM2:1,capacityM3:1})),actors:[{id:'one',positionM:[0,.5,0],reachM:3,forceN:100,gripN:100,gripFriction:.5,torqueNm:10,workUJ:1e8}],heatUJ:1e9,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[],supports:[],actorBindings:[],actorSegments:[]};
+ const pw=h.cinematicaPhysicalWorldPort,state=pw.create(cfg),saved=structuredClone(state),graph=m.anatomicalCirculation('wolf'),regions=['body','leg0','leg1','leg2','leg3'];
+ const reference={graph,actorId:'one',primaryRegionId:'body',segments:regions.map((regionId,i)=>({regionId,attachmentId:regionId,stockId:points[i][0],solidVolumeM3:.001,shapeKind:'box',aspect:[1,1,1]})),joints:regions.slice(1).map((regionId,i)=>({id:'j'+i,fromRegionId:'body',toRegionId:regionId,maxGapM:.01,maxForceN:100,maxTorqueNm:10}))};
+ const api=connectAnatomyAdmission(h,m),input={worldId:'ont',state,expectedRevision:0,transactionId:'admit',reference};
+ const bad=structuredClone(reference);bad.segments[0].solidVolumeM3=.002;assert.throws(()=>api.prepare({...input,reference:bad}),/volume mismatch/);assert.deepEqual(state,saved);
+ const p=api.prepare(input);assert.equal(p.status,'prepared-not-published');assert.equal(p.anatomy.bodies.length,5);assert.equal(p.anatomy.joints.length,4);assert.equal(p.state.locomotion,undefined);assert.deepEqual(state,saved);
+ const bridge=connectPhysicalObservation(h,m,{observationVersion:5}),world=new CoupledPhysicalObservationWorld(bridge,{scope:'ont',state}),out=world.step(p.command);assert.deepEqual(world.nativeState(),p.state);assert.deepEqual(out.receipt,p.receipt);assert.equal(world.step(p.command).status,'retry');assert.deepEqual(pw.restore(pw.checkpoint(p.state)),p.state);
+ assert.throws(()=>world.step({id:'premature-release',kind:'release-anatomy',expectedRevision:1,actor:'one'}));assert.deepEqual(world.nativeState(),p.state);
+ for(const j of p.proposal.joints)world.step({id:'detach-'+j.id,kind:'detach-joint',expectedRevision:world.nativeState().revision,actor:'one',jointId:j.id});
+ const before=world.nativeState();world.step({id:'release',kind:'release-anatomy',expectedRevision:before.revision,actor:'one'});assert.deepEqual(world.nativeState().mechanics.bodies,before.mechanics.bodies);assert.deepEqual(pw.audit(world.nativeState()).constituentG,[10000]);assert.deepEqual(pw.restore(pw.checkpoint(world.nativeState())),world.nativeState());
+});

@@ -1,0 +1,31 @@
+name: ONTOGENESIS C01 native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  admission:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 9c494a651df7a52bf7d0c00fca4bce22085482a8
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 1fb9bc8b96c6a7acd61f656bfaa533965aaa5360
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test MORPHOS/tests/ontogenesis.test.js Coupling/tests/integration/ontogenesis-native.test.mjs
+        env:
+          ONT_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          ONT_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
