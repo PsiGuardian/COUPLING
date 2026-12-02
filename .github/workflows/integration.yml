@@ -492,3 +492,20 @@ jobs:
           path: MORPHOS
           persist-credentials: false
       - run: node --test Coupling/tests/configuratio-mechanics.test.mjs Coupling/tests/integration/configuratio-native.test.mjs
+  constructio-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 22ce9941f6204336d72cd3e75515f32812a20b97
+          path: ZETA
+          persist-credentials: false
+      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/integration/constructio-native.test.mjs

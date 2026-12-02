@@ -10,10 +10,10 @@ function measured(measure,objective,input){
  return amount?.sigma===0&&amount.value===input.action.amount&&metric&&Number.isFinite(metric.value)&&Number.isFinite(metric.sigma)&&metric.sigma>=0?signals:null;
 }
 export class FabricatioDriver{
- #r;#s;#t;#read;#bind;#measure;#busy=false;
- constructor(runtime,session,transport,{readLocal,bind,measure}){
+ #r;#s;#t;#read;#bind;#measure;#construction;#busy=false;
+ constructor(runtime,session,transport,{readLocal,bind,measure,construction=null}){
   check(typeof runtime?.advance==='function'&&typeof session?.fabricatioRound==='function'&&typeof session.advanceFabricatio==='function'&&typeof transport?.round==='function'&&[readLocal,bind,measure].every(x=>typeof x==='function'));
-  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;
+  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function');this.#construction=construction;
  }
  async cycle(){
   check(!this.#busy);this.#busy=true;const r=this.#r,s=this.#s,t=this.#t,report={settlements:[],dispatches:[]};
@@ -36,10 +36,12 @@ export class FabricatioDriver{
     });
    }
    const frame=await r.advance(()=>{
-    const social=t.round(s,this.#read),cp=t.checkpoint();check(social.tick===before.tick&&cp.lastRound===before.tick);
-    return {social,agreements:cp.rows,round:s.fabricatioRound(this.#read,cp.rows)};
+    const combined=this.#construction?.round(s,this.#read),social=combined?.material??t.round(s,this.#read),cp=t.checkpoint();check(social.tick===before.tick&&cp.lastRound===before.tick);
+    const reserved=new Set(combined?.reserved??[]);
+    const local=input=>reserved.has(input.observer)?null:this.#read(input);
+    return {social,mechanical:combined?.mechanical??null,reserved:[...reserved],agreements:cp.rows,round:s.fabricatioRound(local,cp.rows)};
    });
-   report.social=copy(frame.social);report.decisions=copy(frame.round.decisions);
+   report.social=copy(frame.social);report.decisions=copy(frame.round.decisions);if(this.#construction){report.mechanical=copy(frame.mechanical);report.reserved=copy(frame.reserved);check(!report.decisions.some(d=>frame.reserved.includes(d.observer)&&d.intent));}
    for(const d of frame.round.decisions){
     const p=d.intent;if(!d.objective||!p||p.kind!=='material'||p.dispatch!=='proposed'||p.tick!==before.tick||d.vitalPriority)continue;
     let result;
