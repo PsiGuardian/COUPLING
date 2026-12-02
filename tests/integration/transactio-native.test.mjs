@@ -1,6 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+import {DurablePhysicalWorld} from '../../src/durable-physical-world.mjs';
 import {materialProvider} from '../../adapters/transactio/material-provider.mjs';
 import {canonicalIntent} from '../../src/intent-ledger.mjs';
 import {DurableIntentLedger} from '../../src/transactio.mjs';import {ProviderRegistry,persistentRef} from '../../src/contractus-registry.mjs';
@@ -10,7 +11,8 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  const reg=new h.HydrosMaterials();reg.registerSubstance({id:'soil',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
  const slot=(id,kind,positionM,grams)=>({id,kind,positionM,grams:[[grams,0,0]],porosity:.3,areaM2:1,capacityM3:1});
  const initial=h.physicalWorldPort.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'soil',revision:1},latentUJPerG:null}],slots:[slot('soil','bed',[-1,0,0],10000),slot('mix','bulk',[0,0,0],0)],actors:[{id:'agent',positionM:[0,0,0],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[],supports:[]});
- const world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m),{scope:'world:transactio',state:initial});
+ const bridge=connectPhysicalObservation(h,m);let physicalSnapshot={version:1,entries:[]};const physicalStore={load:()=>structuredClone(physicalSnapshot),commit:s=>{physicalSnapshot=structuredClone(s);}};
+ let world=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio',initialState:initial});
  const actor=persistentRef('zeta','human','world:human:1'),target=persistentRef('hydros','slot','soil');
  const p=materialProvider({provider:'hydros',world,currentTick:()=>1,actorBinding:r=>r.key===actor.key?'agent':null});
  const registry=new ProviderRegistry();registry.register('hydros',[p.offer]);let calls=0;
@@ -25,4 +27,16 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  assert.equal(world.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  const reopened=await DurableIntentLedger.open(store,deps);assert.deepEqual(await reopened.submit(intent),result);assert.equal(calls,1);
  assert.equal((await reopened.submit({...intent,id:'stale'})).reason,'revision-conflict');assert.equal(world.nativeState().revision,1);
+ // Inject a lost acknowledgement after a real, durably checkpointed native mutation.
+ const second={...intent,id:'excavate2',parameters:{expectedRevision:1,operation}};
+ let saves=0;const failing={load:store.load,commit:s=>{if(++saves===2)throw Error('lost acknowledgement');store.commit(s);}};
+ const interrupted=await DurableIntentLedger.open(failing,deps);await assert.rejects(interrupted.submit(second));assert.equal(world.nativeState().revision,2);
+ const recoveredWorld=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio'});
+ const recoveredProvider=materialProvider({provider:'hydros',world:recoveredWorld,currentTick:()=>2,actorBinding:r=>r.key===actor.key?'agent':null});
+ const recovery=await DurableIntentLedger.open(store,deps);
+ assert.equal((await recovery.submit(second)).status,'uncertain');const confirmed=await recovery.reconcile(second.id,recoveredProvider.reconcile);
+ assert.equal(confirmed.data.nativeReceipt.revision,2);assert.equal(recoveredWorld.nativeState().revision,2);assert.equal(calls,3);
+ assert.deepEqual(await recovery.submit(second),confirmed);assert.equal(calls,3);
+ assert.equal(recoveredWorld.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
+ assert.throws(()=>new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'foreign'}));
 });

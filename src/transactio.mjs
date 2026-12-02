@@ -40,5 +40,16 @@ export class DurableIntentLedger{
   await this.#commit(terminal);if(receipt!==null)this.#receipts.add(receipt);
   return copy(result);
  });}
+ // Recovery is read-only at the provider boundary. No executor call and no inference from absence.
+ reconcile(id,lookup){return this.#serial(async()=>{
+  check(!this.#broken&&typeof lookup==='function');const row=this.#rows.get(id);check(row);
+  if(row.state==='terminal'&&row.result.status!=='uncertain')return copy(row.result);
+  const witness=await lookup(copy(row.intent));
+  if(witness===null)return {intentId:id,status:'uncertain',reason:'recovery-required'};
+  const result=resultOK(row.intent,witness);check(result.status==='confirmed');
+  const key=JSON.stringify([result.provider,result.receiptId]);check(!this.#receipts.has(key));
+  const terminal=new Map(this.#rows);terminal.set(id,{intent:row.intent,state:'terminal',result});
+  await this.#commit(terminal);this.#receipts.add(key);return copy(result);
+ });}
  inspect(id){return this.#serial(()=>{check(!this.#broken);return copy(this.#rows.get(id)??null);});}
 }

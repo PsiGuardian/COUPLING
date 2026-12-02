@@ -1,3 +1,4 @@
+import {canonicalIntent} from '../../src/intent-ledger.mjs';
 // Explicit adapter to HYDROS native material transfers; no local material or object state.
 import {persistentRef,normalizeIntent} from '../../src/contractus-registry.mjs';
 const check=b=>{if(!b)throw Error('TRANSACTIO material adapter');};
@@ -11,6 +12,16 @@ export function materialProvider({provider,world,currentTick,actorBinding}){
  return {
   offer,
   resolve(r){check(r.provider===provider&&r.kind==='slot');return exists(world.nativeState(),r.key)?persistentRef(provider,'slot',r.key):null;},
+  reconcile(raw){
+   const i=canonicalIntent(raw),tick=currentTick(),p=i.parameters,op=p?.operation;
+   check(nat(tick)&&tick>=i.tick&&i.target.provider===provider&&i.target.kind==='slot'&&i.target.generation===0&&JSON.stringify(i.capability)===JSON.stringify(offer)&&p&&nat(p.expectedRevision)&&op&&kinds.has(op.kind)&&op.from===i.target.key);
+   const actor=actorBinding(i.actor);check(typeof actor==='string'&&op.actor===actor);
+   const state=world.nativeState(),entry=state.journal.find(e=>e.id===i.id);
+   if(!entry)return null;
+   const command={id:i.id,kind:'matter',expectedRevision:p.expectedRevision,operation:op};
+   check(entry.command===JSON.stringify(command)&&entry.receipt?.id===i.id&&entry.receipt.kind==='matter'&&entry.receipt.revision===p.expectedRevision+1);
+   return {intentId:i.id,provider,tick,status:'confirmed',receiptId:i.id,data:{nativeReceipt:entry.receipt}};
+  },
   execute(raw){
    const i=normalizeIntent(raw),tick=currentTick();check(nat(tick)&&tick>=i.tick&&i.target.provider===provider&&i.target.kind==='slot'&&JSON.stringify(i.capability)===JSON.stringify(offer));
    const refused=reason=>({intentId:i.id,provider,tick,status:'refused',reason});
