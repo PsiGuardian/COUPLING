@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/HYDROS
-          ref: a701b57dac165ca23a6b9a85d5e5bd7e948b87db
+          ref: a184dc7223f4cf9f1929e08755b7407aa0994415
           path: HYDROS
           persist-credentials: false
       - uses: actions/checkout@v4

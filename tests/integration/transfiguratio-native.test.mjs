@@ -27,3 +27,22 @@ test('TRANSFIGURATIO: native subdivision and fusion through coupled projection, 
  assert.ok(!b.anatomy.bodyIds.includes('child-1'));world.step(b.command,{includeContacts:false});assert.deepEqual(world.nativeState(),b.state);
  assert.deepEqual(b.state.mechanics.bodies,s.mechanics.bodies);assert.deepEqual(pw.restore(pw.checkpoint(b.state)),b.state);
 });
+
+function vascularFixture(h,pw){
+ const cfg=structuredClone(fixture(h,pw).genesis),reg=h.HydrosMaterials.restore(cfg.matter.registry);
+ reg.registerSubstance({id:'water',revision:1,properties:{density:{value:1000,status:'estimated',source:'synthetic'}},provenance:{kind:'test',source:'synthetic'}});
+ cfg.matter.registry=reg.snapshot();cfg.matter.materials.push({ref:{id:'water',revision:1},latentUJPerG:null});cfg.matter.gravityMps2=0;
+ cfg.matter.slots=cfg.matter.slots.map(x=>({...x,grams:x.id==='b'?[[15626,0,0],[0,7812,0]]:x.id==='c'?[[19250,0,0],[0,6000,0]]:[[31250,0,0],[0,0,0]]}));
+ cfg.vascularPolicy=[{id:'blood',actorId:'agent',constituent:1,compartments:['b','c'].map(bodyId=>({bodyId,role:'tissue',referenceG:0,referencePressurePa:0,stiffnessPaPerG:1,minG:0,maxG:20000})),edges:[{id:'bc',a:'b',b:'c',conductanceGPerPaS:.1,maxRateGps:100}]}];
+ return joints(pw,pw.create(cfg));
+}
+
+test('TRANSFIGURATIO: passive vascular compartment split/fusion through native projection',{skip:!process.env.VAS_HYDROS_ROOT||!process.env.VAS_MORPHOS_ROOT},async()=>{
+ const h=await load(process.env.VAS_HYDROS_ROOT,'index.js'),m=await load(process.env.VAS_MORPHOS_ROOT,'src/index.js'),pw=h.cinematicaPhysicalWorldPort;
+ const s=vascularFixture(h,pw),world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m,{observationVersion:5}),{scope:'trf-vas',state:s}),api=connectTransfiguratio(h,m);
+ const a=api.prepareSplit({worldId:'trf-vas',state:s,expectedRevision:s.revision,transactionId:'split',actorId:'agent',bodyId:'b',newBodyId:'child-1',seamJointId:'seam-1',axis:0,vascularPartition:{networkId:'blood',seamEdgeId:'seam-flow',childEdgeIds:['bc'],conductanceGPerPaS:.1,maxRateGps:100}});
+ assert.deepEqual(world.nativeState(),s);world.step(a.command,{includeContacts:false});assert.deepEqual(world.nativeState(),a.state);
+ const network=world.observe().observation.actors[0].metabolism.vascularNetworks[0];assert.equal(network.compartments.length,3);assert.ok(network.compartments.some(c=>c.bodyId==='child-1'));
+ const b=api.prepareMerge({worldId:'trf-vas',state:a.state,expectedRevision:a.state.revision,transactionId:'merge',actorId:'agent',bodyId:'b',otherBodyId:'child-1',seamJointId:'seam-1'});
+ world.step(b.command,{includeContacts:false});assert.deepEqual(world.nativeState(),b.state);assert.deepEqual(h.vascularisPort.observe(b.state,'blood'),h.vascularisPort.observe(s,'blood'));assert.deepEqual(pw.restore(pw.checkpoint(b.state)),b.state);
+});
