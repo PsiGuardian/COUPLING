@@ -4,3 +4,6 @@ Optimisation du graphe CAUSALITAS : regroupement temporel et parcours topologiqu
 
 ## Native performance instrumentation
 The metered port wraps actual native step calls, counts invocations and exceptions and reports measured wall time only as diagnostics. A missing or throwing timing source does not affect command admission or mask a native result. The native TEMPORIS recipe compares budgeted/instrumented ZETA and HYDROS with an uninstrumented run at the same time barrier. A rejected over-budget request leaves both native checkpoints unchanged. A 10000-event same-time dependency chain stresses the graph without recursion. These are operation budgets, not hard CPU or memory limits.
+
+## CPU parallel read adapter
+Node worker_threads adapter partitions an ordered batch of spatial queries into contiguous ranges. Each worker builds its own index over a detached immutable snapshot; the host combines results in original query order, never in completion order. Any worker failure rejects the batch; no partial physical state is published. Maximum 8 workers and 100000 points, with duplicated index memory per worker. The single-thread mode is the exact reference. Parallelism is limited to pure reads, not concurrent native solver steps; worker startup and memory costs may outweigh gains. No claimed speedup without measurement.
