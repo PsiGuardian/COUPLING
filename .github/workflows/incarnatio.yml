@@ -1,0 +1,38 @@
+name: INCARNATIO native candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 4379128c799e3e9b2002aaafb578ed5e31eca82c
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 4c97d26d17bff761abe0fd9e9e5e39d17095e987
+          path: MORPHOS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 477cb706c6d5c3b2033873a29ec73870377330e8
+          path: ZETA
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/incarnatio-native.test.mjs
+        env:
+          INC_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          INC_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+          INC_ZETA_ROOT: ${{ github.workspace }}/ZETA
