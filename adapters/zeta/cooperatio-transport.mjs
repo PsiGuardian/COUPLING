@@ -5,7 +5,7 @@ const op=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x);
 const actor=x=>typeof x==='string'?x.match(/^([A-Za-z0-9][A-Za-z0-9_.:-]{0,95}):human:([1-9][0-9]*)$/):null;
 const num=x=>Number(actor(x)?.[2]);
 const cmp=(a,b)=>a<b?-1:a>b?1:0;
-const copy=structuredClone;
+const copy=x=>structuredClone(x);
 const exact=(x,keys)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sort().join('|')===[...keys].sort().join('|');
 const lifespan=8,maxRows=4096;
 function request(r){
