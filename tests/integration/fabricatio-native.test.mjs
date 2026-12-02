@@ -74,3 +74,33 @@ test('FABRICATIO controlled native mixture: unified agenda, two contributors, co
  const cp=s.checkpoint(),u=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),transport.sensor(base));assert.deepEqual(u.checkpoint(),cp);
  console.log('FABRICATIO_NATIVE '+JSON.stringify({sourceG:mass('water'),intermediateG:mass('cache'),depositG:mass('store'),depositConstituents:deposit.grams,revision:state.revision}));
 });
+
+import {ZetaEngine} from '../../../ZETA/src/index.js';
+import {EventMemory} from '../../../ZETA/src/perceptio-events.mjs';
+test('FABRICATIO native route port: collective subject, current observation, native displacement and exact continuation',()=>{
+ const np=h.naturaPort,port={version:h.HYDROS_PORT_VERSION,implementationVersion:h.HYDROS_VERSION,SOLIDS:h.SOLIDS,DESIGN_SPACE:h.DESIGN_SPACE,PROBE_HEAT_J:h.PROBE_HEAT_J,REFERENCE_FLUID:h.REFERENCE_FLUID,normalizeDesign:h.normalizeDesign,designId:h.designId,designInputs:h.designInputs,evaluateDesign:h.evaluateDesign,probeFluid:h.probeFluid,validateFluid:h.validateFluid,createMatter:x=>new h.HydrosMatter(x),restoreMatter:(x,s)=>h.HydrosMatter.restore(x,s),metabolism:h.metabolicPort,biosphere:h.biospherePort,natura:np,wildlife:h.wildlifePort,portableFood:h.portableFoodPort,edibleTissue:h.edibleTissuePort,kinesis:h.kinesisPort};
+ let moved=0,blocked=0,submitted=0;
+ for(const seed of [27,91]){
+  const cfg={biology:'vita-v1',fauna:'fauna-v1',physiology:'physiologia-v1',metabolism:'metabolismos-v1',biosphere:'biosphera-v1',natura:'natura-v2',seed,width:3,height:3,initialPopulation:40,maxPopulation:80,maxTicks:256},worldId='fabricatio-route:'+seed;
+  const e=new ZetaEngine(cfg,{physicsPort:port});for(const a of e.state.agents){a.energy=90;a.vita.hydration=95;a.vita.satiety=95;a.vita.rest=95;}
+  const restored=ZetaEngine.restore(e.snapshot(),{physicsPort:port});
+  for(let n=0;n<4;n++){
+   const tick=e.state.tick,histories=[],materialRoutes=[],positions=new Map();
+   for(const a of e.state.agents){
+    const from=a.natura.position,position=[[1,0],[-1,0],[0,1],[0,-1]].map(([x,z])=>({x:from.x+x,z:from.z+z})).find(p=>np.path(e.config,from,p,1.8).accepted);if(!position)continue;
+    const peer=e.state.agents.find(b=>b.id!==a.id);if(!peer)continue;
+    const observer=worldId+':human:'+a.id,subject='local-marker',m=new EventMemory(observer,()=>true),event={id:'pos:'+tick,observer,subject,kind:'site-position:natura-world',tick,signals:[signal('x','m',position.x),signal('z','m',position.z)]};
+    m.ingest(event);histories.push(m.snapshot());materialRoutes.push({observer,subject:'intentio:'+tick+':'+a.id+':'+peer.id,target:subject,eventId:event.id});positions.set(observer,{from,position,age:a.age});submitted++;
+   }
+   const input={worldId,histories,materialRoutes},before=e.snapshot(),bad=structuredClone(input);
+   if(bad.materialRoutes.length){bad.materialRoutes[0].eventId='absent';assert.throws(()=>e.stepWithExperiments(bad));assert.deepEqual(e.snapshot(),before);}
+   const result=e.stepWithExperiments(input);assert.deepEqual(result,restored.stepWithExperiments(input));assert.deepEqual(e.snapshot(),restored.snapshot());
+   for(const r of result.materialRoutes??[]){
+    const p=positions.get(r.observer);assert.ok(r.subject.startsWith('intentio:'));assert.deepEqual(r.from,p.from);assert.deepEqual(r.to,np.move(e.config,p.from,p.position,1.8*Math.min(1,.4+.6*(p.age+1)/18)));
+    if(r.status==='moved'){moved++;assert.ok(r.distanceM>0&&r.distanceM<=1.80000001);assert.ok(np.path(e.config,r.from,r.to,1.8).accepted);}else blocked++;
+   }
+   assert.ok(e.assertInvariants());
+  }
+ }
+ assert.ok(moved>0);console.log('FABRICATIO_NATIVE_ROUTES '+JSON.stringify({seeds:[27,91],submitted,moved,blocked}));
+});
