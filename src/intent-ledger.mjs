@@ -28,8 +28,9 @@ export class IntentLedger {
   const provider=selection.descriptor.provider;if(intent.target.provider!==provider)return refused('target-provider-mismatch');
   for(const reference of [intent.actor,intent.target]){const r=await resolveReference(reference,this.#resolvers);if(r.status!=='resolved')return refused(r.reason);}
   const execute=this.#executors.get(provider);if(typeof execute!=='function')return refused('executor-unavailable');
-  const result=validateResult(intent,selection,await execute(structuredClone(intent)));
-  if(result.status==='confirmed'){const receipt=JSON.stringify([provider,result.receiptId]);if(this.#receipts.has(receipt))return {status:'uncertain',reason:'duplicate-receipt',intentId:intent.id};this.#receipts.add(receipt);}
+  const response=await execute(structuredClone(intent));
+  const result=validateResult(intent,selection,response);
+  if(result.status==='confirmed'){const receipt=JSON.stringify([provider,result.receiptId]);if(this.#receipts.has(receipt))return {status:'uncertain',reason:'duplicate-receipt',intentId:intent.id};this.#receipts.add(receipt);if(Object.hasOwn(response,'data'))result.data=parameters(response.data);}
   return result;
  }
 }
