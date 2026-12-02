@@ -23,3 +23,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État de publication CONTRACTUS
 0.3.0 publié : [commit 58e0daf](https://github.com/PsiGuardian/COUPLING/commit/58e0daf27678e7c6c33126b6a7c65872c5ee5e22), [CI post-promotion](https://github.com/PsiGuardian/COUPLING/actions/runs/46834820439), [rapport](contracts/contractus-validation.md). Prochain jalon autonome : 0.4.0 TEMPORIS. Les commandes mutantes, transactions durables et compatibilités de plages ne sont pas déclarées achevées.
+
+### État de publication TEMPORIS
+0.4.0 publié : [commit 049c0cc](https://github.com/PsiGuardian/COUPLING/commit/049c0cc87729b7857d8b76542e264b38ac0d3f69), [CI post-promotion](https://github.com/PsiGuardian/COUPLING/actions/runs/46836890071), [rapport](contracts/temporis-validation.md). Prochain jalon autonome : 0.5.0 TRANSACTIO. Le port de représentation MORPHOS est un chantier transversal et ne change pas cette timeline.
