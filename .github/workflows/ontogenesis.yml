@@ -1,4 +1,4 @@
-name: ONTOGENESIS C01 native candidate
+name: ONTOGENESIS C01 C02 native candidate
 on: [push, pull_request]
 permissions:
   contents: read
@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/HYDROS
-          ref: 9c494a651df7a52bf7d0c00fca4bce22085482a8
+          ref: 4379128c799e3e9b2002aaafb578ed5e31eca82c
           path: HYDROS
           persist-credentials: false
       - uses: actions/checkout@v4

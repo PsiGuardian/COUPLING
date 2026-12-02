@@ -167,6 +167,7 @@
     "Coupling/adapters/hydros/dominium-inventory.js": "67d287eefa0d60f6447f19f65a93b477f78b13b8e9b6e937c6253283778992dd",
     "Coupling/adapters/hydros/dominium-movement.js": "0b214fc1ac3086cde17b214868d7ca43b8d0c8d26ca723316a2e7a195dbb9960",
     "Coupling/adapters/hydros/front-geometry.js": "9984c2adec523441b327abe1f3823172d6a9999ed374021e80fec61b047af317",
+    "Coupling/adapters/hydros/funded-actor.mjs": "39ef4469c415874827ba645cb0c43a87129938ec4ee34e8f4b4fdd90b78bb18e",
     "Coupling/adapters/hydros/habitat-visual.js": "754466a5e24f49077a067f20c4dd699989b6beb8e945a43a8472823161a26997",
     "Coupling/adapters/hydros/matter-port.js": "4ca7e2b824dbe06476a65c9b18084635124fb3e9c111a0901e0fd39a600bd728",
     "Coupling/adapters/hydros/mechanical-anatomy.mjs": "d0d5d9630d98ad73215d3157f0162c55366b870d688442e236701391fdb9406a",
