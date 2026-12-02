@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-STABILITAS",
-  "milestone": "STABILITAS — Correctifs interactifs et visuels",
+  "workspace": "ARKHE-Workspace-IDENTITAS",
+  "milestone": "IDENTITAS — Identité native et repères (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.47",
+      "version": "0.0.48",
       "path": "ARKHE"
     },
     "ZETA": {
