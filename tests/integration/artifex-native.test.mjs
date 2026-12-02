@@ -43,3 +43,37 @@ test('ARTIFEX: two locally evaluated hypotheses, native dual grip, measured conc
  assert.equal(artifexAdvanceCommand(now,again,{...options,id:'after-loss'}),null);
  console.log('ARTIFEX_NATIVE '+JSON.stringify({progressM:report.progressM,displacementM:report.displacementM,activeGripIds:report.activeGripIds,revision:moved.observation.revision,workUJ:moved.receipt.result.actuationReceipts.reduce((s,r)=>s+r.workUJ,0)}));
 });
+
+import {structuralTransition} from '../../adapters/zeta/structural-observation.mjs';
+test('ARTIFEX load qualification: a native mixed bond is loaded in tension; fracture and conservation are observed',()=>{
+ const reg=new h.HydrosMaterials();
+ for(const [id,density] of [['soil',2000],['water',1000],['rock',2000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const registry=reg.snapshot();registry.entries=registry.entries.map(e=>e.id==='soil'?{...e,properties:{...e.properties,young:{value:2000,lower:2000,upper:2000,status:'estimated',source:'test'},ruptureStress:{value:1000,lower:1000,upper:1000,status:'estimated',source:'test'}}}:e);
+ const slot=(id,kind,positionM,grams,porosity=0)=>({id,kind,positionM,grams,porosity,areaM2:1,capacityM3:1}),body=id=>({id,velocityMps:zero,angularMomentum:zero,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0});
+ // Reduced non-articulated tensile bench, independent of the dual-grip test.
+ const initial=h.physicalWorldPort.create({matter:{registry,materials:['soil','water','rock'].map(id=>({ref:{id,revision:1},latentUJPerG:id==='water'?2000000000:null})),slots:[
+ slot('soil','bed',[-1,0,0],[[1000,0,0],zero,zero],.5),slot('water','vessel',[-1,0,0],[zero,[0,1000,0],zero]),slot('mix','bulk',zero,[zero,zero,zero],.3),
+ slot('ab','bulk',[0,.1,0],[zero,zero,zero],.3),slot('a','bulk',[0,.05,0],[zero,zero,[2000,0,0]]),slot('b','bulk',[0,.15-1e-10,0],[zero,zero,[2000,0,0]])],
+ actors:[{id:'bench',positionM:zero,reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:['a','b'].map(body),supports:[]});
+ const world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m),{scope:'load-bench',state:initial});
+ const step=(id,kind,params)=>world.step({id,kind,expectedRevision:world.nativeState().revision,...params});
+ const matter=(id,operation)=>step(id,'matter',{operation:{actor:'bench',...operation}});
+ matter('soil',{kind:'excavate',from:'soil',to:'mix',constituent:0,phase:'solid',grams:600});
+ matter('water',{kind:'mix',from:'water',to:'mix',constituent:1,phase:'liquid',grams:300});
+ matter('deposit',{kind:'transfer-mixture',from:'mix',to:'ab',grams:600});
+ const bond=step('bond','bond',{actor:'bench',a:'a',b:'b',linkId:'joint-ab',materialSlot:'ab',areaM2:.005,thicknessM:.001,law:{dryFactor:.1,peakFactor:.5,wetFactor:.2,peakSaturation:.5}});
+ assert.equal(bond.observation.links[0].broken,false);assert.equal(bond.projection.assemblies[0].bodyIds.length,2);
+ const position=bond.observation.bodies.find(b=>b.id==='b').positionM;
+ step('tensile-pulse','impulse',{actor:'bench',body:'b',impulseNs:[0,2,0],pointM:position,durationS:.1,maxTorqueNm:1});
+ let loss=null,fractureJ=0;
+ for(let n=0;n<10&&!loss;n++){
+  const before=world.observe().observation,r=step('load-'+n,'advance',{durationS:.005,substeps:10,iterations:24}),report=structuralTransition(before,r);
+  fractureJ+=report.nativeFractureLossJ;
+  loss=report.rows.find(x=>x.id==='joint-ab'&&x.status==='lost')??null;
+ }
+ assert.ok(loss);assert.ok(loss.extensionM>0);assert.ok(fractureJ>0);
+ assert.equal(world.observe().observation.links[0].broken,true);assert.equal(world.observe().projection.assemblies.length,0);
+ assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
+ const state=world.nativeState(),restored=h.physicalWorldPort.restore(h.physicalWorldPort.checkpoint(state));assert.deepEqual(restored,state);
+ console.log('ARTIFEX_TENSILE '+JSON.stringify({extensionM:loss.extensionM,fractureLossJ:fractureJ,breakForceN:bond.receipt.result.breakForceN,stiffnessNpm:bond.receipt.result.stiffnessNpm,revision:state.revision}));
+});
