@@ -1,6 +1,7 @@
 // FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
+import {praxisEvent,praxisState,permitsPraxis} from './praxis.mjs';
 import {reservationRequest,reservationState,reservationConflict,availableReservationResources} from './reservatio.mjs';
 class FabricationBoundaryError extends Error{}
 const check=(b,m)=>{if(!b)throw new FabricationBoundaryError('FABRICATIO TRANSACTIO: '+m);};
@@ -17,7 +18,8 @@ function request(x){
  check(Array.isArray(x.resources)&&x.resources.length>=1&&x.resources.length<=128&&x.resources.every(y=>id(y?.slotId)&&nat(y.massG)&&Object.keys(y).sort().join(',')==='massG,slotId')&&new Set(x.resources.map(y=>y.slotId)).size===x.resources.length,'resource claims');
  if(x.instrumentAdmission!==undefined){
   const i=x.instrumentAdmission;
-  check(i&&Object.keys(i).sort().join(',')==='accessEvidence,declaredCutAreaM2,hypothesisDigest,instrumentBodyId,leaseId,newBodyId,sourceEvidence,targetBodyId'&&id(i.leaseId)&&digest(i.hypothesisDigest)&&[i.instrumentBodyId,i.targetBodyId,i.newBodyId].every(id)&&new Set([i.instrumentBodyId,i.targetBodyId,i.newBodyId]).size===3&&typeof i.sourceEvidence==='string'&&i.sourceEvidence.length>0&&i.sourceEvidence.length<=256&&Array.isArray(i.accessEvidence)&&i.accessEvidence.length===2&&i.accessEvidence.every(s=>typeof s==='string'&&s.length>0&&s.length<=256)&&Number.isFinite(i.declaredCutAreaM2)&&i.declaredCutAreaM2>0,'instrument admission declaration');
+  check(i&&['accessEvidence,declaredCutAreaM2,hypothesisDigest,instrumentBodyId,leaseId,newBodyId,sourceEvidence,targetBodyId','accessEvidence,declaredCutAreaM2,hypothesisDigest,instrumentBodyId,leaseId,newBodyId,praxis,sourceEvidence,targetBodyId'].includes(Object.keys(i).sort().join(','))&&id(i.leaseId)&&digest(i.hypothesisDigest)&&[i.instrumentBodyId,i.targetBodyId,i.newBodyId].every(id)&&new Set([i.instrumentBodyId,i.targetBodyId,i.newBodyId]).size===3&&typeof i.sourceEvidence==='string'&&i.sourceEvidence.length>0&&i.sourceEvidence.length<=256&&Array.isArray(i.accessEvidence)&&i.accessEvidence.length===2&&i.accessEvidence.every(s=>typeof s==='string'&&s.length>0&&s.length<=256)&&Number.isFinite(i.declaredCutAreaM2)&&i.declaredCutAreaM2>0,'instrument admission declaration');
+  if(i.praxis!==undefined)check(i.praxis&&Object.keys(i.praxis).sort().join(',')==='activityId,attempt,cursor'&&id(i.praxis.activityId)&&nat(i.praxis.attempt)&&nat(i.praxis.cursor),'praxis reference');
   const [g,c,r]=x.plan.stages.map(s=>s.command);
   check(x.plan.stages.length===3&&g?.kind==='funded-constrain'&&g.body===i.instrumentBodyId&&c?.kind==='cut-solid-body'&&c.cutMode==='convex-plane-v1'&&c.constitutiveMode==='uniaxial-elastic-envelope-v1'&&c.toolBodyId===i.instrumentBodyId&&c.bodyId===i.targetBodyId&&c.newBodyId===i.newBodyId&&c.gripGroup===g.group&&r?.kind==='release-constraint'&&r.group===g.group&&x.resources.length===2&&[i.instrumentBodyId,i.targetBodyId].every(id=>x.resources.some(r=>r.slotId===id)),'instrument plan correspondence');
  }
@@ -71,11 +73,11 @@ function continuation(q,actor,records){
  return q.resources.some(r=>prior.has(r.slotId));
 }
 export class NativeFabricationTransactions{
- #p;#f;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#busy=false;
- constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,pin}){
+ #p;#f;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#busy=false;
+ constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,pin}){
   check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
   check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
-  this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;
+  this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;
  }
  #validateRecord(r){
   const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
@@ -93,9 +95,11 @@ export class NativeFabricationTransactions{
  async #read(){
   const a=await this.#authority.load();check(a?.version===1&&id(a.scope)&&Array.isArray(a.records),'authority record');
   const state=this.#p.restore(cp(a.checkpoint));check(eq(this.#p.checkpoint(state),a.checkpoint),'native checkpoint');
+  const events=(a.praxisEvents??[]).map((r,index)=>{const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance&&e.cursor===index+1&&e.request.expectedRevision<=state.revision,'praxis integrity');return e;});
+  praxisState(events,a.records,a.scope);
   const ids=new Set(),prior=[];
   for(const r of a.records){
-   const e=this.#validateRecord(r);check(e.request.scope===a.scope&&!ids.has(e.request.id)&&e.request.expectedRevision<=state.revision,'record scope or order');ids.add(e.request.id);check(continuation(e.request,e.actor,prior),'invalid continuation');prior.push(r);
+   const e=this.#validateRecord(r);check(e.request.scope===a.scope&&!ids.has(e.request.id)&&e.request.expectedRevision<=state.revision,'record scope or order');ids.add(e.request.id);check(continuation(e.request,e.actor,prior),'invalid continuation');check(permitsPraxis(events,prior,e.request,e.actor,{historical:true}),'invalid praxis history');prior.push(r);
    if(e.status==='committed'){
     check(e.prepared.finalRevision<=state.revision,'receipt revision');
     for(const stage of e.prepared.receipt.stages){const n=state.journal.find(x=>x.id===stage.command.id);check(n&&eq(n.receipt,stage.receipt)&&eq(JSON.parse(n.command),stage.command),'receipt missing from authority');}
@@ -114,6 +118,25 @@ export class NativeFabricationTransactions{
    reservationState(events,events.at(-1)?.request.tick??0,a.scope);
   }
   return {a,state};
+ }
+ async praxisHistory(){const {a}=await this.#read();return praxisState((a.praxisEvents??[]).map(r=>r.evidence),a.records,a.scope);}
+ async changePraxis(session,raw){
+  check(!this.#busy,'reentrant praxis');this.#busy=true;
+  try{
+   let q;try{q=praxisEvent(raw);}catch(e){if(!(e instanceof RangeError))throw e;return denied(raw,e.message);}
+   const v=session.publicView();if(v.tick!==q.tick||!v.individuals.some(a=>a.id===q.observer))return denied(q,'stale or absent observer');
+   const {a,state}=await this.#read();if(a.scope!==q.scope)return denied(q,'scope mismatch');
+   const records=a.praxisEvents??[],events=records.map(r=>r.evidence),old=records.find(r=>r.evidence.request.id===q.id);
+   if(old)return eq(old.evidence.request,q)?{id:q.id,status:'recorded',provenance:old.provenance}:denied(q,'id conflict');
+   if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
+   const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor))return denied(q,'actor binding');
+   const e={version:1,pin:this.#pin,request:q,actor,cursor:events.length+1};
+   try{praxisState([...events,e],a.records,a.scope);}catch(err){if(!(err instanceof RangeError))throw err;return denied(q,err.message);}
+   if(this.#authorizePraxis===null||await this.#authorizePraxis({request:cp(q),actor})!==true)return denied(q,'praxis unauthorized');
+   check(session.publicView().tick===q.tick,'barrier changed');
+   const r={evidence:e,provenance:hash(e)},ok=await this.#authority.compareAndSwap(hash(a),{...cp(a),praxisEvents:[...cp(records),r]});check(typeof ok==='boolean','CAS result');
+   return ok?{id:q.id,status:'recorded',provenance:r.provenance}:{id:q.id,status:'publication-conflict'};
+  }finally{this.#busy=false;}
  }
  async reservations(tick){const {a}=await this.#read();return reservationState((a.reservationEvents??[]).map(r=>r.evidence),tick,a.scope);}
  async changeReservation(session,raw){
@@ -150,6 +173,7 @@ export class NativeFabricationTransactions{
    if(old)return eq(old.evidence.request,q)?this.#result(old):denied(q,'id conflict');
    if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
    const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor))return denied(q,'actor binding');
+   if(!permitsPraxis((a.praxisEvents??[]).map(r=>r.evidence),a.records,q,actor))return denied(q,'inactive praxis or attempt/budget conflict');
    if(!continuation(q,actor,a.records))return denied(q,'invalid continuation');
    if(reservationConflict((a.reservationEvents??[]).map(r=>r.evidence),q,actor))return denied(q,'resource reserved by another observer');
    if(q.instrumentAdmission){

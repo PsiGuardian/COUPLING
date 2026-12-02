@@ -13,13 +13,13 @@ export class InstrumentExecution{
  }
  usesTransactions(tx){return tx===this.#tx;}
  async execute(session,q){
-  if(!fields(q,['id','scope','observer','tick','expectedRevision','leaseId','newBodyId','maxWorkUJ','hypothesisDigest'])||!id(q.id)||!id(q.leaseId)||!id(q.newBodyId)||!nat(q.tick)||!nat(q.expectedRevision)||!nat(q.maxWorkUJ)||typeof q.observer!=='string'||!/^.+:human:[1-9][0-9]*$/.test(q.observer)||!/^[a-f0-9]{64}$/.test(q.hypothesisDigest))return refused(q,'request');
+  if(!fields(q,['id','scope','observer','tick','expectedRevision','leaseId','newBodyId','maxWorkUJ','hypothesisDigest',...(q?.praxis!==undefined?['praxis']:[])])||!id(q.id)||!id(q.leaseId)||!id(q.newBodyId)||!nat(q.tick)||!nat(q.expectedRevision)||!nat(q.maxWorkUJ)||typeof q.observer!=='string'||!/^.+:human:[1-9][0-9]*$/.test(q.observer)||!/^[a-f0-9]{64}$/.test(q.hypothesisDigest))return refused(q,'request');
   const v=session.publicView();if(v.tick!==q.tick||!v.individuals.some(x=>x.id===q.observer))return refused(q,'stale observer');
   const a=await this.#tx.inspect();if(a.scope!==q.scope)return refused(q,'scope');
   const previous=a.records.find(r=>r.evidence.request.id===q.id);
   if(previous){
    const old=previous.evidence.request,i=old.instrumentAdmission;
-   if(!i||old.observer!==q.observer||old.tick!==q.tick||old.expectedRevision!==q.expectedRevision||i.leaseId!==q.leaseId||i.newBodyId!==q.newBodyId||i.hypothesisDigest!==q.hypothesisDigest||old.plan.budgets[0].maxWorkUJ!==q.maxWorkUJ)return refused(q,'id conflict');
+   if(!i||old.observer!==q.observer||old.tick!==q.tick||old.expectedRevision!==q.expectedRevision||i.leaseId!==q.leaseId||i.newBodyId!==q.newBodyId||i.hypothesisDigest!==q.hypothesisDigest||old.plan.budgets[0].maxWorkUJ!==q.maxWorkUJ||!eq(i.praxis??null,q.praxis??null))return refused(q,'id conflict');
    return this.#tx.commit(session,old);
   }
   const state=this.#h.cinematicaPhysicalWorldPort.restore(a.checkpoint);if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
@@ -41,7 +41,7 @@ export class InstrumentExecution{
    {command:{id:q.id+'-hold',kind:'funded-constrain',actor,body:tool,group,constraintKind:'grip',...cp(grip)},witnesses:[{kind:'grip-active',group}]},
    {command:{id:q.id+'-cut',kind:'cut-solid-body',actor,bodyId:target,newBodyId:q.newBodyId,cutMode:'convex-plane-v1',normalXYZ:cp(cut.normalXYZ),offsetM:cut.offsetM,partitionRatio:cp(cut.partitionRatio),toolBodyId:tool,gripGroup:group,constitutiveMode:'uniaxial-elastic-envelope-v1',processZoneM:cut.processZoneM},witnesses:[{kind:'body-present',bodyId:q.newBodyId}]},
    {command:{id:q.id+'-release',kind:'release-constraint',actor,group},witnesses:[{kind:'grip-released',group}]}]};
-  const instrumentAdmission={leaseId:q.leaseId,hypothesisDigest:q.hypothesisDigest,sourceEvidence:selected.sourceEvidence,accessEvidence:cp(selected.accessEvidence),instrumentBodyId:tool,targetBodyId:target,newBodyId:q.newBodyId,declaredCutAreaM2:cut.cutAreaM2};
+  const instrumentAdmission={leaseId:q.leaseId,hypothesisDigest:q.hypothesisDigest,sourceEvidence:selected.sourceEvidence,accessEvidence:cp(selected.accessEvidence),instrumentBodyId:tool,targetBodyId:target,newBodyId:q.newBodyId,declaredCutAreaM2:cut.cutAreaM2,...(q.praxis!==undefined?{praxis:cp(q.praxis)}:{})};
   return this.#tx.commit(session,{id:q.id,scope:q.scope,observer:q.observer,tick:q.tick,expectedRevision:q.expectedRevision,sourceProvenance:null,resources,plan,instrumentAdmission});
  }
 }

@@ -1,0 +1,30 @@
+name: PRAXIS native persistent activity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  praxis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 5b4b8b90f4d07dc305b9e817e137faf23bf0c540
+          path: ZETA
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 98acdc6bae5bc34026fb39d9bbc672100f8b87ca
+          path: HYDROS-INS
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 2e48bb9dd5bee2f031172d2ff4db01af9d6e14b0
+          path: MORPHOS-INS
+      - run: node --test Coupling/tests/integration/praxis-native.test.mjs
