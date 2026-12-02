@@ -1,0 +1,68 @@
+// CAUSALITAS: private audit provenance, not an epistemic oracle.
+import {canonicalIntent} from './intent-ledger.mjs';
+import {validateResult} from './contractus-registry.mjs';
+const check=b=>{if(!b)throw RangeError('CAUSALITAS invalid record');};
+const nat=x=>Number.isSafeInteger(x)&&x>=0;
+const token=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x);
+const compare=(a,b)=>a<b?-1:a>b?1:0;
+const copy=structuredClone;
+function normalize(x){
+ check(x&&token(x.id)&&token(x.provider)&&nat(x.timeQuanta)&&['intent','receipt','refusal','uncertain','physical','psi','observation'].includes(x.kind)&&Array.isArray(x.parents)&&x.parents.length<=64);
+ const parents=Array.from(x.parents,p=>{check(token(p)&&p!==x.id);return p;}).sort(compare);
+ check(new Set(parents).size===parents.length);
+ return {id:x.id,provider:x.provider,timeQuanta:x.timeQuanta,kind:x.kind,parents};
+}
+export class ProvenanceGraph{
+ #rows=new Map();#scope;#limit;#last=-1;
+ constructor(scope,{limit=10000}={}){check(token(scope)&&nat(limit)&&limit>0&&limit<=100000);this.#scope=scope;this.#limit=limit;}
+ appendBatch(input){
+  check(Array.isArray(input)&&input.length<=this.#limit);
+  const pending=new Map(),existing=this.#rows;
+  for(const raw of input){const r=normalize(raw),old=existing.get(r.id)??pending.get(r.id);if(old){check(JSON.stringify(old)===JSON.stringify(r));continue;}check(r.timeQuanta>=this.#last);pending.set(r.id,r);}
+  check(existing.size+pending.size<=this.#limit);
+  // Validate all explicit edges before mutation. No edge is inferred from proximity.
+  for(const r of pending.values())for(const id of r.parents){const p=existing.get(id)??pending.get(id);check(p&&p.timeQuanta<=r.timeQuanta);}
+  const staged=new Map(existing),ordered=[];
+  while(pending.size){
+   const min=Math.min(...Array.from(pending.values(),r=>r.timeQuanta));
+   const ready=[...pending.values()].filter(r=>r.timeQuanta===min&&r.parents.every(id=>staged.has(id))).sort((a,b)=>compare(a.provider,b.provider)||compare(a.id,b.id));
+   check(ready.length>0);
+   for(const r of ready){staged.set(r.id,r);pending.delete(r.id);ordered.push(r);}
+  }
+  this.#rows=staged;if(ordered.length)this.#last=ordered.at(-1).timeQuanta;return copy(ordered);
+ }
+ get(id){return copy(this.#rows.get(id)??null);}
+ snapshot(){return {version:1,scope:this.#scope,limit:this.#limit,rows:copy([...this.#rows.values()])};}
+ static restore(s){check(s?.version===1&&Array.isArray(s.rows));const g=new ProvenanceGraph(s.scope,{limit:s.limit});for(const r of s.rows)check(g.appendBatch([r]).length===1);return g;}
+}
+// Correlation of durable records. Caller maps native clocks to the shared time grid.
+// A recovered receipt is an observation at recovery time, not an invented physical timestamp.
+export function transactionProvenance(entry,{intentId,resultId,intentTime,resultTime}={}){
+ const i=canonicalIntent(entry?.intent);check(token(intentId)&&nat(intentTime)&&['pending','terminal'].includes(entry.state));
+ const rows=[{id:intentId,provider:i.actor.provider,timeQuanta:intentTime,kind:'intent',parents:[]}];
+ if(entry.state==='pending'){check(entry.result===null);return rows;}
+ const r=entry.result;check(r?.intentId===i.id&&['confirmed','refused','uncertain'].includes(r.status)&&token(resultId)&&nat(resultTime)&&resultTime>=intentTime);
+ if(r.status==='confirmed')validateResult(i,{status:'accepted',descriptor:{...i.capability,provider:i.target.provider}},r);
+ rows.push({id:resultId,provider:i.target.provider,timeQuanta:resultTime,kind:r.status==='confirmed'?'receipt':r.status==='refused'?'refusal':'uncertain',parents:[intentId]});
+ return rows;
+}
+// One observer's sensor boundary. No audit IDs, parent edges, source providers, or Psi labels
+// enter the DTO. The trusted sensor supplies measured signals and local episode labels.
+export class SubjectiveFeed{
+ #observer;#sensor;#seq=0;#tick=-1;
+ constructor(observer,sensor){check(typeof observer==='string'&&observer.length>0&&observer.length<=256&&typeof sensor==='function');this.#observer=observer;this.#sensor=sensor;}
+ sample(tick,measurements){
+  check(nat(tick)&&tick>this.#tick&&Array.isArray(measurements)&&measurements.length<=4096);
+  let seq=this.#seq;const out=[];
+  for(const measurement of measurements){
+   const r=this.#sensor(copy(measurement),{observer:this.#observer,tick});if(r===null)continue;
+   check(r&&token(r.subject)&&!r.subject.startsWith('native-vital:')&&typeof r.kind==='string'&&/^(witness|self)-(action|outcome):[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(r.kind)&&Array.isArray(r.signals)&&r.signals.length<=16);
+   const signals=Array.from(r.signals,s=>{check(token(s?.name)&&token(s.unit)&&Number.isFinite(s.value)&&Number.isFinite(s.sigma)&&s.sigma>=0);return {name:s.name,unit:s.unit,value:s.value,sigma:s.sigma};});
+   check(new Set(signals.map(s=>s.name)).size===signals.length&&nat(++seq));
+   out.push({id:'sense:'+seq,observer:this.#observer,subject:r.subject,kind:r.kind,tick,signals});
+  }
+  this.#seq=seq;this.#tick=tick;return out;
+ }
+ snapshot(){return {version:1,observer:this.#observer,sequence:this.#seq,tick:this.#tick};}
+ static restore(s,sensor){check(s?.version===1&&nat(s.sequence)&&(s.tick===-1||nat(s.tick))&&(s.tick!==-1||s.sequence===0));const f=new SubjectiveFeed(s.observer,sensor);f.#seq=s.sequence;f.#tick=s.tick;return f;}
+}
