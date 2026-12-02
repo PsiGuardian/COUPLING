@@ -28,6 +28,16 @@ export function eventRangeIndex(rows){
  function lower(t,strict=false){let a=0,b=index.length;while(a<b){const m=(a+b)>>>1;if(index[m].timeQuanta<t||strict&&index[m].timeQuanta===t)a=m+1;else b=m;}return a;}
  return Object.freeze({between(from,to){check(nat(from)&&nat(to)&&from<=to);return index.slice(lower(from),lower(to,true)).map(r=>r.id);}});
 }
+// Instrumentation is observational: clock failure must never alter provider behavior.
+function sampleClock(clock){try{const t=clock();return Number.isFinite(t)?t:null;}catch{return null;}}
+function elapsed(clock,start){const end=sampleClock(clock);return start===null||end===null?null:Math.max(0,end-start);}
+// Preserve the provider's original method receiver and native result/exception.
+export function instrumentPort(port,{clock=()=>performance.now()}={}){
+ check(port&&id(port.id)&&typeof port.step==='function'&&typeof clock==='function');
+ let calls=0,failures=0,timed=0,totalMs=0,maxMs=0;
+ const wrapped={...port,async step(command){calls++;const start=sampleClock(clock);try{return await port.step(command);}catch(e){failures++;throw e;}finally{const ms=elapsed(clock,start);if(ms!==null){timed++;totalMs+=ms;maxMs=Math.max(maxMs,ms);}}}};
+ return {port:wrapped,metrics:()=>({provider:port.id,calls,failures,timed,totalMs,maxMs})};
+}
 // Admission based on exact step counts, never elapsed wall time. Timings are diagnostics only.
 export function providerBudget(snapshot,target,limits={}){
  check(snapshot?.version===1&&nat(snapshot.now)&&nat(target)&&target>=snapshot.now&&Array.isArray(snapshot.ports)&&limits&&typeof limits==='object');
@@ -44,9 +54,9 @@ export class MeteredCalendar{
  async advanceTo(target){
   check(!this.#busy);const before=this.#calendar.snapshot(),budget=providerBudget(before,target,this.#limits);
   if(!budget.admitted)return {status:'budget-refused',...budget};
-  this.#busy=true;const start=this.#clock();
+  this.#busy=true;const start=sampleClock(this.#clock);
   try{const snapshot=await this.#calendar.advanceTo(target);return {status:'confirmed',snapshot,providers:budget.providers};}
-  finally{this.#last={from:before.now,to:target,elapsedMs:Math.max(0,this.#clock()-start)};this.#busy=false;}
+  finally{this.#last={from:before.now,to:target,elapsedMs:elapsed(this.#clock,start)};this.#busy=false;}
  }
  metrics(){return structuredClone(this.#last);}
 }
