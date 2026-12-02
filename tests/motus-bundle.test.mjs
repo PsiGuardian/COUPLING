@@ -17,3 +17,24 @@ test('isolated prepare consumes one revision; failed prepare leaves caller check
  const cmd={id:'go',kind:'advance',expectedRevision:0},a=prepareMotusTick(cp,deps,cmd),b=prepareMotusTick(copy(cp),deps,cmd);assert.deepEqual(a,b);assert.equal(a.checkpoint.tick,2);assert.equal(a.checkpoint.revision,1);assert.equal(a.mechanical[0].displacementM,.01);assert.deepEqual(cp,save);
  assert.equal(validateMotusBundle(a.checkpoint,deps),true);const bad=copy(a.checkpoint);bad.projection.revision=0;assert.throws(()=>validateMotusBundle(bad,deps));
 });
+
+import {DurableMotusStore} from '../adapters/zeta/gubernatio-store.mjs';
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+test('SQLite durable MOTUS head: CAS, idempotent retry, rollback and reopen',()=>{
+ const directory=mkdtempSync(join(tmpdir(),'motus-')),path=join(directory,'head.sqlite');
+ const z=zeta(),world=new CoupledPhysicalObservationWorld(bridge,{scope:'s',state:{version:5,revision:0,time:0,x:0}}),initial=captureMotus({zeta:z,world,biological:bio(z.representation()),physicalPort,scope:'s',offsetM:[0,0,0],bindings});
+ let a,b;
+ try{
+  a=DurableMotusStore.create(path,initial,deps);b=DurableMotusStore.open(path,deps);
+  const start=a.inspect(),boot={requestId:'boot',expectedDigest:start.digest},r=a.advance(boot);assert.equal(r.tick,1);assert.deepEqual(b.advance(boot),r);
+  assert.throws(()=>b.advance({requestId:'stale',expectedDigest:start.digest}));assert.throws(()=>b.advance({...boot,expectedDigest:r.afterDigest}));
+  const saved=b.inspect();assert.throws(()=>b.advance({requestId:'bad',expectedDigest:saved.digest,command:{id:'bad',kind:'advance',expectedRevision:9}}));assert.deepEqual(a.inspect(),saved);
+  const request={requestId:'go',expectedDigest:saved.digest,command:{id:'go',kind:'advance',expectedRevision:0}},next=b.advance(request);
+  assert.equal(next.tick,2);assert.equal(next.revision,1);assert.equal(next.nativeReceiptId,'go');
+  a.close();a=null;b.close();b=null;
+  a=DurableMotusStore.open(path,deps);assert.deepEqual(a.advance(request),next);assert.equal(a.inspect().digest,next.afterDigest);
+  assert.deepEqual(a.inspect().checkpoint,prepareMotusTick(saved.checkpoint,deps,request.command).checkpoint);
+ }finally{a?.close();b?.close();rmSync(directory,{recursive:true,force:true});}
+});
