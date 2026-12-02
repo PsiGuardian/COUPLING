@@ -21,3 +21,9 @@ test('unattested and external grips block; lost group requires another agreement
  f.obs.grips.push({id:'foreign:0',group:'foreign',a:'a',b:'object',status:'active'});assert.equal(p.step(f.s).status,'external-grip');assert.equal(f.commands.length,0);
  f.obs.grips[0].status='released';f.next();assert.equal(p.step(f.s).status,'acquired');f.obs.grips.at(-1).status='released';f.next();assert.equal(p.step(f.s).status,'new-agreement-required');assert.equal(f.commands.length,1);
 });
+
+test('movement eligibility requires both groups owned and natively active',()=>{
+ const f=fixture(PerfectioGrips),p=f.make(),id='configuratio:0:1:2';assert.equal(p.ready(id),false);
+ p.step(f.s);assert.equal(p.ready(id),false);f.next();p.step(f.s);assert.equal(p.ready(id),true);
+ f.obs.grips[0].status='released';assert.equal(p.ready(id),false);
+});

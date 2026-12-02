@@ -23,11 +23,11 @@ export class ConstructioCoordinator{
  // Sensor composition reserves both protocol namespaces. Presence-gated
  // delivery and acknowledged replies remain those of the original transport.
  sensor(base,options){return this.#mechanical.sensor(this.#material.sensor(base,options),options);}
- round(s,readLocal){
-  const before=this.#disjoint();s.capture();
+ round(s,readLocal,{held=[]}={}){
+  check(Array.isArray(held)&&held.length<=4096);const before=[...new Set([...this.#disjoint(),...held])].sort();s.capture();
   const material=this.#material.round(s,readLocal,{excluded:before});
-  const mechanical=this.#mechanical.round(sessionPort(s),()=>null,{excluded:owners(this.#material.checkpoint())});
-  check(material.tick===mechanical.tick);return {tick:material.tick,material,mechanical,reserved:this.#disjoint()};
+  const mechanical=this.#mechanical.round(sessionPort(s),()=>null,{excluded:owners(this.#material.checkpoint()),reserved:held});
+  check(material.tick===mechanical.tick);return {tick:material.tick,material,mechanical,reserved:[...new Set([...this.#disjoint(),...held])].sort()};
  }
  // A reservation is an agenda exclusion, NOT permission to move. Only an
  // active, acknowledged agreement can yield current private hypotheses.

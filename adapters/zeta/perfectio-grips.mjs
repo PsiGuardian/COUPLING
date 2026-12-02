@@ -50,6 +50,13 @@ function makeGripLifecycle(gripCommand){
    }
    return finish({status:'idle'});
   }
+  usesCoordinator(c){return c===this.#c;}
+  ready(offerId){
+   const rows=[...this.#rows.values()].filter(r=>r.offerId===offerId&&r.status==='owned');
+   if(rows.length!==2||new Set(rows.map(r=>r.index)).size!==2)return false;
+   const obs=this.#w.observe().observation;
+   return rows.every(r=>{const a=obs.actors.find(x=>x.id===r.binding.actorId);const gs=obs.grips.filter(g=>g.group===r.group);return !!a&&gs.length>0&&gs.every(g=>g.status==='active'&&g.a===r.hand&&g.b===r.body&&a.activeGripIds.includes(g.id));});
+  }
   reservations(){return [...new Set([...this.#rows.values()].filter(r=>r.status==='owned').map(r=>r.observer))].sort();}
   checkpoint(){return {version:1,lastTick:this.#last,rows:[...this.#rows.values()].map(copy)};}
   static restore(cp,barrier,coordinator,deps){

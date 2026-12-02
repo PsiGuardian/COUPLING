@@ -10,10 +10,10 @@ function measured(measure,objective,input){
  return amount?.sigma===0&&amount.value===input.action.amount&&metric&&Number.isFinite(metric.value)&&Number.isFinite(metric.sigma)&&metric.sigma>=0?signals:null;
 }
 export class FabricatioDriver{
- #r;#s;#t;#read;#bind;#measure;#construction;#motion;#busy=false;
- constructor(runtime,session,transport,{readLocal,bind,measure,construction=null,motion=null}){
+ #r;#s;#t;#read;#bind;#measure;#construction;#motion;#grips;#busy=false;
+ constructor(runtime,session,transport,{readLocal,bind,measure,construction=null,motion=null,grips=null}){
   check(typeof runtime?.advance==='function'&&typeof session?.fabricatioRound==='function'&&typeof session.advanceFabricatio==='function'&&typeof transport?.round==='function'&&[readLocal,bind,measure].every(x=>typeof x==='function'));
-  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function'&&construction.usesMaterial?.(transport)===true);this.#construction=construction;check(motion===null||construction!==null&&motion.usesCoordinator?.(construction)===true&&typeof motion.step==='function');this.#motion=motion;
+  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function'&&construction.usesMaterial?.(transport)===true);this.#construction=construction;check(motion===null||construction!==null&&motion.usesCoordinator?.(construction)===true&&typeof motion.step==='function');this.#motion=motion;check(grips===null||construction!==null&&grips.usesCoordinator?.(construction)===true&&typeof grips.step==='function'&&typeof grips.reservations==='function'&&typeof grips.ready==='function');this.#grips=grips;
  }
  async cycle(){
   check(!this.#busy);this.#busy=true;const r=this.#r,s=this.#s,t=this.#t,report={settlements:[],dispatches:[]};
@@ -36,13 +36,16 @@ export class FabricatioDriver{
     });
    }
    const frame=await r.advance(()=>{
-    const combined=this.#construction?.round(s,this.#read),social=combined?.material??t.round(s,this.#read),cp=t.checkpoint();check(social.tick===before.tick&&cp.lastRound===before.tick);
-    const reserved=new Set(combined?.reserved??[]);
+    const held=this.#grips?.reservations()??[],combined=this.#construction?.round(s,this.#read,{held}),social=combined?.material??t.round(s,this.#read),cp=t.checkpoint();check(social.tick===before.tick&&cp.lastRound===before.tick);
+    const grip=this.#grips?.step(s)??null;
+    // Preserve all reservations for this entire tick, even after release.
+    const reserved=new Set([...(combined?.reserved??[]),...held,...(this.#grips?.reservations()??[])]);
     const local=input=>reserved.has(input.observer)?null:this.#read(input);
-    return {social,mechanical:combined?.mechanical??null,reserved:[...reserved],agreements:cp.rows,round:s.fabricatioRound(local,cp.rows)};
+    return {social,grip,mechanical:combined?.mechanical??null,reserved:[...reserved],agreements:cp.rows,round:s.fabricatioRound(local,cp.rows)};
    });
    report.social=copy(frame.social);report.decisions=copy(frame.round.decisions);if(this.#construction){report.mechanical=copy(frame.mechanical);report.reserved=copy(frame.reserved);check(!report.decisions.some(d=>frame.reserved.includes(d.observer)&&d.intent));}
-   if(this.#motion)report.motion=await r.advance(()=>{check(s.publicView().tick===before.tick);return this.#motion.step(s);});
+   if(this.#grips)report.grip=copy(frame.grip);
+   if(this.#motion)report.motion=frame.grip&&frame.grip.status!=='idle'?{tick:before.tick,status:'grip-cycle'}:await r.advance(()=>{check(s.publicView().tick===before.tick);return this.#motion.step(s,{eligible:id=>this.#grips===null||this.#grips.ready(id)});});
    for(const d of frame.round.decisions){
     const p=d.intent;if(!d.objective||!p||p.kind!=='material'||p.dispatch!=='proposed'||p.tick!==before.tick||d.vitalPriority)continue;
     let result;
@@ -57,7 +60,7 @@ export class FabricatioDriver{
     }
     report.dispatches.push({observer:d.observer,subject:p.subject,status:result.status});
    }
-   const after=await r.advance(()=>{check(t.checkpoint().lastRound===s.publicView().tick);return s.advanceFabricatio(this.#read,t.checkpoint().rows,{excludedRoutes:this.#construction?.reservations()??[]});});
+   const after=await r.advance(()=>{check(t.checkpoint().lastRound===s.publicView().tick);return s.advanceFabricatio(this.#read,t.checkpoint().rows,{excludedRoutes:frame.reserved});});
    check(after.tick===before.tick+1);return {...report,nextTick:after.tick,materialRoutes:copy(after.materialRoutes)};
   }finally{this.#busy=false;}
  }

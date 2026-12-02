@@ -32,3 +32,10 @@ test('configuration namespace permits geometry observations but rejects forged p
  assert.throws(()=>c.sensor(base('configuratio-offer'))({observer:A,tick:0}));
  assert.throws(()=>c.sensor(base('configuratio-reply:accepted'))({observer:A,tick:0}));
 });
+
+test('cleanup holds exclude new material and mechanical offers without interrupting an existing mechanical review',()=>{
+ const c=make(),f=fixture(c);
+ const r=c.round(f.s,f.read,{held:[C]});assert.deepEqual(r.reserved,[C]);assert.equal(r.mechanical.changed.length,0);assert.equal(r.material.changed.length,1);
+ const u=make(),v=fixture(u);u.round(v.s,v.read);v.step(1);u.round(v.s,v.read,{held:[C]});v.step(2);u.round(v.s,v.read,{held:[C]});
+ assert.ok(u.review(v.s,v.geo.id));assert.deepEqual(u.reservations(),[C,D]);
+});

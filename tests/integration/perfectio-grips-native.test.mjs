@@ -45,7 +45,8 @@ test('PERFECTIO native grip lifecycle: perceived agreement, acquisition, replay 
   const deps={world,bindActor:({observer})=>observer===A?{humanId:A,actorId:'aa',bodyId:'a'}:observer===B?{humanId:B,actorId:'bb',bodyId:'b'}:null,admitRevision:({observer,tick,revision,evidence})=>{const x=seen.get(observer);return x?.tick===tick&&x.revision===revision&&evidence.every(id=>x.ids.includes(id));},gripPolicy:({phase})=>phase==='release'?true:{preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02}};
   const grips=checkpoint?PerfectioGrips.restore(checkpoint.grips,checkpoint.tick,c,deps):new PerfectioGrips(c,deps);
   let journal={version:1,entries:[]};const runtime=await UniversalRuntime.open({scope:'w',readBarrier:()=>s.publicView().tick,providers:[{id:'zeta',version:'1.27.0',offers:[],resolve:r=>r}],journalStore:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}}});
-  const cycle=()=>runtime.advance(()=>{const report=c.round(s,()=>null),grip=grips.step(s);s.step(1);return {report,grip};});
+  const driver=new FabricatioDriver(runtime,s,material,{readLocal:()=>null,bind:()=>null,measure:()=>null,construction:c,grips});
+  const cycle=async()=>{const r=await driver.cycle();assert.ok(!r.dispatches.length);return {report:{mechanical:r.mechanical},grip:r.grip,reserved:r.reserved};};
   return {world,s,c,grips,cycle,hide:()=>{visible=false;},checkpoint:()=>({tick:s.publicView().tick,session:s.checkpoint(),coordinator:c.checkpoint(),grips:grips.checkpoint()})};
  }
  const a=await setup(initialWorld.nativeState());
@@ -60,7 +61,7 @@ test('PERFECTIO native grip lifecycle: perceived agreement, acquisition, replay 
  // The release policy is explicitly provided by the test harness.
  a.hide();b.hide();
  const r4=await a.cycle(),r4b=await b.cycle();assert.equal(r4.report.mechanical.changed[0].status,'suspended');assert.equal(r4.grip.status,'released');assert.deepEqual(r4,r4b);
- const r5=await a.cycle(),r5b=await b.cycle();assert.equal(r5.grip.status,'released');assert.deepEqual(r5,r5b);
+ const r5=await a.cycle(),r5b=await b.cycle();assert.equal(r5.grip.status,'released');assert.deepEqual(r5,r5b);assert.ok(r5.reserved.includes(B));
  const obs=a.world.observe().observation;assert.equal(obs.grips.filter(g=>g.status==='active').length,0);assert.equal(obs.grips.length,2);
  assert.deepEqual(a.grips.reservations(),[]);assert.deepEqual(a.checkpoint(),b.checkpoint());assert.deepEqual(a.world.nativeState(),b.world.nativeState());assert.equal(closedMatterBalance(initial,a.world.nativeState()).conserved,true);
  console.log('PERFECTIO_NATIVE '+JSON.stringify({acquired:[r2.grip.group,r3.grip.group],released:[r4.grip.group,r5.grip.group],revision:obs.revision,replay:true}));

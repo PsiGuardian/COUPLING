@@ -19,7 +19,8 @@ export class ConstructioMotion{
  usesCoordinator(c){return c===this.#coordinator;}
  // At most one native correction pulse per tick. No automatic grip initiation,
  // release, or bond: each is a different native operation requiring admission.
- step(session){
+ step(session,{eligible=()=>true}={}){
+  check(typeof eligible==='function');
   const tick=session.publicView().tick,cp=this.#coordinator.checkpoint().mechanical;
   check(nat(tick)&&tick>this.#last&&cp.lastRound===tick);
   const active=cp.rows.filter(e=>e.status==='active'&&e.acknowledgedTick!==null).sort((a,b)=>ordered(a.offer.id,b.offer.id));
@@ -27,6 +28,7 @@ export class ConstructioMotion{
   for(const id of this.#samples.keys())if(!live.has(id))this.#samples.delete(id);
   const finish=r=>{this.#last=tick;return r;};
   for(const e of active){
+   if(!eligible(e.offer.id))continue;
    const agreement=this.#coordinator.review(session,e.offer.id);if(!agreement)continue;
    const obs=this.#world.observe().observation;check(obs?.schemaVersion===5&&nat(obs.revision));
    const contact=configurationContact(obs,e.offer.body,e.offer.reference);

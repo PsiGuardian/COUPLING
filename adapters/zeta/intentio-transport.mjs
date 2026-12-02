@@ -28,8 +28,8 @@ export class IntentioTransport{
  }
  // Run under UNIVERSALIS barrier once per tick, instead of the legacy SOCIETAS round.
  // Native session owns every proposal, reply and review; no host-generated consent.
- round(session,readLocal,{excluded=[]}={}){
-  check(Array.isArray(excluded)&&excluded.length<=4096&&excluded.every(human));const external=new Set(excluded);
+ round(session,readLocal,{excluded=[],reserved=[]}={}){
+  check(Array.isArray(excluded)&&excluded.length<=4096&&excluded.every(human));const external=new Set(excluded);check(Array.isArray(reserved)&&reserved.length<=4096&&reserved.every(human));
   check(typeof session?.capture==='function'&&typeof session.privateHistory==='function'&&typeof session.intentioProposal==='function'&&typeof session.intentioResponses==='function'&&typeof session.intentioReview==='function'&&typeof readLocal==='function');
   session.capture();const v=session.publicView(),tick=v.tick;check(nat(tick)&&tick>this.#last&&Array.isArray(v.individuals)&&v.individuals.every(a=>human(a.id)));
   const live=new Set(v.individuals.map(a=>a.id));check(live.size===v.individuals.length);
@@ -62,7 +62,7 @@ export class IntentioTransport{
    check(['accepted','declined'].includes(reply.status));e.responseTick=tick;
    update(e,reply.status,reply.status==='declined'?reply.reason:null);
   }
-  const busy=new Set(external);for(const e of next.values())if(!terminal(e)){busy.add(e.offer.requester);busy.add(e.offer.recipient);}
+  const busy=new Set([...external,...reserved]);for(const e of next.values())if(!terminal(e)){busy.add(e.offer.requester);busy.add(e.offer.recipient);}
   for(const id of [...live].sort(cmp)){
    if(busy.has(id)||next.size>=4096)continue;
    const p=session.intentioProposal(id,local(id));if(p?.status!=='proposed')continue;
