@@ -34,6 +34,16 @@ export class AevumStore{
   const updated=this.#db.prepare('UPDATE head SET seq=?,snapshot=?,digest=?,tip=? WHERE id=1 AND seq=? AND tip=?').run(seq,snapshot,digest,tip,h.seq,h.tip);
   check(Number(updated.changes)===1,'CAS');return {retry:false,result:JSON.parse(result)};
  });}
+ exportSegment(first,last){return this.#tx(()=>{
+  const {h}=this.#load();check(nat(first)&&nat(last)&&first>=1&&last>=first&&last<=h.seq&&last-first<1024,'segment bounds');
+  const predecessor=first===1?h.genesis:this.#db.prepare('SELECT tip FROM journal WHERE seq=?').get(first-1)?.tip;
+  check(typeof predecessor==='string','segment predecessor');
+  const rows=this.#db.prepare('SELECT * FROM journal WHERE seq BETWEEN ? AND ? ORDER BY seq').all(first,last);
+  let tip=predecessor,seq=first-1;
+  for(const j of rows){const req=JSON.parse(j.request),res=JSON.parse(j.result);check(j.seq===++seq&&j.prior===tip&&req.id===j.request_id&&req.expectedSequence===seq-1&&res.sequence===seq&&j.tip===seal(seq,tip,j.request,j.result,j.head_digest),'segment integrity');tip=j.tip;}
+  check(seq===last,'segment coverage');
+  return {version:1,world:h.world,genesis:h.genesis,first,last,predecessor,tip,rows:rows.map(r=>({...r}))};
+ });}
  audit(){return this.#tx(()=>{const {h}=this.#load();let seq=0,tip=h.genesis;for(const j of this.#db.prepare('SELECT * FROM journal ORDER BY seq').iterate()){const req=JSON.parse(j.request),res=JSON.parse(j.result);check(j.seq===++seq&&j.prior===tip&&req.id===j.request_id&&req.expectedSequence===seq-1&&res.sequence===seq&&j.tip===seal(seq,tip,j.request,j.result,j.head_digest),'journal chain');tip=j.tip;}check(seq===h.seq&&tip===h.tip,'journal coverage');return {sequence:seq,tip};});}
  close(){if(!this.#closed){check(!this.#busy,'busy');this.#db.close();this.#closed=true;}}
 }
