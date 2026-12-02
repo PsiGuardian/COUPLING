@@ -1,4 +1,4 @@
-// ACTIO orchestration for native material.transfer. No physical or cognitive solver.
+// ACTIO orchestration for native material.transfer and material.bond. No physical or cognitive solver.
 import {dispatchAgency} from './material-agency.mjs';
 const check=b=>{if(!b)throw Error('ACTIO native dispatch binding');};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -19,12 +19,17 @@ export function dispatchActio(runtime,session,transport,offer,observer,{readLoca
  check([readLocal,bind,measure].every(x=>typeof x==='function')&&[offer.requester,offer.recipient].includes(observer));
  const a=observer===offer.requester?offer.first:offer.second;
  return dispatchAgency(runtime,session,offer.objective,observer,p=>{
-  const o=active(transport,session,offer.id,observer);if(!o||!same(o,offer)||!same(p.action,a)||a.unit!=='g')return null;
+  const o=active(transport,session,offer.id,observer);if(!o||!same(o,offer)||!same(p.action,a)||!['g','link'].includes(a.unit))return null;
   const r=session.actioContribution(observer,o,readLocal({observer,tick:p.tick})??[]);
   if(r.status!=='pending'||!same(r.intent,p)||r.vitalPriority)return null;
   const i=bind(structuredClone(p),structuredClone(o));if(i===null)return null;
   const op=i.parameters?.operation;
-  check(i.tick===p.tick&&i.actor?.key===observer&&i.target?.kind==='slot'&&i.target.key===a.from&&i.capability?.capability==='material.transfer'&&i.capability.unit===a.unit&&op?.kind===a.operation&&op.from===a.from&&op.to===a.to&&op.grams===a.amount);
+  check(i.tick===p.tick&&i.actor?.key===observer&&i.target?.key===a.from&&i.capability?.unit===a.unit);
+  if(a.unit==='g')check(i.target.kind==='slot'&&i.capability.capability==='material.transfer'&&op?.kind===a.operation&&op.from===a.from&&op.to===a.to&&op.grams===a.amount);
+  else{
+   const b=r.structural,q=i.parameters;
+   check(a.operation==='bond'&&a.amount===1&&b&&i.target.kind==='body'&&i.capability.capability==='material.bond'&&q?.otherBody===a.to&&q.materialSlot===b.materialSlot&&q.areaM2===b.areaM2&&q.thicknessM===b.thicknessM&&typeof q.linkId==='string'&&q.linkId.length>0);
+  }
   const event=session.captureMaterialObservation(observer,o.objective,p.sequence,'action',x=>{
    const signals=measure(x);if(signals===null)return null;check(Array.isArray(signals)&&signals.length<=16);
    const stock=signals.find(s=>s.name===o.objective.metric&&s.unit===o.objective.unit),amount=signals.find(s=>s.name==='amount'&&s.unit===a.unit);
