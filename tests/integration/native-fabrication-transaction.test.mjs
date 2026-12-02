@@ -47,3 +47,34 @@ test('REALISATIO native disk authority, projection, refusal, retry and observati
  assert.deepEqual(await new NativeFabricationTransactions(ports).history(),stored.records);
  const corrupt=structuredClone(stored);corrupt.records[1].evidence.prepared.receipt.workUJ=0;const badTx=new NativeFabricationTransactions({...ports,authority:{load:()=>corrupt,compareAndSwap:()=>false}});await assert.rejects(badTx.history(),/record integrity/);
 });
+
+test('REALISATIO passive native assembly and later observation recovery from reopened disk authority',async t=>{
+ const c=cfg(0);c.supports=[];c.matter.slots.find(x=>x.id==='a').positionM=[0,.1,0];c.matter.slots.find(x=>x.id==='b').positionM=[0,0,0];
+ const b0=c.matter.slots.find(x=>x.id==='b');
+ for(const [id,pos] of [['c',[.1,0,0]],['d',[-.1,0,0]]]){c.matter.slots.push({...structuredClone(b0),id,positionM:pos});c.bodies.push(b(id));}
+ c.matter.actors[0].positionM=[0,.1,0];c.actorBindings=[{actorId:'agent',bodyId:'a'}];
+ const state=v.create(c),A='w:human:1',s=new PerceptioSession(new ZetaGameBridge({worldId:'w',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),()=>[]);s.capture();
+ const dir=await mkdtemp(join(tmpdir(),'fabricatio-assembly-'));t.after(()=>rm(dir,{recursive:true,force:true}));const file=join(dir,'world.json'),initial={version:1,scope:'w',checkpoint:v.checkpoint(state),records:[]};
+ const disk=await FabricationFileAuthority.open(file,initial),ports={hydros,authority:disk,bindActor:()=> 'agent',authorize:()=>true,pin:'3e682337d4d053f28d19c18a6d0ebedceab33036'};
+ let journal={version:1,entries:[]};const runtime=await UniversalRuntime.open({scope:'w',readBarrier:()=>s.publicView().tick,journalStore:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}},providers:[{id:'zeta',version:'1.28.0',offers:[],resolve:r=>r}]});
+ const tx=new NativeFabricationTransactions(ports),real=new Realisatio({transactions:tx,hydros,projectPhysicalWorld,observeLocally:()=>false});
+ const driver=new FabricatioDriver(runtime,s,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,nativeFabrication:tx,realisatio:real});
+ const joint=(id,target)=>({command:{id,kind:'funded-attach-joint',actor:'agent',connectorBodyId:'b',gripGroup:'connector-grip',a:'b',b:target,jointId:id,jointKind:'ball',contactIndex:'centroid',maxGapM:.01,maxForceN:100,maxTorqueNm:10,maxMotorEffort:0},witnesses:[{kind:'joint-present',jointId:id}]});
+ const plan={version:1,id:'fab-joints',expectedRevision:0,maxDurationS:0,budgets:[{actorId:'agent',maxWorkUJ:60000}],stages:[
+ {command:{id:'fab-hold-connector',kind:'funded-constrain',actor:'agent',body:'b',group:'connector-grip',constraintKind:'grip',contactIndices:[0,1,2,3],preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02},witnesses:[{kind:'grip-active',group:'connector-grip'}]},
+ joint('fab-bc','c'),joint('fab-bd','d'),
+ {command:{id:'fab-release-connector',kind:'release-constraint',actor:'agent',group:'connector-grip'},witnesses:[{kind:'grip-released',group:'connector-grip'}]}]};
+ const q={id:plan.id,scope:'w',observer:A,tick:s.publicView().tick,expectedRevision:0,sourceProvenance:null,resources:['b','c','d'].map(slotId=>({slotId,massG:2000})),plan};
+ const result=await driver.commitNativeFabrication(q);assert.equal(result.status,'committed');assert.equal(result.receipt.workUJ,60000);assert.equal(result.learning.status,'not-observed');
+ const view=await driver.projectNativeFabrication(),assembly=view.fabricationAssemblies.find(a=>a.bodyIds.includes('b'));
+ assert.deepEqual(assembly.bodyIds,['b','c','d']);assert.equal(assembly.nativeStockMassG,6000);assert.equal(view.projection.joints.length,2);assert.equal(view.revision,4);
+ assert.deepEqual(v.audit(v.restore((await disk.load()).checkpoint)).constituentG,v.audit(state).constituentG);
+ // Recover from a reopened authoritative store and restored private session at a later barrier.
+ const cp=s.checkpoint(),u=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),()=>[]);u.step();u.capture();
+ const reopened=await FabricationFileAuthority.open(file),newTx=new NativeFabricationTransactions({...ports,authority:reopened}),newReal=new Realisatio({transactions:newTx,hydros,projectPhysicalWorld,observeLocally:()=>true});
+ const restoredRuntime=await UniversalRuntime.open({scope:'w',readBarrier:()=>u.publicView().tick,journalStore:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}},providers:[{id:'zeta',version:'1.28.0',offers:[],resolve:r=>r}]});
+ const restoredDriver=new FabricatioDriver(restoredRuntime,u,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,nativeFabrication:newTx,realisatio:newReal});
+ const before=await reopened.load();assert.equal((await restoredDriver.recoverNativeFabrication(q.id)).status,'recorded');
+ const experience=u.physicalFabricationReport(A)[0];assert.equal(experience.observedTick,u.publicView().tick);assert.equal(experience.experience.transactionTick,q.tick);assert.ok(experience.observedTick>q.tick);assert.deepEqual(await reopened.load(),before);
+ assert.equal((await restoredDriver.recoverNativeFabrication(q.id)).status,'recorded');assert.equal(u.physicalFabricationReport(A).length,1);
+});
