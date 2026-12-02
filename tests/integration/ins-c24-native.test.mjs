@@ -30,9 +30,9 @@ const cfg=g=>({matter:{registry:reg.snapshot(),materials:['soil','water','rock']
  const driver=new FabricatioDriver(runtime,session,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,instrumentExperiments:ins});
  const request=id=>({id,observer:A,tick:session.publicView().tick});
  visible=false;assert.equal((await driver.observeInstrumentExperiment(request('strong'))).status,'not-observed');visible=true;
- const a=await driver.observeInstrumentExperiment(request('strong')),b=await driver.observeInstrumentExperiment(request('weak'));
- assert.equal(a.feedback.evidence.instrumented.status,'native-partition-realized-in-sandbox');assert.ok(a.feedback.evidence.instrumented.workSpentUJ>=40050&&a.feedback.evidence.instrumented.workSpentUJ<=40051);assert.equal(b.feedback.evidence.instrumented.workSpentUJ,20000);
- assert.equal(b.feedback.evidence.instrumented.status,'native-refused');assert.equal(a.feedback.evidence.comparison.efficiencyGain,null);
+ const a=await driver.observeInstrumentExperiment(request('strong')),weakResult=await driver.observeInstrumentExperiment(request('weak'));
+ assert.equal(a.feedback.evidence.instrumented.status,'native-partition-realized-in-sandbox');assert.ok(a.feedback.evidence.instrumented.workSpentUJ>=40050&&a.feedback.evidence.instrumented.workSpentUJ<=40051);assert.equal(weakResult.feedback.evidence.instrumented.workSpentUJ,20000);
+ assert.equal(weakResult.feedback.evidence.instrumented.status,'native-refused');assert.equal(a.feedback.evidence.comparison.efficiencyGain,null);
  const report=session.instrumentFunctionReport(A);assert.equal(report.length,2);assert.equal(report.reduce((n,x)=>n+x.realized,0),1);assert.equal(report.reduce((n,x)=>n+x.refused,0),1);assert.deepEqual(session.instrumentFunctionReport(B),[]);
  assert.deepEqual(await driver.observeInstrumentExperiment(request('strong')),a);assert.equal(store.records.length,2);assert.deepEqual(v.checkpoint(s),baseline);assert.deepEqual(v.checkpoint(weak),wb);
  const cp=session.checkpoint(),restored=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),()=>[]);assert.deepEqual(restored.instrumentFunctionReport(A),report);
