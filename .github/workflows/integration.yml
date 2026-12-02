@@ -434,3 +434,32 @@ jobs:
           path: MORPHOS
           persist-credentials: false
       - run: node --test Coupling/tests/structural-observation.test.mjs Coupling/tests/integration/structura-actio-native.test.mjs
+  artifex-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: b225eacd3c3453f1fec9457e97305ac5e7886011
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 28aa93f542e027e700fa7feb96d2026e145b1a1d
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/artifex-native.test.mjs

@@ -1,0 +1,45 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as h from '../../../HYDROS/index.js';
+import * as m from '../../../MORPHOS/src/index.js';
+import {artifexHypothesis} from '../../../ZETA/src/artifex.mjs';
+import {artifexGripCommand,artifexAdvanceCommand,artifexProgress} from '../../adapters/zeta/artifex-mechanics.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+import {closedMatterBalance} from '../../src/verificatio.mjs';
+const zero=[0,0,0],sig=(name,unit,value)=>({name,unit,value,sigma:0});
+test('ARTIFEX: two locally evaluated hypotheses, native dual grip, measured concerted actuation and loss guard',()=>{
+ const reg=new h.HydrosMaterials();reg.registerSubstance({id:'rock',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const slot=(id,positionM)=>({id,kind:'bulk',positionM,grams:[[2000,0,0]],porosity:0,areaM2:1,capacityM3:1}),body=id=>({id,velocityMps:zero,angularMomentum:zero,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0}),actor=(id,positionM)=>({id,positionM,reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10});
+ const port=h.cinematicaPhysicalWorldPort,initial=port.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'rock',revision:1},latentUJPerG:null}],slots:[slot('a',[-.1,0,0]),slot('b',[.1,0,0]),slot('object',zero),slot('reference',[0,.15,0])],actors:[actor('aa',[-.1,0,0]),actor('bb',[.1,0,0])],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:['a','b','object','reference'].map(body),supports:[],actorBindings:[{actorId:'aa',bodyId:'a'},{actorId:'bb',bodyId:'b'}]});
+ const world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m,{observationVersion:5}),{scope:'w',state:initial});
+ const tick=1,phys={energy:90,hydration:90,rest:90,satiety:90};
+ const context=(obs,i)=>{
+  const hand=i===0?'a':'b',observer='w:human:'+(i+1),actorId=i===0?'aa':'bb',contact=obs.contacts.points.find(p=>p.a===hand&&p.b==='object');
+  if(!contact)return null;
+  const a=obs.bodies.find(b=>b.id==='object'),b=obs.bodies.find(b=>b.id==='reference');
+  // Explicit axis-aligned fixture only: measured face centers from native pose and dimensions.
+  const row=(id,kind,subject,p,n,extra=[])=>({id,kind,subject,tick,observer,signals:[...p.map((x,j)=>sig('point-'+['x','y','z'][j],'m',x)),...n.map((x,j)=>sig('normal-'+['x','y','z'][j],'scalar',x)),...extra]});
+  const rows=[row('face-object','artifex-surface','object',[a.positionM[0],a.positionM[1]+a.shape.halfM[1],a.positionM[2]],[0,1,0]),row('face-ref','artifex-surface','reference',[b.positionM[0],b.positionM[1]-b.shape.halfM[1],b.positionM[2]],[0,-1,0]),row('grip','artifex-grip-contact','object',contact.pointM,contact.normalAtoB,[sig('manipulator:'+hand,'label',1)])];
+  const r=artifexHypothesis({observer,rows},{body:'object',reference:'reference'},tick,phys);assert.equal(r.status,'hypothesis');
+  return {hypothesis:r.hypothesis,binding:{humanId:observer,actorId,bodyId:hand},admitted:true,physicalRevision:obs.revision};
+ };
+ const grip=(obs,i,p=context(obs,i))=>artifexGripCommand(obs,p,{tick,id:'grip-'+i,group:'g'+i,preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02});
+ let obs=world.observe().observation;const p0=context(obs,0),bad=structuredClone(p0);bad.hypothesis.gripPointM[1]+=1;assert.equal(grip(obs,0,bad),null);
+ assert.throws(()=>grip(obs,0,{...p0,admitted:false}));
+ const g0=world.step(grip(obs,0));assert.equal(g0.status,'committed');obs=g0.observation;
+ assert.throws(()=>grip(obs,0,p0));
+ const g1=world.step(grip(obs,1));obs=g1.observation;assert.ok(obs.actors.every(a=>a.activeGripIds.length===1));
+ const ps=[context(obs,0),context(obs,1)],wrenches=[{actor:'aa',forceN:[0,10,0],torqueNm:zero},{actor:'bb',forceN:[0,10,0],torqueNm:zero}];
+ const options={tick,id:'move',durationS:.01,substeps:4,iterations:48,wrenches};
+ assert.throws(()=>artifexAdvanceCommand(obs,[ps[0],ps[0]],options));
+ const cmd=artifexAdvanceCommand(obs,ps,options);assert.ok(cmd);
+ const moved=world.step(cmd),report=artifexProgress(obs,moved,'object',ps[0].hypothesis.displacementM);
+ assert.ok(report.progressM>0);assert.ok(report.activeGripIds.length===2);assert.ok(moved.receipt.result.actuationReceipts.reduce((s,r)=>s+r.workUJ,0)>0);
+ assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
+ const scene=new m.StructureScene('w',moved.observation),physical=world.nativeState(),restored=port.restore(port.checkpoint(physical));assert.deepEqual(restored,physical);
+ assert.deepEqual(new m.StructureScene('w',h.physicalObservationPortV5.world(restored)).snapshot(),scene.snapshot());
+ const released=world.step({id:'end-a',kind:'release-constraint',expectedRevision:moved.observation.revision,actor:'aa',group:'g0'});
+ const now=released.observation,again=ps.map(p=>({...p,physicalRevision:now.revision}));
+ assert.equal(artifexAdvanceCommand(now,again,{...options,id:'after-loss'}),null);
+ console.log('ARTIFEX_NATIVE '+JSON.stringify({progressM:report.progressM,displacementM:report.displacementM,activeGripIds:report.activeGripIds,revision:moved.observation.revision,workUJ:moved.receipt.result.actuationReceipts.reduce((s,r)=>s+r.workUJ,0)}));
+});
