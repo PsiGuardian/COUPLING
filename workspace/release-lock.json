@@ -248,6 +248,7 @@
     "Coupling/imago/src/gzip.js": "e64feffe9a2870430593595a7c41de092a69099d5ae9eea114239bef4db92ecd",
     "Coupling/imago/src/historical-sprite.js": "deb4c1b2d7362e58486b5b7c9c6872fe756f54948b26e315e0c761dadc4ea416",
     "Coupling/package.json": "db8e724cebc792580f99b6b517bae6d05e7ab209ef475d8d58e19dc57643b2e5",
+    "Coupling/src/aetas-receipt.js": "5a236ef14075fa55ce6faf82478efdbcf45eaed718d6ecede1e15a3c4812ccfa",
     "Coupling/src/confluentia.js": "68b9b4f03f3f84ef030961db60cdbb720c39a90eb0759898a77419deba76e63f",
     "Coupling/src/dominium-session.js": "3f8674836305b53d40ce0900f03560c6276cdb38ce3ba4fe8af979d86cefd689",
     "Coupling/src/fauna-projection.js": "e97cfc71adbc8826faf14484ef11065b296f4c248073f041db7fb089e92aa780",

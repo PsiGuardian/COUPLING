@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {assertAetasReceipt} from '../src/aetas-receipt.js';
+const before=()=>({version:1,tick:7,organismKey:'human:1',regionIds:['torso','neck'],stocksMicro:[79_000_000,1_000_000],damagePpm:[1000,2000]});
+const after=()=>({...before(),stocksMicro:[78_999_900,1_000_000],damagePpm:[950,2100],addedPpm:[0,100],repairedPpm:[50,0],paidMicro:[100,0]});
+test('funded local repair and simultaneous degradation elsewhere',()=>assert.equal(assertAetasReceipt(before(),after()),true));
+test('stationary receipt does not require repair or payment',()=>assert.equal(assertAetasReceipt(before(),{...before(),addedPpm:[0,0],repairedPpm:[0,0],paidMicro:[0,0]}),true));
+test('rejects free repair',()=>assert.throws(()=>assertAetasReceipt(before(),{...after(),paidMicro:[0,0],stocksMicro:before().stocksMicro}),/unfunded/));
+test('rejects payment charged to a different region',()=>assert.throws(()=>assertAetasReceipt(before(),{...after(),stocksMicro:[79_000_000,999_900]}),/local reserve/));
+test('rejects insufficient local stock despite abundant global stock',()=>{const b={...before(),stocksMicro:[80_000_000,0]};assert.throws(()=>assertAetasReceipt(b,{...b,stocksMicro:[79_999_900,0],damagePpm:[1000,1950],addedPpm:[0,0],repairedPpm:[0,50],paidMicro:[0,100]}),/local reserve/);});
+test('rejects changed identities and stale ticks',()=>{assert.throws(()=>assertAetasReceipt(before(),{...after(),regionIds:['neck','torso']}),/identity/);assert.throws(()=>assertAetasReceipt(before(),{...after(),tick:8}),/tick/);});
+test('rejects damage fabrication and invalid quantization',()=>{assert.throws(()=>assertAetasReceipt(before(),{...after(),damagePpm:[949,2100]}),/damage balance/);assert.throws(()=>assertAetasReceipt(before(),{...after(),paidMicro:[100.1,0]}),/reserve/);});
+test('rejects saturation overflow and unused repair debit',()=>{assert.throws(()=>assertAetasReceipt(before(),{...after(),addedPpm:[1_000_000,100]}),/damage balance/);assert.throws(()=>assertAetasReceipt(before(),{...after(),paidMicro:[100,1]}),/unused debit/);});
+test('validation does not mutate either input',()=>{const b=before(),a=after(),snapshot=structuredClone([b,a]);assertAetasReceipt(b,a);assert.deepEqual([b,a],snapshot);});
+test('rejects cross-organism receipts',()=>assert.throws(()=>assertAetasReceipt(before(),{...after(),organismKey:'animal:1'}),/organism identity/));
+test('rejects sparse regional identity vectors',()=>{const ids=['torso',,'neck'];const b={...before(),regionIds:ids};assert.throws(()=>assertAetasReceipt(b,{...after(),regionIds:ids}),/region identity/);});
