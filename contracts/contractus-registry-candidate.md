@@ -1,0 +1,2 @@
+# CONTRACTUS — registry candidate
+Registry with exact capability matching; provider-qualified references carry generation but do not resolve lifetime or authority. Intent and result validation checks correlation, capability, provider and ticks; no payload execution or authentication, no replay ledger, no physical proof. Fixture provider named hydros is not the native solver. Three targeted tests passed locally under Node 22.16.0: node --test tests/registry.test.mjs. Global suite and native integration not run. Version unchanged; AETAS untouched.
