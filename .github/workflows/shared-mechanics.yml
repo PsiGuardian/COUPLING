@@ -1,0 +1,31 @@
+name: SYNCHRONIA CP-03 candidate
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  shared-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: a70daba323f04d2e442b217eab045a147788944a
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/shared-mechanics-native.test.mjs
+        env:
+          SHARED_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          SHARED_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS

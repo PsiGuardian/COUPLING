@@ -169,6 +169,7 @@
     "Coupling/adapters/hydros/habitat-visual.js": "754466a5e24f49077a067f20c4dd699989b6beb8e945a43a8472823161a26997",
     "Coupling/adapters/hydros/matter-port.js": "4ca7e2b824dbe06476a65c9b18084635124fb3e9c111a0901e0fd39a600bd728",
     "Coupling/adapters/hydros/physical-observation.mjs": "c743b3a51076ca0764378cb5bf47a82d25e76dda7b70c9c3e9c22b1cd0d3afba",
+    "Coupling/adapters/hydros/shared-mechanics.mjs": "0e50939c76be29eff00922c25eaad25b7c31af2c77be286c9c1cb2da54b58d5d",
     "Coupling/adapters/morphos/anatomia-port.js": "8fe85147a4e93ecaaecf27d9baa8b64342156210463997842e1bf82987f1d537",
     "Coupling/adapters/morphos/convergence-checkpoint.mjs": "6cbfe55533b74d8001502b1c126d1d60d4c18004e0ab512296ef18d51deeb199",
     "Coupling/adapters/morphos/dominium-visual.js": "e7691dcae72b5162f8fb12fb962a7b8bb132c18fddec34298dc57c8e012c6b14",
