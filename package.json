@@ -15,7 +15,21 @@
     "test:temporal": "node --test tests/temporis.test.mjs",
     "test:transactio": "node --test tests/transactio.test.mjs",
     "test:causalitas": "node --test tests/causalitas.test.mjs",
-    "benchmark:scalabilitas": "node benchmarks/scalabilitas.mjs"
+    "benchmark:scalabilitas": "node benchmarks/scalabilitas.mjs",
+    "test:universalis": "node --test tests/universalis.test.mjs"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "exports": {
+    ".": "./src/universalis.mjs",
+    "./universalis": "./src/universalis.mjs",
+    "./contractus": "./src/contractus-registry.mjs",
+    "./temporis": "./src/temporis.mjs",
+    "./transactio": "./src/transactio.mjs",
+    "./causalitas": "./src/causalitas.mjs",
+    "./persistentia": "./src/persistentia.mjs",
+    "./scalabilitas": "./src/scalabilitas.mjs",
+    "./verificatio": "./src/verificatio.mjs",
+    "./representation": "./src/representation-feed.mjs",
+    "./physical-observation": "./src/physical-observation.mjs"
+  }
 }
