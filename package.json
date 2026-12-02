@@ -30,6 +30,7 @@
     "./scalabilitas": "./src/scalabilitas.mjs",
     "./verificatio": "./src/verificatio.mjs",
     "./representation": "./src/representation-feed.mjs",
-    "./physical-observation": "./src/physical-observation.mjs"
+    "./physical-observation": "./src/physical-observation.mjs",
+    "./cooperatio": "./adapters/zeta/cooperatio-transport.mjs"
   }
 }

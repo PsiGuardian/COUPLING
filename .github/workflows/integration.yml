@@ -267,3 +267,20 @@ jobs:
         env:
           HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_OBSERVATION_ROOT: ${{ github.workspace }}/MORPHOS
+  cooperatio-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 7640cd077fef5b7695cb5231ccf231a0e148c275
+          path: ZETA
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/cooperatio-native.test.mjs
