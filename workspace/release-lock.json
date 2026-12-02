@@ -196,6 +196,7 @@
     "Coupling/adapters/zeta/cooperatio-transport.mjs": "96137041bd33b70dfde25c27eb7a34a48c6b890b2ef3500aa2f060a6fb4fa820",
     "Coupling/adapters/zeta/fabricatio-driver.mjs": "1c66346b9d556ddaa90265313da2194d8193b7d18e9f78989e38b14be01ee8e2",
     "Coupling/adapters/zeta/game-worker.js": "51c51b3e8f0c824ec027a29cca03d6b6a77821640eabc256af03f8c9ae42805f",
+    "Coupling/adapters/zeta/gubernatio.mjs": "f8c39adec3c6dda9913ef6e978dd5dfeb710a7db29f3a2bab4dbc359eb82c3bc",
     "Coupling/adapters/zeta/intentio-transport.mjs": "015391541f4b564b6ed4041523f0835b17887711d9f53fa0d23fe87975961589",
     "Coupling/adapters/zeta/lab-host.js": "773941b590a3a7f87a71d36112e8ec60a9b55e41e511bb8b79bc6957cbb9c288",
     "Coupling/adapters/zeta/material-agency.mjs": "5ace10585ecaf5add7b5f12acb479afa65f4b380936898dc62126ef20f7b217c",

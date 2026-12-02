@@ -51,7 +51,7 @@ jobs:
           ref: 991611da5f19e5de5ead5a92e710ca2cc2299650
           path: MORPHOS
           persist-credentials: false
-      - run: node --test Coupling/tests/motus.test.mjs Coupling/tests/motus-bundle.test.mjs Coupling/tests/integration/motus-native.test.mjs
+      - run: node --test Coupling/tests/motus.test.mjs Coupling/tests/gubernatio.test.mjs Coupling/tests/motus-bundle.test.mjs Coupling/tests/integration/motus-native.test.mjs
         env:
           HC_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           HC_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
