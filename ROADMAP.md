@@ -35,3 +35,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État du candidat PERSISTENTIA
 0.7.0 candidat sur main : [commit 11fedf7](https://github.com/PsiGuardian/COUPLING/commit/11fedf71e9d0a2a4bd215a5a808f1b564aea6ed9), [CI 1332/1332](https://github.com/PsiGuardian/COUPLING/actions/runs/46845763094), [rapport et condition de promotion](contracts/persistentia-v1-candidate.md). Les quatre jobs du candidat sont réussis. Promotion conditionnée à la synchronisation des métadonnées ARKHÉ et à la CI de la composition finale. Prochain jalon après promotion : 0.8.0 SCALABILITAS.
+
+### État du candidat SCALABILITAS
+0.8.0 candidat sur main : [commit e2afb0b](https://github.com/PsiGuardian/COUPLING/commit/e2afb0b115cec832b8ae1f1f349d5cc7d67197eb), [CI 1342/1342](https://github.com/PsiGuardian/COUPLING/actions/runs/46847639098), [rapport](contracts/scalabilitas-v1-candidate.md). Budgets natifs, indexation, graphe optimisé, transmission différentielle et workers CPU de lecture validés. Promotion après PERSISTENTIA et synchronisation de la composition de référence. Prochain jalon autonome après promotion : 0.9.0 VERIFICATIO.
