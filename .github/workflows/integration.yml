@@ -376,3 +376,32 @@ jobs:
           path: MORPHOS
           persist-credentials: false
       - run: node --test Coupling/tests/integration/actio-native.test.mjs
+  fabricatio-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 8c4ec0208e89ca325253bae5187fe32c2497c2e9
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 19c3b6405612923437c44a1493c25f5892731647
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/fabricatio-native.test.mjs

@@ -1,0 +1,61 @@
+// FABRICATIO candidate: one native decision cycle, no parallel physical state.
+import {dispatchAgency,recoverAgency} from './material-agency.mjs';
+import {dispatchActio} from './actio-driver.mjs';
+const check=b=>{if(!b)throw Error('FABRICATIO host cycle');};
+const copy=x=>structuredClone(x);
+function measured(measure,objective,input){
+ const signals=measure(copy({...input,objective}));if(signals===null)return null;
+ check(Array.isArray(signals)&&signals.length<=16);
+ const amount=signals.find(s=>s?.name==='amount'&&s.unit===input.action.unit),metric=signals.find(s=>s?.name===objective.metric&&s.unit===objective.unit);
+ return amount?.sigma===0&&amount.value===input.action.amount&&metric&&Number.isFinite(metric.value)&&Number.isFinite(metric.sigma)&&metric.sigma>=0?signals:null;
+}
+export class FabricatioDriver{
+ #r;#s;#t;#read;#bind;#measure;#busy=false;
+ constructor(runtime,session,transport,{readLocal,bind,measure}){
+  check(typeof runtime?.advance==='function'&&typeof session?.fabricatioRound==='function'&&typeof session.advanceFabricatio==='function'&&typeof transport?.round==='function'&&[readLocal,bind,measure].every(x=>typeof x==='function'));
+  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;
+ }
+ async cycle(){
+  check(!this.#busy);this.#busy=true;const r=this.#r,s=this.#s,t=this.#t,report={settlements:[],dispatches:[]};
+  try{
+   const before=await r.advance(()=>{s.capture();return {tick:s.publicView().tick,agencies:s.pendingMaterialAgencies()};});report.tick=before.tick;
+   // Reconcile and settle regardless of the social lifecycle; no rollback on expiry.
+   for(const {observer,objective,intent} of before.agencies){
+    if(intent.kind!=='material')continue;
+    if(intent.dispatch!=='confirmed')await recoverAgency(r,s,objective,observer,{onAbsent:p=>{
+      if(p.dispatch==='proposed'&&s.publicView().tick>p.tick)report.settlements.push({observer,subject:p.subject,...s.discardUndispatchedMaterial(observer,objective,p.sequence)});
+    }});
+    await r.advance(()=>{
+     const p=s.materialPending(observer,objective);if(!p||p.kind!=='material'||p.dispatch!=='confirmed')return;
+     const tick=s.publicView().tick;if(tick<=p.tick)return;
+     const first=s.privateHistory(observer)?.rows.find(x=>x.id===p.subject+':action');
+     if(tick-p.tick>32){report.settlements.push({observer,subject:p.subject,...s.closeUnobservedMaterial(observer,objective,p.sequence)});return;}
+     if(!first||first.tick>=tick)return;
+     const last=s.captureMaterialObservation(observer,objective,p.sequence,'outcome',x=>measured(this.#measure,objective,x));
+     if(last)report.settlements.push({observer,subject:p.subject,...s.materialOutcome(observer,objective,{action:p.action,actionId:first.id,outcomeId:last.id})});
+    });
+   }
+   const frame=await r.advance(()=>{
+    const social=t.round(s,this.#read),cp=t.checkpoint();check(social.tick===before.tick&&cp.lastRound===before.tick);
+    return {social,agreements:cp.rows,round:s.fabricatioRound(this.#read,cp.rows)};
+   });
+   report.social=copy(frame.social);report.decisions=copy(frame.round.decisions);
+   for(const d of frame.round.decisions){
+    const p=d.intent;if(!d.objective||!p||p.kind!=='material'||p.dispatch!=='proposed'||p.tick!==before.tick||d.vitalPriority)continue;
+    let result;
+    if(d.agendaOwner==='collective'){
+     const e=frame.agreements.find(e=>e.offer.id===d.offerId&&e.status==='active');if(!e)continue;
+     result=await dispatchActio(r,s,t,e.offer,d.observer,{readLocal:this.#read,bind:(p,o)=>this.#bind(copy(p),copy(o.objective)),measure:x=>measured(this.#measure,d.objective,x)});
+    }else{
+     result=await dispatchAgency(r,s,d.objective,d.observer,i=>{
+      const first=s.captureMaterialObservation(d.observer,d.objective,i.sequence,'action',x=>measured(this.#measure,d.objective,x));
+      return first?this.#bind(copy(i),copy(d.objective)):null;
+     });
+    }
+    report.dispatches.push({observer:d.observer,subject:p.subject,status:result.status});
+   }
+   const after=await r.advance(()=>{check(t.checkpoint().lastRound===s.publicView().tick);return s.advanceFabricatio(this.#read,t.checkpoint().rows);});
+   check(after.tick===before.tick+1);return {...report,nextTick:after.tick,materialRoutes:copy(after.materialRoutes)};
+  }finally{this.#busy=false;}
+ }
+}
