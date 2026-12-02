@@ -10,7 +10,7 @@ import {captureBundle,restoreBundle,saveBundle,CheckpointCoordinator} from '../.
 import {openFileJournal} from '../../adapters/transactio/file-journal.mjs';
 const sensor=m=>m;
 function makeSensors(feeds){return ({observer,tick})=>{if(!feeds.has(observer))feeds.set(observer,new SubjectiveFeed(observer,sensor));return feeds.get(observer).sample(tick,[]);};}
-const clockPorts=(z,h)=>[nativeDurationPort({id:'hydros',period:1,order:0,readSeconds:()=>h.snapshot().state.time,step:dt=>h.step(dt)}),nativeTickPort({id:'zeta',period:4,order:1,readTick:()=>z.publicView().tick,step:()=>z.stepExperimental({predictive:true})})];
+const clockPorts=(z,h)=>[nativeDurationPort({id:'hydros',period:1,order:0,readSeconds:()=>h.snapshot().state.time,step:dt=>h.step(dt)}),nativeTickPort({id:'zeta',period:4,order:1,readTick:()=>z.publicView().tick,step:()=>z.stepExperimental({predictive:true,strategic:true})})];
 function ports(z,h,t,g,f){return [
  {id:'feeds',version:'1.0.0',capture:()=>[...f.values()].map(x=>x.snapshot()),validate:(s,b)=>Array.isArray(s)&&s.every(x=>x.tick<=Math.floor(b/4)),restore:s=>new Map(s.map(x=>[x.observer,SubjectiveFeed.restore(x,sensor)]))},
  {id:'zeta',version:'1.22.0',capture:()=>z.checkpoint(),validate:(s,b)=>s.tick===Math.floor(b/4),restore:(s,p)=>PerceptioSession.restore(s,x=>ZetaGameBridge.restore(x),makeSensors(p.get('feeds')))},

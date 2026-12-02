@@ -39,6 +39,12 @@ jobs:
           node-version: '22'
       - uses: actions/checkout@v4
         with:
+          repository: PsiGuardian/ZETA
+          ref: 8e40af662a11eb7d97066f9d7c2babaad7a0ddfc
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: PsiGuardian/HYDROS
           ref: 28cf77a11179399c8c6833efb55d1843abe2cef7
           path: HYDROS
