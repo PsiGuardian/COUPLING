@@ -13,7 +13,25 @@ test('AUCTORITAS shared native proxy world: consume measured positions, no ecolo
  // Reduced inertial proxies for every founder, not anatomical bodies or locomotor controllers.
  const chosen=first.organisms.find(a=>a.kind==='human'&&np.path(config,a.body.position,{x:a.body.position.x+.01,z:a.body.position.z},1.8).accepted);assert.ok(chosen);
  const bindings=first.organisms.map((a,i)=>({organismId:a.id,groupId:'g'+i,bodyId:'b'+i}));
- const bodies=first.organisms.map((a,i)=>({id:bindings[i].bodyId,positionM:[a.body.position.x,a.body.position.y??0,a.body.position.z],shape:{kind:'sphere',radiusM:.01},massKg:1,fixed:false,velocityMps:a.id===chosen.id?[.25,0,0]:zero,angularMomentum:zero,orientation:[1,0,0,0],friction:0,restitution:0}));
+ // Initial binding fixture: separate overlapping reduced proxies with native
+ // habitat-valid positions. This is placement before the first binding, not
+ // a second locomotion update or a change to the physical contact solver.
+ const placed=[];
+ function initialProxy(a){
+  const origin={...a.body.position,y:a.body.position.y??0},medium=a.species==='fish'?'water':a.species==='bird'?'air':'land',candidates=[origin];
+  for(let i=1;i<=16;i++){
+   const d=i*.04;
+   if(medium==='water'){
+    for(const sign of [-1,1]){const p=h.wildlifePort.move(config,medium,origin,{...origin,z:origin.z+sign*d},d+.02);candidates.push({...p,y:origin.y});}
+   }else if(medium==='air'){candidates.push({...origin,y:origin.y+d});}
+   else for(const [x,z] of [[d,0],[-d,0],[0,d],[0,-d]]){
+    const p={x:origin.x+x,z:origin.z+z,y:origin.y};if(np.path(config,origin,p,d+.01).accepted)candidates.push(p);
+   }
+  }
+  const p=candidates.find(p=>(a.kind==='human'?np.path(config,p,p,1).accepted:h.wildlifePort.contains(config,medium,p))&&placed.every(q=>Math.hypot(p.x-q[0],p.y-q[1],p.z-q[2])>=.03));
+  assert.ok(p,'non-overlapping habitat-valid initial proxy '+a.id);const point=[p.x,p.y,p.z];placed.push(point);return point;
+ }
+ const bodies=first.organisms.map((a,i)=>({id:bindings[i].bodyId,positionM:initialProxy(a),shape:{kind:'sphere',radiusM:.01},massKg:1,fixed:false,velocityMps:a.id===chosen.id?[.25,0,0]:zero,angularMomentum:zero,orientation:[1,0,0,0],friction:0,restitution:0}));
  const groups=bindings.map(b=>({id:b.groupId,bodyIds:[b.bodyId],contractions:[]}));
  assert.ok(groups.length>16&&groups.length<=h.multitudoLimits.members);const cin=h.cinematicaPort.create({populationProfile:h.multitudoPort.profile,gravityMps2:zero,bodies,actuators:[]}),shared=connectSharedMechanics(h,{mode:'autonomia'}),host=new SharedMechanics(shared,{state:cin,groups});
  const batch=(z,host)=>sharedLocomotionBatch({representation:z.representation(),locomotion:z.locomotion(),observation:host.observe(),bindings,scope:'w:mechanics',offsetM:zero,calibrated:true});
