@@ -16,7 +16,7 @@ export class IntentioTransport{
   check(typeof base==='function'&&nat(limit)&&limit>0&&limit<=4096);
   return input=>{
    const {observer,tick}=input,rs=base(copy(input));check(human(observer)&&nat(tick)&&Array.isArray(rs)&&rs.length<=limit);
-   check(rs.every(r=>typeof r?.kind==='string'&&!r.kind.startsWith(this.#channel+'-')&&typeof r.id==='string'&&!r.id.startsWith(this.#channel+':')&&typeof r.subject==='string'&&!r.subject.startsWith(this.#channel+':')));
+   check(rs.every(r=>typeof r?.kind==='string'&&!(this.#channel==='intentio'?r.kind.startsWith('intentio-'):r.kind==='configuratio-offer'||r.kind.startsWith('configuratio-reply:'))&&typeof r.id==='string'&&!r.id.startsWith(this.#channel+':')&&typeof r.subject==='string'&&!r.subject.startsWith(this.#channel+':')));
    const messages=[];
    for(const e of this.#rows.values()){
     const o=e.offer;

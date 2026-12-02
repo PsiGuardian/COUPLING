@@ -38,6 +38,7 @@ export class ConstructioCoordinator{
   if(rows.some((r,i)=>r?.status!=='continue-hypothesis'||r.id!==id||r.tick!==tick||r.observer!==[o.requester,o.recipient][i]||!r.hypothesis))return null;
   return {offer:structuredClone(o),hypotheses:rows.map(r=>structuredClone(r.hypothesis))};
  }
+ usesMaterial(transport){return transport===this.#material;}
  reservations(){return this.#disjoint();}
  checkpoint(){return {version:1,material:this.#material.checkpoint(),mechanical:this.#mechanical.checkpoint()};}
  static restore(cp,barrier,materialCodec,mechanicalCodec){check(cp?.version===1&&cp.material.lastRound===cp.mechanical.lastRound);return new ConstructioCoordinator(IntentioTransport.restore(cp.material,barrier,materialCodec),restoreConfigurationTransport(cp.mechanical,barrier,mechanicalCodec));}

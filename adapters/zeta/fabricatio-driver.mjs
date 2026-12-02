@@ -13,7 +13,7 @@ export class FabricatioDriver{
  #r;#s;#t;#read;#bind;#measure;#construction;#busy=false;
  constructor(runtime,session,transport,{readLocal,bind,measure,construction=null}){
   check(typeof runtime?.advance==='function'&&typeof session?.fabricatioRound==='function'&&typeof session.advanceFabricatio==='function'&&typeof transport?.round==='function'&&[readLocal,bind,measure].every(x=>typeof x==='function'));
-  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function');this.#construction=construction;
+  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function'&&construction.usesMaterial?.(transport)===true);this.#construction=construction;
  }
  async cycle(){
   check(!this.#busy);this.#busy=true;const r=this.#r,s=this.#s,t=this.#t,report={settlements:[],dispatches:[]};

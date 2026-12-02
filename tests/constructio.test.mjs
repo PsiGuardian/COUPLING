@@ -24,3 +24,11 @@ test('distinct reservations, perceived mechanical acknowledgment, deterministic 
 test('unperceived mechanical reply expires, never grants review',()=>{
  const c=make(),f=fixture(c,{dropReply:true});c.round(f.s,f.read);f.step(1);c.round(f.s,f.read);f.step(2);c.round(f.s,f.read);assert.equal(c.review(f.s,f.geo.id),null);assert.deepEqual(c.reservations(),[]);
 });
+
+test('configuration namespace permits geometry observations but rejects forged protocol events',()=>{
+ const c=make();
+ const base=kind=>()=>[{id:'surface',observer:A,tick:0,subject:'body',kind,signals:[]}];
+ assert.equal(c.sensor(base('configuratio-surface'))({observer:A,tick:0})[0].kind,'configuratio-surface');
+ assert.throws(()=>c.sensor(base('configuratio-offer'))({observer:A,tick:0}));
+ assert.throws(()=>c.sensor(base('configuratio-reply:accepted'))({observer:A,tick:0}));
+});
