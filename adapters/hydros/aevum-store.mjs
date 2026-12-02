@@ -34,6 +34,10 @@ export class AevumStore{
   const updated=this.#db.prepare('UPDATE head SET seq=?,snapshot=?,digest=?,tip=? WHERE id=1 AND seq=? AND tip=?').run(seq,snapshot,digest,tip,h.seq,h.tip);
   check(Number(updated.changes)===1,'CAS');return {retry:false,result:JSON.parse(result)};
  });}
+ exportCheckpoint(){return this.#tx(()=>{
+  const {h,core}=this.#load();
+  return {version:1,world:h.world,genesis:h.genesis,sequence:h.seq,tip:h.tip,digest:h.digest,core};
+ });}
  exportSegment(first,last){return this.#tx(()=>{
   const {h}=this.#load();check(nat(first)&&nat(last)&&first>=1&&last>=first&&last<=h.seq&&last-first<1024,'segment bounds');
   const predecessor=first===1?h.genesis:this.#db.prepare('SELECT tip FROM journal WHERE seq=?').get(first-1)?.tip;
