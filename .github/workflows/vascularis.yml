@@ -1,0 +1,39 @@
+name: VASCULARIS native candidate
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'adapters/hydros/vascularis.mjs'
+      - 'tests/vascularis.test.mjs'
+      - 'tests/integration/vascularis-native.test.mjs'
+      - '.github/workflows/vascularis.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: COUPLING
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 31e89889afcda5f1ae4a76154f29c8615870370e
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 5b17b787eb09c7ed9a5e486a06d4bb4a5c404b7a
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test COUPLING/tests/vascularis.test.mjs COUPLING/tests/integration/vascularis-native.test.mjs HYDROS/tests/pulsatio.test.js
+        env:
+          VAS_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          VAS_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS

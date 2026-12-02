@@ -31,6 +31,7 @@
     "./verificatio": "./src/verificatio.mjs",
     "./representation": "./src/representation-feed.mjs",
     "./physical-observation": "./src/physical-observation.mjs",
-    "./cooperatio": "./adapters/zeta/cooperatio-transport.mjs"
+    "./cooperatio": "./adapters/zeta/cooperatio-transport.mjs",
+    "./vascularis": "./adapters/hydros/vascularis.mjs"
   }
 }

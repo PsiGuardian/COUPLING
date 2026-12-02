@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+import {connectVascularis} from '../../adapters/hydros/vascularis.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+const load=(root,p)=>import(pathToFileURL(resolve(root,p)).href);
+const z=[0,0,0],shape=g=>({kind:'box',halfM:[.05,.05+g*.00005,.05]});
+function createPulsatioFixture(h,{workUJ=1000000,headPa=1000}={}){
+ const reg=new h.HydrosMaterials();for(const [id,density] of [['matrix',2000],['water',1000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'synthetic'}},provenance:{kind:'test',source:'synthetic'}});
+ // Four boxes in a square: every ring edge has face contact;
+ // growth along Y is tangential to every transport interface.
+ const rows=[['a',[0,.5,0]],['b',[.1,.5,0]],['c',[.1,.5,.1]],['d',[0,.5,.1]]];
+ return h.cinematicaPhysicalWorldPort.create({materialModel:'condensed-rigid-v1',vascularPolicy:[{id:'ring',actorId:'agent',constituent:1,compartments:rows.map(([bodyId])=>({bodyId,role:'tissue',referenceG:0,referencePressurePa:0,stiffnessPaPerG:10,minG:25,maxG:200})),edges:[{id:'ab',a:'a',b:'b',conductanceGPerPaS:.1,maxRateGps:100},{id:'bc',a:'b',b:'c',conductanceGPerPaS:.1,maxRateGps:100},{id:'cd',a:'c',b:'d',conductanceGPerPaS:.1,maxRateGps:100},{id:'da',a:'d',b:'a',conductanceGPerPaS:.1,maxRateGps:100}],pump:{edgeId:'ab',headPa,sampleS:.125,contractSamples:2,relaxSamples:2}}],matter:{registry:reg.snapshot(),materials:['matrix','water'].map(id=>({ref:{id,revision:1},latentUJPerG:null})),slots:rows.map(([id,positionM])=>({id,kind:'bulk',positionM,grams:[[2000,0,0],[0,50,0]],porosity:0,areaM2:1,capacityM3:1})),actors:[{id:'agent',positionM:[0,.5,0],reachM:1,forceN:100,gripN:100,gripFriction:0,torqueNm:10,workUJ}],heatUJ:1e9,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:rows.map(([id])=>({id,shape:shape(50),velocityMps:z,angularMomentum:z,orientation:[1,0,0,0],friction:0,restitution:0})),supports:[],actorBindings:[{actorId:'agent',bodyId:'a'}],actorSegments:rows.slice(1).map(([bodyId])=>({actorId:'agent',bodyId}))});
+}
+
+test('PULSATIO native plan, prepare, projection, replay and retry',{skip:!process.env.VAS_HYDROS_ROOT||!process.env.VAS_MORPHOS_ROOT},async()=>{
+ const h=await load(process.env.VAS_HYDROS_ROOT,'index.js'),m=await load(process.env.VAS_MORPHOS_ROOT,'src/index.js');
+ const pw=h.cinematicaPhysicalWorldPort,api=connectVascularis(h),world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m,{observationVersion:5}),{scope:'vas',state:createPulsatioFixture(h)});
+ world.step({id:'tick',kind:'advance',expectedRevision:0,durationS:.125,substeps:1,iterations:32,skinM:.001});
+ const state=world.nativeState(),p=api.plan(state,'ring');assert.equal(p.native.selected.grams,12);
+ const input={state,networkId:'ring',expectedRevision:state.revision,transactionId:'vas-1',proposal:{sourceShape:shape(38),targetShape:shape(62)}};
+ const a=api.prepare(input);assert.deepEqual(world.nativeState(),state);assert.equal(a.observation.compartments[1].liquidG,62);assert.ok(a.receipt.result.pumpWorkUJ>0);
+ assert.throws(()=>api.prepare({...input,proposal:{...input.proposal,targetShape:shape(50)}}));assert.deepEqual(world.nativeState(),state);
+ const committed=world.step(a.command);assert.deepEqual(world.nativeState(),a.state);assert.deepEqual(committed.receipt,a.receipt);
+ assert.equal(world.step(a.command).status,'retry');assert.deepEqual(pw.restore(pw.checkpoint(world.nativeState())),world.nativeState());
+});
