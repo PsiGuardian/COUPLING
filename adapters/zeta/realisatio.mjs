@@ -2,8 +2,9 @@
 const check=(b,m)=>{if(!b)throw Error('REALISATIO: '+m);};
 const cp=structuredClone;
 function feedback(e,provenance){
- const q=e.request,p=e.prepared;
- return {contract:'FABRICATIO-physical-observation-v1',id:q.id,observer:q.observer,scope:q.scope,transactionTick:q.tick,provenance,sourceProvenance:q.sourceProvenance,baseRevision:q.expectedRevision,finalRevision:p?.finalRevision??q.expectedRevision,status:e.status,workUJ:p?.receipt.workUJ??0,reason:e.reason,operations:q.plan.stages.map(s=>s.command.kind),resources:cp(q.resources),changes:(p?.delta??[]).map(d=>({slotId:d.slotId,beforeMassG:d.before?.massG??null,afterMassG:d.after?.massG??null}))};
+ const q=e.request,p=e.prepared,i=q.instrumentAdmission;
+ const cut=i&&p?p.receipt.stages[1].receipt.result:null;
+ return {contract:'FABRICATIO-physical-observation-v1',id:q.id,observer:q.observer,scope:q.scope,transactionTick:q.tick,provenance,sourceProvenance:q.sourceProvenance,baseRevision:q.expectedRevision,finalRevision:p?.finalRevision??q.expectedRevision,status:e.status,workUJ:p?.receipt.workUJ??0,reason:e.reason,operations:q.plan.stages.map(s=>s.command.kind),resources:cp(q.resources),changes:(p?.delta??[]).map(d=>({slotId:d.slotId,beforeMassG:d.before?.massG??null,afterMassG:d.after?.massG??null})),...(i?{instrument:{hypothesisDigest:i.hypothesisDigest,sourceEvidence:i.sourceEvidence,accessEvidence:cp(i.accessEvidence),leaseId:i.leaseId,instrumentBodyId:i.instrumentBodyId,targetBodyId:i.targetBodyId,newBodyId:i.newBodyId,constitutive:cp(cut?.constitutive??null),fragments:(cut?.fragments??[]).map(f=>({bodyId:f.bodyId,massKg:f.massKg}))}}:{})};
 }
 export class Realisatio{
  #tx;#h;#p;#local;

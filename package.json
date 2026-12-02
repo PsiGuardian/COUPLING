@@ -40,6 +40,7 @@
     "./fabrication-authority-file": "./adapters/zeta/fabrication-authority-file.mjs",
     "./realisatio": "./adapters/zeta/realisatio.mjs",
     "./ins-c24": "./adapters/zeta/ins-c24.mjs",
-    "./reservatio": "./adapters/zeta/reservatio.mjs"
+    "./reservatio": "./adapters/zeta/reservatio.mjs",
+    "./executio": "./adapters/zeta/executio.mjs"
   }
 }

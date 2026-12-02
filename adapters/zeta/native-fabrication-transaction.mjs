@@ -11,10 +11,16 @@ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Obje
 const json=x=>JSON.stringify(canonical(x)),eq=(a,b)=>json(a)===json(b),hash=x=>createHash('sha256').update(json(x)).digest('hex');
 const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 function request(x){
- check(x&&['expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick','continuationOf,expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick'].includes(Object.keys(x).sort().join(','))&&id(x.id)&&id(x.scope)&&typeof x.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(x.observer)&&nat(x.tick)&&nat(x.expectedRevision)&&(x.sourceProvenance===null||digest(x.sourceProvenance)),'request');
+ check(x&&['expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick','continuationOf,expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick','expectedRevision,id,instrumentAdmission,observer,plan,resources,scope,sourceProvenance,tick'].includes(Object.keys(x).sort().join(','))&&id(x.id)&&id(x.scope)&&typeof x.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(x.observer)&&nat(x.tick)&&nat(x.expectedRevision)&&(x.sourceProvenance===null||digest(x.sourceProvenance)),'request');
  check(x.continuationOf===undefined||digest(x.continuationOf),'continuation provenance');
  check(x.plan?.id===x.id&&x.plan.expectedRevision===x.expectedRevision&&Array.isArray(x.plan.stages)&&x.plan.stages.length>=1&&x.plan.stages.length<=32,'native plan');
  check(Array.isArray(x.resources)&&x.resources.length>=1&&x.resources.length<=128&&x.resources.every(y=>id(y?.slotId)&&nat(y.massG)&&Object.keys(y).sort().join(',')==='massG,slotId')&&new Set(x.resources.map(y=>y.slotId)).size===x.resources.length,'resource claims');
+ if(x.instrumentAdmission!==undefined){
+  const i=x.instrumentAdmission;
+  check(i&&Object.keys(i).sort().join(',')==='accessEvidence,declaredCutAreaM2,hypothesisDigest,instrumentBodyId,leaseId,newBodyId,sourceEvidence,targetBodyId'&&id(i.leaseId)&&digest(i.hypothesisDigest)&&[i.instrumentBodyId,i.targetBodyId,i.newBodyId].every(id)&&new Set([i.instrumentBodyId,i.targetBodyId,i.newBodyId]).size===3&&typeof i.sourceEvidence==='string'&&i.sourceEvidence.length>0&&i.sourceEvidence.length<=256&&Array.isArray(i.accessEvidence)&&i.accessEvidence.length===2&&i.accessEvidence.every(s=>typeof s==='string'&&s.length>0&&s.length<=256)&&Number.isFinite(i.declaredCutAreaM2)&&i.declaredCutAreaM2>0,'instrument admission declaration');
+  const [g,c,r]=x.plan.stages.map(s=>s.command);
+  check(x.plan.stages.length===3&&g?.kind==='funded-constrain'&&g.body===i.instrumentBodyId&&c?.kind==='cut-solid-body'&&c.cutMode==='convex-plane-v1'&&c.constitutiveMode==='uniaxial-elastic-envelope-v1'&&c.toolBodyId===i.instrumentBodyId&&c.bodyId===i.targetBodyId&&c.newBodyId===i.newBodyId&&c.gripGroup===g.group&&r?.kind==='release-constraint'&&r.group===g.group&&x.resources.length===2&&[i.instrumentBodyId,i.targetBodyId].every(id=>x.resources.some(r=>r.slotId===id)),'instrument plan correspondence');
+ }
  return {...cp(x),resources:cp(x.resources).sort((a,b)=>order(a.slotId,b.slotId))};
 }
 function authenticate(q,actor,state,observation){
@@ -50,6 +56,11 @@ function authenticate(q,actor,state,observation){
  }
  check(used.size===claims.size,'unused resource claim');
 }
+function instrumentWitness(q,prepared){
+ if(!q.instrumentAdmission)return true;
+ const i=q.instrumentAdmission,r=prepared.receipt.stages[1].receipt.result;
+ return r?.constitutive?.admissible===true&&r.toolBodyId===i.instrumentBodyId&&r.bodyId===i.targetBodyId&&r.newBodyId===i.newBodyId&&Math.abs(r.cutAreaM2-i.declaredCutAreaM2)<=1e-9*Math.max(1,i.declaredCutAreaM2);
+}
 function continuation(q,actor,records){
  if(q.continuationOf===undefined)return true;
  const parent=records.find(r=>r.provenance===q.continuationOf),e=parent?.evidence;
@@ -71,10 +82,10 @@ export class NativeFabricationTransactions{
   const q=request(e.request);check(eq(q,e.request),'canonical request');
   const s=this.#p.restore(cp(e.before));authenticate(q,e.actor,s,this.#f.observe(s));
   if(e.status==='committed'){
-   const candidate=this.#f.prepare(s,cp(q.plan));check(candidate.committed===false&&eq(candidate,e.prepared),'native replay mismatch');
+   const candidate=this.#f.prepare(s,cp(q.plan));check(candidate.committed===false&&eq(candidate,e.prepared)&&instrumentWitness(q,candidate),'native replay mismatch');
   }else{
    check(e.status==='refused'&&e.prepared===null&&typeof e.reason==='string','refusal');
-   let reason=null;try{this.#f.prepare(s,cp(q.plan));}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
+   let reason=null;try{const p=this.#f.prepare(s,cp(q.plan));if(!instrumentWitness(q,p))throw RangeError('instrument cut area or constitutive witness mismatch');}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
    check(reason===e.reason,'refusal replay mismatch');
   }
   return e;
@@ -141,6 +152,10 @@ export class NativeFabricationTransactions{
    const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor))return denied(q,'actor binding');
    if(!continuation(q,actor,a.records))return denied(q,'invalid continuation');
    if(reservationConflict((a.reservationEvents??[]).map(r=>r.evidence),q,actor))return denied(q,'resource reserved by another observer');
+   if(q.instrumentAdmission){
+    const l=reservationState((a.reservationEvents??[]).map(r=>r.evidence),q.tick,q.scope).find(l=>l.id===q.instrumentAdmission.leaseId);
+    if(!l||l.status!=='active'||l.actor!==actor||l.observer!==q.observer||!q.resources.every(r=>l.resources.some(s=>s.slotId===r.slotId&&s.massG===r.massG)))return denied(q,'active instrument reservation required');
+   }
    const observation=this.#f.observe(state);
    try{authenticate(q,actor,state,observation);}catch(e){if(!(e instanceof FabricationBoundaryError))throw e;return denied(q,e.message);}
    let source=null;
@@ -152,7 +167,7 @@ export class NativeFabricationTransactions{
    }
    if(await this.#authorize({request:cp(q),actor,resources:cp(observation.slots.filter(x=>q.resources.some(y=>y.slotId===x.slotId))),source})!==true)return denied(q,'unauthorized or unobserved');
    let prepared=null,reason=null;
-   try{prepared=this.#f.prepare(state,cp(q.plan));}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
+   try{prepared=this.#f.prepare(state,cp(q.plan));if(!instrumentWitness(q,prepared)){prepared=null;throw RangeError('instrument cut area or constitutive witness mismatch');}}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
    if(prepared)check(prepared.committed===false&&prepared.expectedRevision===state.revision&&prepared.finalRevision>state.revision,'native preparation');
    const e={version:1,pin:this.#pin,request:q,actor,before:cp(a.checkpoint),status:prepared?'committed':'refused',prepared,reason};
    const record={evidence:e,provenance:hash(e)};this.#validateRecord(record);
