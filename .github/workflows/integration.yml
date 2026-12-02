@@ -140,7 +140,14 @@ jobs:
           ref: 048cfcab55a9782b23570e483f838f6088f3b6e0
           path: MORPHOS
           persist-credentials: false
-      - run: node --test Coupling/tests/integration/convergence-constraints-native.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 621ccb912ba87e17b759c340e9822f8040d3f56e
+          path: ZETA
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/convergence-constraints-native.test.mjs Coupling/tests/integration/convergence-persistence-native.test.mjs
         env:
+          ZETA_CONSTRAINT_ROOT: ${{ github.workspace }}/ZETA
           HYDROS_CONSTRAINT_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_CONSTRAINT_ROOT: ${{ github.workspace }}/MORPHOS

@@ -1,0 +1,27 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {resolve,join} from 'node:path';import {pathToFileURL} from 'node:url';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';
+import {createConvergenceVisualPort} from '../../adapters/morphos/convergence-checkpoint.mjs';
+import {captureBundle,restoreBundle,saveBundle,CheckpointCoordinator} from '../../src/persistentia.mjs';
+import {openFileJournal} from '../../adapters/transactio/file-journal.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+test('PERSISTENTIA reconstructs native biological and articulated physical worlds with MORPHOS visual settings',async t=>{
+ const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
+ const h=await load(process.env.HYDROS_CONSTRAINT_ROOT,'index.js'),m=await load(process.env.MORPHOS_CONSTRAINT_ROOT,'src/index.js'),{ZetaGameBridge}=await load(process.env.ZETA_CONSTRAINT_ROOT,'src/game-bridge.js');
+ const scope='interop',zeta=new ZetaGameBridge({worldId:scope,config:{biology:'vita-v1',fauna:'fauna-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}});
+ const reg=new h.HydrosMaterials();reg.registerSubstance({id:'rock',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const z=[0,0,0],slot=(id,positionM)=>({id,kind:'bulk',positionM,grams:[[2000,0,0]],porosity:0,areaM2:1,capacityM3:1}),b=id=>({id,velocityMps:z,angularMomentum:z,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0});
+ const cfg={matter:{registry:reg.snapshot(),materials:[{ref:{id:'rock',revision:1},latentUJPerG:null}],slots:[slot('a',[0,.1,0]),slot('b',z)],actors:[{id:'agent',positionM:[0,.1,0],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[b('a'),b('b')],supports:[],actorBindings:[{actorId:'agent',bodyId:'a'}],actorSegments:[{actorId:'agent',bodyId:'b'}]};
+ const port=h.cinematicaPhysicalWorldPort,bridge=connectPhysicalObservation(h,m,{observationVersion:5}),world=new CoupledPhysicalObservationWorld(bridge,{scope,state:port.create(cfg)});
+ const visual=new m.RepresentationPopulation({worldId:scope,visualAlgorithm:2,animalVisualAlgorithm:2,lod:'far'}).visualCheckpoint();
+ let barrier=0;
+ const sources=(bio,phys)=>{const view=bio.representation();return {view,physical:{worldId:scope,tick:view.tick,observation:phys.observe().observation},physiology:[]};};
+ const live=()=>{const s=sources(zeta,world);return {...s,visual,mechanicsBindings:[{worldId:scope,tick:s.view.tick,physicalRevision:s.physical.observation.revision,organismId:s.view.organisms.find(r=>r.kind==='human').id,actorId:'agent',regions:[{regionId:'torso',attachmentId:'body',bodyId:'a'},{regionId:'palmR',attachmentId:'handR',bodyId:'b'}]}]};};
+ const vp=createConvergenceVisualPort({morphos:m,worldId:scope,readLive:live,readRestored:staged=>sources(staged.get('zeta'),staged.get('hydros')),validateStamp:(s,b)=>s.tick===b&&s.physicalRevision===1});
+ const ports=[{id:'zeta',version:'1.0.0',capture:()=>zeta.checkpoint(),validate:(s,b)=>ZetaGameBridge.restore(s).representation().tick===b,restore:s=>ZetaGameBridge.restore(s)},{id:'hydros',version:'5.0.0',capture:()=>port.checkpoint(world.nativeState()),validate:s=>port.restore(s).revision===1,restore:s=>new CoupledPhysicalObservationWorld(bridge,{scope,state:port.restore(s)})},vp];
+ const opts={scope,ports,readBarrier:()=>barrier},gate=new CheckpointCoordinator(opts);
+ await gate.run(()=>{zeta.step(1);world.step({id:'joint',kind:'attach-joint',expectedRevision:0,actor:'agent',a:'a',b:'b',jointId:'j',jointKind:'ball',contactIndex:0,maxGapM:.01,maxForceN:100,maxTorqueNm:10});barrier=1;});
+ const s=live(),before=m.projectConvergenceFrame(s,{...visual,mechanicsBindings:s.mechanicsBindings}),bundle=await gate.capture();
+ const dir=mkdtempSync(join(tmpdir(),'morphos-persistentia-'));let store=openFileJournal(join(dir,'bundle.json'));t.after(()=>{store.close();rmSync(dir,{recursive:true,force:true});});saveBundle(store,bundle,opts);store.close();store=openFileJournal(join(dir,'bundle.json'));
+ const restored=restoreBundle(store.load(),opts).instances,r=restored.get(vp.id);assert.deepEqual(r.frame,before);assert.equal(r.frame.mechanics[0].joints.length,1);assert.deepEqual(r.visual,visual);assert.deepEqual(restored.get('zeta').checkpoint(),zeta.checkpoint());assert.deepEqual(restored.get('hydros').nativeState(),world.nativeState());assert.deepEqual(r.structure.snapshot(),m.projectStructureScene(scope,s.physical.observation));assert.equal(r.population.get(s.view.organisms[0].id).geometryKey,before.organisms[0].representation.geometryKey);
+ assert.equal(bundle.payload.components.at(-1).state.visual.animalVisualAlgorithm,2);assert.equal(Object.hasOwn(bundle.payload.components.at(-1).state,'geometry'),false);
+});

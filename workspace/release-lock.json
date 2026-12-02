@@ -168,6 +168,7 @@
     "Coupling/adapters/hydros/matter-port.js": "4ca7e2b824dbe06476a65c9b18084635124fb3e9c111a0901e0fd39a600bd728",
     "Coupling/adapters/hydros/physical-observation.mjs": "c743b3a51076ca0764378cb5bf47a82d25e76dda7b70c9c3e9c22b1cd0d3afba",
     "Coupling/adapters/morphos/anatomia-port.js": "8fe85147a4e93ecaaecf27d9baa8b64342156210463997842e1bf82987f1d537",
+    "Coupling/adapters/morphos/convergence-checkpoint.mjs": "5fcc7e813bbf2fcbb06ca0617418a7712dfae673fbbe3e38de0a91094f2c71af",
     "Coupling/adapters/morphos/dominium-visual.js": "e7691dcae72b5162f8fb12fb962a7b8bb132c18fddec34298dc57c8e012c6b14",
     "Coupling/adapters/morphos/fauna-visual.js": "1cc383ea9a571bcd20df90196b8550276e7006211e935178836c29df76954e0f",
     "Coupling/adapters/morphos/human-visual.js": "6ef6a53757f09543f5b16a888a4974cea7c2db1dcbc0821c6c2bf211079195dd",
