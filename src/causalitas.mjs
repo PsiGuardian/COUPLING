@@ -1,3 +1,4 @@
+import {temporalObservation} from './temporis.mjs';
 // CAUSALITAS: private audit provenance, not an epistemic oracle.
 import {canonicalIntent} from './intent-ledger.mjs';
 import {validateResult} from './contractus-registry.mjs';
@@ -10,7 +11,8 @@ function normalize(x){
  check(x&&token(x.id)&&token(x.provider)&&nat(x.timeQuanta)&&['intent','receipt','refusal','uncertain','physical','psi','observation'].includes(x.kind)&&Array.isArray(x.parents)&&x.parents.length<=64);
  const parents=Array.from(x.parents,p=>{check(token(p)&&p!==x.id);return p;}).sort(compare);
  check(new Set(parents).size===parents.length);
- return {id:x.id,provider:x.provider,timeQuanta:x.timeQuanta,kind:x.kind,parents};
+ check(x.nativeTick===undefined||(nat(x.nativeTick)&&x.nativeTick>0));
+ return {id:x.id,provider:x.provider,timeQuanta:x.timeQuanta,kind:x.kind,parents,...(x.nativeTick===undefined?{}:{nativeTick:x.nativeTick})};
 }
 export class ProvenanceGraph{
  #rows=new Map();#scope;#limit;#last=-1;
@@ -30,6 +32,15 @@ export class ProvenanceGraph{
    for(const r of ready){staged.set(r.id,r);pending.delete(r.id);ordered.push(r);}
   }
   this.#rows=staged;if(ordered.length)this.#last=ordered.at(-1).timeQuanta;return copy(ordered);
+ }
+ appendConfirmedBatch(snapshot,input,{maxAgeQuanta=0}={}){
+  check(Array.isArray(input)&&nat(maxAgeQuanta));
+  const rows=Array.from(input,raw=>{
+   const r=normalize(raw);
+   const stamp=temporalObservation(snapshot,{provider:r.provider,tick:r.nativeTick,timeQuanta:r.timeQuanta},maxAgeQuanta);
+   check(stamp.status==='accepted');return r;
+  });
+  return this.appendBatch(rows);
  }
  get(id){return copy(this.#rows.get(id)??null);}
  snapshot(){return {version:1,scope:this.#scope,limit:this.#limit,rows:copy([...this.#rows.values()])};}
