@@ -1,7 +1,9 @@
 // FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
-const check=(b,m)=>{if(!b)throw Error('FABRICATIO TRANSACTIO: '+m);};
+class FabricationBoundaryError extends Error{}
+const check=(b,m)=>{if(!b)throw new FabricationBoundaryError('FABRICATIO TRANSACTIO: '+m);};
+const denied=(q,reason)=>({id:typeof q?.id==='string'?q.id:null,status:'refused-admission',reason});
 const cp=structuredClone,nat=x=>Number.isSafeInteger(x)&&x>=0,id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x);
 const order=(a,b)=>a<b?-1:a>b?1:0;
 const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort(order).map(k=>[k,canonical(x[k])])):x;
@@ -24,9 +26,9 @@ function authenticate(q,actor,state,observation){
  const used=new Set();
  const useBody=k=>{check(id(k)&&live.has(k),'undeclared or unmapped workpiece '+k);if(claims.has(k))used.add(k);};
  const useGrip=(group,body)=>check(grips.get(group)===body,'grip not established in transaction');
- check(q.plan.budgets?.length===1&&q.plan.budgets[0].actorId===actor&&nat(q.plan.budgets[0].maxWorkUJ),'single actor budget');
+ check(Array.isArray(q.plan.budgets)&&q.plan.budgets.length===1&&q.plan.budgets[0]?.actorId===actor&&nat(q.plan.budgets[0].maxWorkUJ),'single actor budget');
  for(const stage of q.plan.stages){
-  const c=stage.command;check(c?.actor===actor,'foreign stage actor');
+  const c=stage?.command;check(c?.actor===actor,'foreign stage actor');
   switch(c.kind){
    case 'materialize-solid-stock':
     check(claims.has(c.slotId)&&!live.has(c.slotId)&&slots.get(c.slotId).body===null,'materialization stock');used.add(c.slotId);live.add(c.slotId);break;
@@ -83,20 +85,23 @@ export class NativeFabricationTransactions{
  async commit(session,raw){
   check(!this.#busy,'reentrant admission');this.#busy=true;
   try{
-   const q=request(raw),v=session.publicView();check(v.tick===q.tick&&v.individuals.some(a=>a.id===q.observer),'stale or absent observer');
-   const {a,state}=await this.#read();check(a.scope===q.scope,'scope mismatch');
+   let q;try{q=request(raw);}catch(e){if(!(e instanceof FabricationBoundaryError))throw e;return denied(raw,e.message);}
+   const v=session.publicView();if(v.tick!==q.tick||!v.individuals.some(a=>a.id===q.observer))return denied(q,'stale or absent observer');
+   const {a,state}=await this.#read();if(a.scope!==q.scope)return denied(q,'scope mismatch');
    const old=a.records.find(r=>r.evidence.request.id===q.id);
-   if(old){check(eq(old.evidence.request,q),'id conflict');return this.#result(old);}
+   if(old)return eq(old.evidence.request,q)?this.#result(old):denied(q,'id conflict');
    if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
-   const actor=await this.#bind(q.observer,q.tick,q.scope);check(id(actor),'actor binding');
-   const observation=this.#f.observe(state);authenticate(q,actor,state,observation);
+   const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor))return denied(q,'actor binding');
+   const observation=this.#f.observe(state);
+   try{authenticate(q,actor,state,observation);}catch(e){if(!(e instanceof FabricationBoundaryError))throw e;return denied(q,e.message);}
    let source=null;
    if(q.sourceProvenance!==null){
-    check(this.#source!==null,'source history unavailable');
-    const history=await this.#source();const r=history.records.find(x=>x.provenance===q.sourceProvenance);
-    check(r&&r.feedback.observer===q.observer&&r.feedback.tick<=q.tick,'unrelated source trial');source=r.provenance;
+    if(this.#source===null)return denied(q,'source history unavailable');
+    const history=await this.#source();check(Array.isArray(history?.records),'invalid source history');
+    const r=history.records.find(x=>x.provenance===q.sourceProvenance);
+    if(!r||r.feedback.observer!==q.observer||r.feedback.tick>q.tick)return denied(q,'unrelated source trial');source=r.provenance;
    }
-   check(await this.#authorize({request:cp(q),actor,resources:cp(observation.slots.filter(x=>q.resources.some(y=>y.slotId===x.slotId))),source})===true,'unauthorized or unobserved');
+   if(await this.#authorize({request:cp(q),actor,resources:cp(observation.slots.filter(x=>q.resources.some(y=>y.slotId===x.slotId))),source})!==true)return denied(q,'unauthorized or unobserved');
    let prepared=null,reason=null;
    try{prepared=this.#f.prepare(state,cp(q.plan));}catch(err){if(!(err instanceof RangeError))throw err;reason=String(err);}
    if(prepared)check(prepared.committed===false&&prepared.expectedRevision===state.revision&&prepared.finalRevision>state.revision,'native preparation');

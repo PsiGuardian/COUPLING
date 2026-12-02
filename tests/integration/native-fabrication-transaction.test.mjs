@@ -26,7 +26,7 @@ test('FABRICATIO D physical CAS: actual stock materialization and cut, refusal, 
  const q={id:plan.id,scope:'w',observer:A,tick:s.publicView().tick,expectedRevision:0,sourceProvenance:null,resources:[{slotId:'b',massG:2000},{slotId:'blank',massG:2000}],plan};
  const bad=structuredClone(q);bad.id=bad.plan.id='refusal';bad.plan.budgets[0].maxWorkUJ=59999;
  const failed=await driver.commitNativeFabrication(bad);assert.equal(failed.status,'refused');assert.deepEqual(stored.checkpoint,v.checkpoint(state));assert.equal(stored.records.length,1);
- await assert.rejects(driver.commitNativeFabrication({...q,resources:[{slotId:'b',massG:1999},{slotId:'blank',massG:2000}]}),/stock unavailable/);
+ const denied=await driver.commitNativeFabrication({...q,resources:[{slotId:'b',massG:1999},{slotId:'blank',massG:2000}]});assert.equal(denied.status,'refused-admission');assert.match(denied.reason,/stock unavailable/);assert.equal(stored.records.length,1);
  conflict=true;assert.equal((await driver.commitNativeFabrication(q)).status,'publication-conflict');assert.equal(stored.records.length,1);conflict=false;
  const out=await driver.commitNativeFabrication(q);assert.equal(out.status,'committed');assert.equal(out.receipt.workUJ,60000);
  const after=v.restore(stored.checkpoint);assert.equal(after.revision,3);assert.equal(fabrica.observe(after).slots.find(x=>x.slotId==='wedge').massG,1000);assert.deepEqual(v.audit(after).constituentG,v.audit(state).constituentG);
