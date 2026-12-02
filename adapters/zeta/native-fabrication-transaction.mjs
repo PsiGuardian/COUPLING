@@ -1,6 +1,7 @@
 // FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
+import {verifyMotionHistory} from './motus-continuus.mjs';
 import {praxisEvent,praxisState,permitsPraxis} from './praxis.mjs';
 import {reservationRequest,reservationState,reservationConflict,availableReservationResources} from './reservatio.mjs';
 class FabricationBoundaryError extends Error{}
@@ -73,11 +74,11 @@ function continuation(q,actor,records){
  return q.resources.some(r=>prior.has(r.slotId));
 }
 export class NativeFabricationTransactions{
- #p;#f;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#busy=false;
+ #p;#f;#hydros;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#busy=false;
  constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,pin}){
   check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
   check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
-  this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;
+  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;
  }
  #validateRecord(r){
   const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
@@ -117,6 +118,7 @@ export class NativeFabricationTransactions{
    }
    reservationState(events,events.at(-1)?.request.tick??0,a.scope);
   }
+  if(a.motionRecords!==undefined)verifyMotionHistory(this.#hydros,this.#pin,a.motionRecords,state,a.scope);
   return {a,state};
  }
  async praxisHistory(){const {a}=await this.#read();return praxisState((a.praxisEvents??[]).map(r=>r.evidence),a.records,a.scope);}

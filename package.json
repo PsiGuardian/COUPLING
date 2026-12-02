@@ -42,6 +42,8 @@
     "./ins-c24": "./adapters/zeta/ins-c24.mjs",
     "./reservatio": "./adapters/zeta/reservatio.mjs",
     "./executio": "./adapters/zeta/executio.mjs",
-    "./praxis": "./adapters/zeta/praxis.mjs"
+    "./praxis": "./adapters/zeta/praxis.mjs",
+    "./motus-continuus": "./adapters/zeta/motus-continuus.mjs",
+    "./synergia": "./adapters/zeta/synergia.mjs"
   }
 }
