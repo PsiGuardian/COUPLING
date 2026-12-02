@@ -508,4 +508,4 @@ jobs:
           ref: 22ce9941f6204336d72cd3e75515f32812a20b97
           path: ZETA
           persist-credentials: false
-      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/integration/constructio-native.test.mjs
+      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/constructio-motion.test.mjs Coupling/tests/integration/constructio-native.test.mjs
