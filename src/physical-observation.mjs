@@ -2,12 +2,13 @@
 const check=(x,m)=>{if(!x)throw Error('PHYSICAL OBSERVATION COUPLING: '+m);};
 const copy=structuredClone,nat=v=>Number.isSafeInteger(v)&&v>=0;
 function equal(a,b){if(a===b)return true;if(!a||!b||typeof a!=='object'||typeof b!=='object'||Array.isArray(a)!==Array.isArray(b))return false;const k=Object.keys(a);return k.length===Object.keys(b).length&&k.every(x=>Object.hasOwn(b,x)&&equal(a[x],b[x]));}
-export function createPhysicalObservationBridge({physicalPort:p,projectionPort:m}={}){
- check(p?.version===1&&['world','stepWorld','physiology','stepPhysiology'].every(k=>typeof p[k]==='function'),'HYDROS port v1 required');
+export function createPhysicalObservationBridge({physicalPort:p,projectionPort:m,observationVersion=1}={}){
+ check([1,2].includes(observationVersion),'unsupported observation version');
+ check(p?.version===observationVersion&&['world','stepWorld','physiology','stepPhysiology'].every(k=>typeof p[k]==='function'),'HYDROS port v'+observationVersion+' required');
  check(m?.version===1&&['projectPhysicalWorld','projectPhysicalTransition','projectRegionalPhysiology'].every(k=>typeof m[k]==='function'),'MORPHOS projection v1 required');
- const read=(s,o)=>p.world(copy(s),copy(o));
- return Object.freeze({version:1,
-  observeWorld(scope,state,options={}){const observation=read(state,options);return {observation:copy(observation),projection:copy(m.projectPhysicalWorld(scope,copy(observation)))};},
+ const read=(s,o)=>{const v=p.world(copy(s),copy(o));check(observationVersion===1?(v.schemaVersion===undefined||v.schemaVersion===1):v.schemaVersion===2,'native observation schema mismatch');return v;};
+ return Object.freeze({version:1,...(observationVersion===2?{observationVersion:2}:{}),
+  observeWorld(scope,state,options={}){const observation=read(state,options);const projection=m.projectPhysicalWorld(scope,copy(observation));if(observationVersion===2)check(projection?.observationSchemaVersion===2,'MORPHOS v2 observation support required');return {observation:copy(observation),projection:copy(projection)};},
   prepareWorld(scope,state,command,options={}){
    check(command&&typeof command.id==='string'&&nat(command.expectedRevision),'transaction identity');
    const previous=read(state,{...options,includeContacts:false}),r=p.stepWorld(copy(state),copy(command),copy(options));
@@ -15,6 +16,7 @@ export function createPhysicalObservationBridge({physicalPort:p,projectionPort:m
    if(!r.retry)check(command.expectedRevision===previous.revision,'stale new transaction');
    const observation=read(r.state,options);check(equal(observation,r.observation),'native observation mismatch');
    const transition=m.projectPhysicalTransition(scope,copy(previous),copy(r));
+   if(observationVersion===2)check(transition.projection?.observationSchemaVersion===2,'MORPHOS v2 observation support required');
    check(transition.projection?.scope===scope&&transition.projection.revision===observation.revision&&transition.status===(r.retry?'retry':'committed'),'projection scope/revision');
    check(r.retry?equal(r.state,state)&&transition.delta===null:r.state.revision===state.revision+1,'native retry/revision mismatch');
    return copy({version:1,scope,expectedRevision:previous.revision,state:r.state,observation,transition});

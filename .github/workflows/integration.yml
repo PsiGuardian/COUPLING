@@ -92,3 +92,29 @@ jobs:
           HYDROS_CONVERGENCE_ROOT: ${{ github.workspace }}/hydros-convergence
           ZETA_REPRESENTATION_ROOT: ${{ github.workspace }}/ZETA
           MORPHOS_REPRESENTATION_ROOT: ${{ github.workspace }}/MORPHOS
+  structura-v2-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: f5f86d8d0dd279a2231a38c56b221bda7c0d3013
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: d2ba48a6d9bb49ded9879e13cc11b934b3466201
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/structura-v2-native.test.mjs
+        env:
+          HYDROS_STRUCTURA_ROOT: ${{ github.workspace }}/HYDROS
+          MORPHOS_STRUCTURA_ROOT: ${{ github.workspace }}/MORPHOS
