@@ -11,11 +11,11 @@ const hash=x=>createHash('sha256').update(x).digest('hex');
 const canon=x=>{if(x===null||typeof x==='boolean'||typeof x==='string'||typeof x==='number'&&Number.isFinite(x))return JSON.stringify(x);if(Array.isArray(x))return '['+x.map(canon).join(',')+']';check(x&&Object.getPrototypeOf(x)===Object.prototype,'JSON request');return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canon(x[k])).join(',')+'}';};
 const seal=(seq,prior,req,result,head)=>hash(enc([seq,prior,req,result,head]));
 export class AevumStore{
- #db;#api;#world;#busy=false;#closed=false;#fault;
- constructor(path,api,world,{faultInjection=null}={}){check(faultInjection===null||typeof faultInjection==='function','fault hook');this.#fault=faultInjection;check(api?.version===1&&typeof api.validateCore==='function'&&typeof api.prepareCore==='function'&&token(world),'provider/world');this.#api=api;this.#world=world;this.#db=new DatabaseSync(path);try{this.#db.exec('PRAGMA trusted_schema=OFF; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000');}catch(e){this.#db.close();throw e;}}
- static create(path,api,world,core){
+ #db;#api;#world;#busy=false;#closed=false;#fault;#archiveEvery;
+ constructor(path,api,world,{faultInjection=null,archiveEvery=0}={}){check(faultInjection===null||typeof faultInjection==='function','fault hook');this.#fault=faultInjection;check(nat(archiveEvery),'archive interval');this.#archiveEvery=archiveEvery;check(api?.version===1&&typeof api.validateCore==='function'&&typeof api.prepareCore==='function'&&token(world),'provider/world');this.#api=api;this.#world=world;this.#db=new DatabaseSync(path);try{this.#db.exec('PRAGMA trusted_schema=OFF; PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=5000');}catch(e){this.#db.close();throw e;}}
+ static create(path,api,world,core,options){
   check(core?.sequence===0&&api.validateCore(core)===true&&!Object.hasOwn(core,'history'),'initial core');
-  const fd=openSync(path,'wx',0o600);closeSync(fd);const s=new this(path,api,world);
+  const fd=openSync(path,'wx',0o600);closeSync(fd);const s=new this(path,api,world,options);
   try{s.#tx(()=>{s.#db.exec('CREATE TABLE head (id INTEGER PRIMARY KEY CHECK(id=1), world TEXT NOT NULL, seq INTEGER NOT NULL, snapshot TEXT NOT NULL, digest TEXT NOT NULL, genesis TEXT NOT NULL, tip TEXT NOT NULL) STRICT; CREATE TABLE journal (seq INTEGER PRIMARY KEY, request_id TEXT NOT NULL UNIQUE, request TEXT NOT NULL, result TEXT NOT NULL, head_digest TEXT NOT NULL, prior TEXT NOT NULL, tip TEXT NOT NULL) STRICT');const raw=enc(core),d=hash(raw),g=hash(enc([world,d]));s.#db.prepare('INSERT INTO head VALUES (1,?,0,?,?,?,?)').run(world,raw,d,g,g);});return s;}catch(e){s.close();throw e;}
  }
  static open(path,api,world,options){check(existsSync(path),'missing store');const s=new this(path,api,world,options);try{s.audit();return s;}catch(e){s.close();throw e;}}
@@ -33,7 +33,16 @@ export class AevumStore{
   this.#db.prepare('INSERT INTO journal VALUES (?,?,?,?,?,?,?)').run(seq,request.id,raw,result,digest,h.tip,tip);
   this.#fault?.('after-journal');
   const updated=this.#db.prepare('UPDATE head SET seq=?,snapshot=?,digest=?,tip=? WHERE id=1 AND seq=? AND tip=?').run(seq,snapshot,digest,tip,h.seq,h.tip);
-  check(Number(updated.changes)===1,'CAS');this.#fault?.('after-head');return {retry:false,result:JSON.parse(result)};
+  check(Number(updated.changes)===1,'CAS');this.#fault?.('after-head');
+  if(this.#archiveEvery&&seq%this.#archiveEvery===0){this.#db.exec('CREATE TABLE IF NOT EXISTS checkpoints (seq INTEGER PRIMARY KEY, snapshot TEXT NOT NULL, digest TEXT NOT NULL, tip TEXT NOT NULL) STRICT');this.#db.prepare('INSERT INTO checkpoints VALUES (?,?,?,?)').run(seq,snapshot,digest,tip);this.#fault?.('after-archive');}return {retry:false,result:JSON.parse(result)};
+ });}
+ archivedCheckpoint(sequence){return this.#tx(()=>{
+  const {h}=this.#load();check(nat(sequence)&&sequence>0&&sequence<=h.seq,'archive sequence');
+  const table=this.#db.prepare("SELECT name FROM sqlite_schema WHERE type='table' AND name='checkpoints'").get();check(table,'archive unavailable');
+  const a=this.#db.prepare('SELECT * FROM checkpoints WHERE seq=?').get(sequence),j=this.#db.prepare('SELECT * FROM journal WHERE seq=?').get(sequence);
+  check(a&&j&&hash(a.snapshot)===a.digest&&a.digest===j.head_digest&&a.tip===j.tip&&j.tip===seal(j.seq,j.prior,j.request,j.result,j.head_digest),'archive integrity');
+  const core=JSON.parse(a.snapshot);check(core.sequence===sequence&&this.#api.validateCore(core)===true,'archived core');
+  return {version:1,world:h.world,genesis:h.genesis,sequence,tip:a.tip,digest:a.digest,core};
  });}
  exportCheckpoint(){return this.#tx(()=>{
   const {h,core}=this.#load();
