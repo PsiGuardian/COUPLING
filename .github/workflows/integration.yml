@@ -520,4 +520,4 @@ jobs:
           ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
           path: MORPHOS
           persist-credentials: false
-      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/constructio-motion.test.mjs Coupling/tests/integration/constructio-native.test.mjs Coupling/tests/integration/constructio-motion-native.test.mjs
+      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/constructio-motion.test.mjs Coupling/tests/perfectio-grips.test.mjs Coupling/tests/integration/constructio-native.test.mjs Coupling/tests/integration/constructio-motion-native.test.mjs
