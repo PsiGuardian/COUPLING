@@ -6,9 +6,9 @@ const id='w:human:1',binding={organismId:id,actorId:'a',bodyId:'b'},z=[0,0,0];
 const ref={id:'water',revision:1};
 function fixture(){
  let o={schemaVersion:5,sourceVersion:5,domain:'physical-world',revision:0,physicalTimeS:0,actors:[{id:'a',mechanicalBodyId:'b',positionM:[0,1,0],reachM:1,workRemainingUJ:1000,locomotion:{tick:0,mode:'gait',phase:'support',completedSteps:0}}],bodies:[{id:'b',fixed:false,positionM:[0,1,0],materialSlotId:'b'}],balances:{constituents:[{ref,massG:1000}],workRemainingUJ:1000},slots:[{id:'spring',kind:'vessel',positionM:[.5,1,0],materialStocks:[{ref,solidG:0,liquidG:1000,vapourG:0}]},{id:'cup',kind:'vessel',positionM:[-.5,1,0],materialStocks:[]}]};
- const copy=structuredClone,history=[];
+ const copy=structuredClone,history=[],journal=[];
  let corrupt=false;
- const world={observe:()=>({observation:copy(o),projection:{scope:'w',revision:o.revision}}),nativeState:()=>({version:5,revision:o.revision,matter:{materials:[{ref}]}}),step(c){
+ const world={observe:()=>({observation:copy(o),projection:{scope:'w',revision:o.revision}}),nativeState:()=>({version:5,revision:o.revision,matter:{materials:[{ref}]},journal:copy(journal)}),step(c){
   assert.equal(c.expectedRevision,o.revision);history.push(copy(c));let r;
   const a=o.actors[0];
   if(c.kind==='set-locomotion-intent'){
@@ -22,7 +22,7 @@ function fixture(){
   }else if(c.kind==='matter'){
    const x=c.operation,src=o.slots[0],dst=o.slots[1],g=x.grams;src.materialStocks[0].liquidG-=g;dst.materialStocks=[{ref,solidG:0,liquidG:g,vapourG:0}];a.workRemainingUJ-=g;o.balances.workRemainingUJ-=g;r={id:c.id,kind:'transfer',from:x.from,to:x.to,grams:corrupt?g+1:g,workUJ:g};
   }else throw Error('unsupported');
-  o.revision++;return {status:'committed',observation:copy(o),projection:{scope:'w',revision:o.revision},receipt:{id:c.id,kind:c.kind,revision:o.revision,result:copy(r)}};
+  o.revision++;const receipt={id:c.id,kind:c.kind,revision:o.revision,result:copy(r)};journal.push({id:c.id,command:JSON.stringify(c),receipt:copy(receipt)});return {status:'committed',observation:copy(o),projection:{scope:'w',revision:o.revision},receipt};
  }};
  return {world,history,corrupt:()=>corrupt=true};
 }
@@ -41,4 +41,17 @@ test('resource acquisition observes stock transfer, never metabolic credit; inva
  const r=prepareResourceAcquisition(f.world,input);assert.equal(r.grams,100);assert.equal(r.ingestionConfirmed,false);assert.equal(r.biologicalCreditAuthorized,false);
  assert.throws(()=>prepareResourceAcquisition(f.world,input));assert.equal(f.history.length,1);
  const g=fixture();g.corrupt();assert.throws(()=>prepareResourceAcquisition(g.world,input));
+});
+
+import {initAcquisitionLedger,validateAcquisitionLedger,stageAcquisitions} from '../adapters/zeta/assimilation-ledger.mjs';
+test('acquisition ledger checks native journal, reserves stock, rejects replay and invented receipt',()=>{
+ const f=fixture(),ctx={scope:'w',tick:1,bindings:[binding]},empty=initAcquisitionLedger();
+ const r=stageAcquisitions(f.world,empty,[input],ctx);assert.equal(r.ledger.rows.length,1);assert.equal(r.acquisitions[0].grams,100);assert.deepEqual(empty,{version:1,rows:[]});
+ assert.equal(validateAcquisitionLedger(r.ledger,f.world,{...ctx,tick:2}),true);
+ assert.throws(()=>stageAcquisitions(f.world,r.ledger,[input],{...ctx,tick:2}));assert.equal(f.history.length,1);
+ for(const mutate of [x=>x.rows[0].grams++,x=>x.rows[0].nativeReceiptId='invented',x=>x.rows[0].biologicalCreditAuthorized=true,x=>x.rows.push(structuredClone(x.rows[0]))]){
+  const bad=structuredClone(r.ledger);mutate(bad);assert.throws(()=>validateAcquisitionLedger(bad,f.world,{...ctx,tick:2}));
+ }
+ const g=fixture();assert.deepEqual(stageAcquisitions(g.world,empty,[input],ctx),r);
+ assert.throws(()=>validateAcquisitionLedger(r.ledger,fixture().world,{...ctx,tick:2}));
 });

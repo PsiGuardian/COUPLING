@@ -4,6 +4,7 @@ import * as m from '../../../MORPHOS/src/index.js';
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {prepareResourceAcquisition} from '../../adapters/zeta/subsistentia-resource.mjs';
+import {initAcquisitionLedger,stageAcquisitions,validateAcquisitionLedger} from '../../adapters/zeta/assimilation-ledger.mjs';
 test('SUB native local water acquisition conserves constituent mass; no biological credit, replay exact',()=>{
  const reg=new h.HydrosMaterials();for(const [id,density] of [['rock',2000],['water',1000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
  const z=[0,0,0],slot=(id,kind,positionM,rock,water)=>({id,kind,positionM,grams:[[rock,0,0],[0,water,0]],porosity:0,areaM2:1,capacityM3:1});
@@ -11,8 +12,10 @@ test('SUB native local water acquisition conserves constituent mass; no biologic
  const bridge=connectPhysicalObservation(h,m,{observationVersion:5}),a=new CoupledPhysicalObservationWorld(bridge,{scope:'w',state:initial}),b=new CoupledPhysicalObservationWorld(bridge,{scope:'w',state:pw.restore(pw.checkpoint(initial))});
  const organismId='w:human:1',binding={organismId,actorId:'actor',bodyId:'root'},site={id:'water-1',kind:'water'},association={scope:'w',tick:1,revision:0,organismId,siteId:site.id,kind:'water',slotId:'spring',destinationSlotId:'cup',materialRef:{id:'water',revision:1},phase:'liquid'},input={scope:'w',tick:1,revision:0,operationId:'sub-water',binding,site,association,grams:100,attested:true};
  const before=a.nativeState();assert.throws(()=>prepareResourceAcquisition(a,{...input,grams:1001}));assert.throws(()=>prepareResourceAcquisition(a,{...input,attested:false}));assert.deepEqual(a.nativeState(),before);
- const r=prepareResourceAcquisition(a,input);assert.equal(r.grams,100);assert.equal(r.workUJ,1000);assert.equal(r.ingestionConfirmed,false);assert.equal(r.biologicalCreditAuthorized,false);
- assert.deepEqual(r,prepareResourceAcquisition(b,input));assert.deepEqual(a.nativeState(),b.nativeState());assert.deepEqual(pw.audit(initial).constituentG,pw.audit(a.nativeState()).constituentG);
+ const ctx={scope:'w',tick:1,bindings:[binding]},staged=stageAcquisitions(a,initAcquisitionLedger(),[input],ctx),r=staged.acquisitions[0];assert.equal(r.grams,100);assert.equal(r.workUJ,1000);assert.equal(r.ingestionConfirmed,false);assert.equal(r.biologicalCreditAuthorized,false);
+ assert.deepEqual(staged,stageAcquisitions(b,initAcquisitionLedger(),[input],ctx));
+ const restored=new CoupledPhysicalObservationWorld(bridge,{scope:'w',state:pw.restore(pw.checkpoint(a.nativeState()))});assert.equal(validateAcquisitionLedger(staged.ledger,restored,{...ctx,tick:2}),true);
+ assert.throws(()=>stageAcquisitions(restored,staged.ledger,[input],{...ctx,tick:2}));assert.deepEqual(a.nativeState(),b.nativeState());assert.deepEqual(pw.audit(initial).constituentG,pw.audit(a.nativeState()).constituentG);
  assert.throws(()=>prepareResourceAcquisition(a,input));assert.deepEqual(a.nativeState(),b.nativeState());
  console.log('SUBSISTENTIA_ACQUISITION '+JSON.stringify({grams:r.grams,workUJ:r.workUJ,revision:r.revision,replay:true}));
 });
