@@ -10,11 +10,12 @@ function measured(measure,objective,input){
  return amount?.sigma===0&&amount.value===input.action.amount&&metric&&Number.isFinite(metric.value)&&Number.isFinite(metric.sigma)&&metric.sigma>=0?signals:null;
 }
 export class FabricatioDriver{
- #r;#s;#t;#read;#bind;#measure;#construction;#motion;#grips;#busy=false;
- constructor(runtime,session,transport,{readLocal,bind,measure,construction=null,motion=null,grips=null}){
+ #r;#s;#t;#read;#bind;#measure;#construction;#motion;#grips;#fabC23;#busy=false;
+ constructor(runtime,session,transport,{readLocal,bind,measure,construction=null,motion=null,grips=null,fabC23=null}){
   check(typeof runtime?.advance==='function'&&typeof session?.fabricatioRound==='function'&&typeof session.advanceFabricatio==='function'&&typeof transport?.round==='function'&&[readLocal,bind,measure].every(x=>typeof x==='function'));
-  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function'&&construction.usesMaterial?.(transport)===true);this.#construction=construction;check(motion===null||construction!==null&&motion.usesCoordinator?.(construction)===true&&typeof motion.step==='function');this.#motion=motion;check(grips===null||construction!==null&&grips.usesCoordinator?.(construction)===true&&typeof grips.step==='function'&&typeof grips.reservations==='function'&&typeof grips.ready==='function');this.#grips=grips;
+  this.#r=runtime;this.#s=session;this.#t=transport;this.#read=readLocal;this.#bind=bind;this.#measure=measure;check(construction===null||typeof construction.round==='function'&&typeof construction.reservations==='function'&&construction.usesMaterial?.(transport)===true);this.#construction=construction;check(motion===null||construction!==null&&motion.usesCoordinator?.(construction)===true&&typeof motion.step==='function');this.#motion=motion;check(grips===null||construction!==null&&grips.usesCoordinator?.(construction)===true&&typeof grips.step==='function'&&typeof grips.reservations==='function'&&typeof grips.ready==='function');this.#grips=grips;check(fabC23===null||typeof fabC23.trial==='function');this.#fabC23=fabC23;
  }
+ async trialFabC23(request){check(!this.#busy&&this.#fabC23!==null);this.#busy=true;try{return await this.#r.advance(()=>this.#fabC23.trial(this.#s,copy(request)));}finally{this.#busy=false;}}
  async cycle(){
   check(!this.#busy);this.#busy=true;const r=this.#r,s=this.#s,t=this.#t,report={settlements:[],dispatches:[]};
   try{

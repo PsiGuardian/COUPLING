@@ -34,6 +34,7 @@
     "./cooperatio": "./adapters/zeta/cooperatio-transport.mjs",
     "./vascularis": "./adapters/hydros/vascularis.mjs",
     "./perturbatio": "./adapters/hydros/perturbatio.mjs",
-    "./transfiguratio": "./adapters/hydros/transfiguratio.mjs"
+    "./transfiguratio": "./adapters/hydros/transfiguratio.mjs",
+    "./fab-c23": "./adapters/zeta/fab-c23-trials.mjs"
   }
 }

@@ -1,0 +1,35 @@
+name: FAB-C23 native detached integration
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  fab-c23:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 245e616689a0c396a292f23088e0ccd51404877f
+          path: ZETA
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 5e67d8bf93a8d74fe6b47b775f317f3f540d7ef4
+          path: MORPHOS
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 366e9520ba862db1d4c94b06583601a16db6242d
+          path: HYDROS-FAB
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 1cd6b74a5fe7f5598cc466dcab57b8a0204eb752
+          path: HYDROS-OBS
+      - run: node --test Coupling/tests/integration/fab-c23-native.test.mjs
