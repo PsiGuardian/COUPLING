@@ -15,7 +15,7 @@ test('AUCTORITAS shared native proxy world: consume measured positions, no ecolo
  const bindings=first.organisms.map((a,i)=>({organismId:a.id,groupId:'g'+i,bodyId:'b'+i}));
  const bodies=first.organisms.map((a,i)=>({id:bindings[i].bodyId,positionM:[a.body.position.x,a.body.position.y??0,a.body.position.z],shape:{kind:'sphere',radiusM:.01},massKg:1,fixed:false,velocityMps:a.id===chosen.id?[.25,0,0]:zero,angularMomentum:zero,orientation:[1,0,0,0],friction:0,restitution:0}));
  const groups=bindings.map(b=>({id:b.groupId,bodyIds:[b.bodyId],contractions:[]}));
- const cin=h.cinematicaPort.create({gravityMps2:zero,bodies,actuators:[]}),shared=connectSharedMechanics(h,{mode:'autonomia'}),host=new SharedMechanics(shared,{state:cin,groups});
+ assert.ok(groups.length>16&&groups.length<=h.multitudoLimits.members);const cin=h.cinematicaPort.create({populationProfile:h.multitudoPort.profile,gravityMps2:zero,bodies,actuators:[]}),shared=connectSharedMechanics(h,{mode:'autonomia'}),host=new SharedMechanics(shared,{state:cin,groups});
  const batch=(z,host)=>sharedLocomotionBatch({representation:z.representation(),locomotion:z.locomotion(),observation:host.observe(),bindings,scope:'w:mechanics',offsetM:zero,calibrated:true});
  const start=z.checkpoint();assert.throws(()=>z.step(1),/AUCTORITAS/);assert.deepEqual(z.checkpoint(),start);
  const a=batch(z,host),r=z.stepWithExternalLocomotion(a);assert.equal(r.tick,1);assert.ok(r.locomotion.intents.length>0);
