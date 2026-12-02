@@ -3,10 +3,10 @@
   "workspace": "ARKHE-Workspace-IDENTITAS",
   "releases": {
     "ARKHE": "0.0.48",
-    "ZETA": "1.18.0",
+    "ZETA": "1.19.0",
     "HYDROS": "1.0.14",
     "MORPHOS": "1.1.7",
-    "COUPLING": "0.2.30",
+    "COUPLING": "0.3.0",
     "THREE": "0.180.0"
   },
   "files": {
@@ -117,7 +117,7 @@
     "ARKHE/web/js/observation.js": "54f95b5bf26b8c2f30733af3fa259860921d745bdd3787a79393387db285b323",
     "ARKHE/web/js/oculus-console.js": "1a19dd689c5d2918d81ada7d8368d49edb03246150cd70c06d09869a51fe736e",
     "ARKHE/web/js/performance.js": "e6c377b8aeb22d3d8fd718c851fd3fbc4f4c14d7945e497c4961e2f35d509338",
-    "ARKHE/web/js/release.js": "e08a9bc754651b54adb055a51971cec5575b63b74671b6d5d84e7d4b8bc90b50",
+    "ARKHE/web/js/release.js": "42fe479e6abd53dc9bbcdd6d8f5003b2965187377eb46543e132c275d502c22b",
     "ARKHE/web/js/resonance-console.js": "51350746a2342f5ac41c6f5fb879968c77f7a993201685fe37f45f75bd457ade",
     "ARKHE/web/js/save-library.js": "26af5deb925c460424d665917083d41108b62e2a0021b6c5d507e9313df823a8",
     "ARKHE/web/js/scene/fauna.js": "89cd139043a23496b953bfcd36a632741ff446df093fa02e1c021c8e20ac6249",
@@ -255,7 +255,7 @@
     "Coupling/imago/src/frames.js": "aee369e0afb18fdd9dbcd1b43441271ed4924a5bdbf0ca582642ff23256b1626",
     "Coupling/imago/src/gzip.js": "e64feffe9a2870430593595a7c41de092a69099d5ae9eea114239bef4db92ecd",
     "Coupling/imago/src/historical-sprite.js": "deb4c1b2d7362e58486b5b7c9c6872fe756f54948b26e315e0c761dadc4ea416",
-    "Coupling/package.json": "d171c083ffe644e965357ef1c204476efd26761abb1752ab14bd82ea9a9b9b41",
+    "Coupling/package.json": "d4586b915fa0a8b40835c919c89dff684e2ecb9024f3850157a2671412c3e90c",
     "Coupling/src/aetas-receipt.js": "5a236ef14075fa55ce6faf82478efdbcf45eaed718d6ecede1e15a3c4812ccfa",
     "Coupling/src/confluentia.js": "68b9b4f03f3f84ef030961db60cdbb720c39a90eb0759898a77419deba76e63f",
     "Coupling/src/contractus-registry.mjs": "de694ade3340ffc7dad8509d2de5f421bdb99e2e3c9dc205b5f8bc1d33623a2d",
@@ -267,7 +267,7 @@
     "Coupling/src/psyche-session.js": "1a861d75bcab29182f1816f82fd1b94bb738ba1fcaeb7de9435438409d35448e",
     "Coupling/src/psyche.js": "29f1d60f706269d6bbd81b84d168a9ea8991993b90706c441bd6a5fb65eda057",
     "Coupling/src/reference-resolution.mjs": "42216bf897ec86bef4622545c0dc355bddc95a049b045055e41bc5f99bb98398",
-    "Coupling/src/release.js": "9eba59c613b9430e3b8985c23b99673faeaf632bee14f3637b5f1e6b3573e54a",
+    "Coupling/src/release.js": "3c86af60b017fcd5d500a8e7579c3399683bec48deb024735baebc86618a802c",
     "Coupling/src/replay-comparison.js": "ded245f240c5b012c6aa8343766ddd7001d4a579d80b773197ac706c1f19a11f",
     "Coupling/src/resonance-catalog.js": "edbde90608c00cb75cc6f8ba7f5f94f3237a7fa8550fd099a45ba9f5da411495",
     "Coupling/src/resonance.js": "b00d55d4abdf8811c68079c4ed722319357cf1e587ce2a58684389b66147bd0c",
@@ -427,7 +427,7 @@
     "ZETA/lab/logos.html": "1bd5a07814e7471bb9d6a4899aa10a5d7617d2ae8e520b14ff09911f0a5cd2a4",
     "ZETA/lab/release-banner.js": "dc818b2d09a90740feddf80597c69b15734f884d9eeee32614f538c9abaacf4c",
     "ZETA/lab/style.css": "0074a11e25a2b6443a30108689bcff963f251cc89b38724aebc78579a209cbab",
-    "ZETA/package.json": "3a1278af6c977b46d0951fe44c27b52ba852598ac95b32e424d9cb1a721d68cf",
+    "ZETA/package.json": "c4690c2460c96141e39a81c5309c12fccf5590ffb07b08267b07579ce1c133f6",
     "ZETA/src/arithmetic.js": "11ba4bc560928c68ec49263f88039f700b5a97dcfaff85b5f43b80bbed27983b",
     "ZETA/src/biosphera.js": "fd3dc706101b1d739e6620133bf6b2fac32647a76e1a6ff8a72e14844e35d693",
     "ZETA/src/causa.js": "d373fbb1a0167ce57e23275d39d6ed5da04e5482e5021c10ddf6d3710454d70c",
@@ -469,7 +469,7 @@
     "ZETA/src/physiologia.js": "cf67468968d1b9d3094f2074c019eb7e8fd4e3c226849d3d5cb5ceff374a2742",
     "ZETA/src/portable-food.js": "30197b90cf720726d2ef3cd6c2a42e92504b78be2f59162bc5a92129abbd8933",
     "ZETA/src/protocol.js": "96bbb3f99b8ce398b1a04ba585b5cfa8bd905c1ffa53d71cc9209d51bf547050",
-    "ZETA/src/release.js": "02fb71a434327663c86ad27a002b0658b6d6357bc2683603d6d5a720019557cd",
+    "ZETA/src/release.js": "580a8df636cff206936055b1a24380aba66d7ba873d159da41d1ccae3f7c0c8c",
     "ZETA/src/resilientia.js": "b088ab0d67d568f7c41c1035bcb9f4530ed7e8f516bac7859e33a6a1efbf154e",
     "ZETA/src/sdk.js": "a8b382f16229d820206e861e6c4c2036257c4110c8d206c70b6cf9d3296fa4cc",
     "ZETA/src/session-worker.js": "de3a2ade84bf5e68b01455b0f7312e95cbb5db3ad42f6ba87f32844bd073f70c",
@@ -499,6 +499,6 @@
     "lancer.sh": "e6ba77b310a7d0a16e7eb1ed04d675461665288f9f84784ebcb7261bb1e353ab",
     "tools/lab-server.mjs": "d2440379243c2d3d0e8e30325a2c9325ec0984f0b6e9e94bfa2a8b29777c6f1a",
     "tools/versions.mjs": "857fc159fc8a7f4b9347f2faba677954dbb373dabbc890b4944f2a10b0243727",
-    "workspace.json": "6affb89e20dccac9b6e4cacd4caef61084254db727ac3d285c87e2b0a73fc42b"
+    "workspace.json": "921457bd593a41581651bcf946cec7c2d538a599aa264f0b2b9f99e084e5754c"
   }
 }
