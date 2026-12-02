@@ -1,0 +1,11 @@
+# W14-C — SPECTRUM / noyau 1
+
+Le catalogue V (120 entrées) reste strictement identique. Huit nouveaux presets partiels : Ψ02 Voile (indices matériels abstraits), Ψ14 Oubli temporaire (rappel de tokens), Χ10 Inventeur (expérimentation), Χ17 Désordre (bruit des priorités), Φ01 Unisson (intention commune), Φ13 Dissociation (biais coopératif négatif), Λ09 Confiance (disposition du choix relationnel), Θ16 Neutralité (atténuation). Les quatre presets HARMONIA restent disponibles, soit 12/120. Voir les descriptions et les limites dans l'éditeur et la matrice exhaustive V–XV. Une primitive partielle n'est pas une onde complète.
+
+- ZETA seul applique les filtres subjectifs et arbitre les actions : `ZETA/src/spectrum.js`, `harmonia.js`, `index.js`. Le contexte physique est inchangé ; les indices abstraits ne sont pas les inventaires HYDROS ou la vision optique. Un indice caché ne peut produire un token nul. Les actions interdites restent interdites ; aucun biais reproductif direct. Aucun assaut manuel.
+- COUPLING compile des presets en canaux, assure coût partagé PSYCHÉ, résistance, composition, annulation et journal. Le port exige la version et la capacité native SPECTRUM.
+- ARKHÉ affiche la description de l'effet partiel, les émissions individuelles et la résultante native du personnage sélectionné. GLB humains HARMONIA, GLB animaux et MORPHOS conservés à l'identique. HYDROS et MORPHOS inchangés.
+- L'effet Ψ14 ne concerne pas toutes les mémoires ; Ψ02 n'est pas un masquage optique individuel. Χ17 modifie les priorités plutôt que des animations insolites. Φ01 ne garantit pas la simultanéité. Λ09 favorise les pairs moins familiers pour un signal positif et les pairs familiers pour un signal négatif ; aucune relation ni croyance n'est créée directement. Θ16 n'annule ni PSYCHÉ, ni les canaux historiques exclusifs, ni les mécanismes biologiques.
+- Prochain sous-lot SPECTRUM-B proposé : véritables objets/stimuli perceptifs localisés, souvenirs épisodiques et intentions motrices insolites contraintes par HYDROS/MORPHOS. Puis CONFLUENTIA pour propagation dynamique et compositions plus riches. W15 ECHO, W16 CIVILISATION et W17 AETERNUM restent ouverts, ainsi que les reliquats VITA/BIOSPHERA.
+
+Voir `Coupling/contracts/spectrum-v1.md` et `docs/reports/W14-C/VALIDATION.md`.

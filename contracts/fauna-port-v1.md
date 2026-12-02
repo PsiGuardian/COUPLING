@@ -1,0 +1,7 @@
+# FAUNA port v1
+
+Configuration publique ZETA : `biology:'vita-v1', fauna:'fauna-v1'` (facultative). Le checkpoint engine 1.8.1 conserve `state.fauna` avec animaux, registre de filiation, ressources de 25 patches, journal des événements, compteurs et `nextId`. Les profils 1.8.0 et 1.7.2 restent inchangés. Toute progression se fait dans le tick ZETA ; les identités animales ont leur propre espace, jamais les IDs humains du port moteur.
+
+`observe().fauna` expose `version`, `animals`, `births`, `deaths` ; chaque animal porte les champs biologiques, espèce, milieu, vitesse et hauteur d'œil nominales et croissance. La projection Coupling ajoute `key=[worldId,'animal',id]` sérialisée, x/y/z de rendu. L’espace de 25 patches animaux est distinct des cellules humaines ; les poissons suivent le chenal, les oiseaux ont une altitude estimée, les mammifères restent terrestres. Ces coordonnées ne sont pas un chemin HYDROS validé. La caméra ne soumet aucune mutation. Les GLB ne sont jamais des états autoritaires et ne font pas naître d'animaux.
+
+La motricité animale commandée, les champs sensoriels, les actions de groupe, les habitats physiques, les réserves alimentaires communes avec les humains et la spéciation ne font pas partie du port v1. Le loup chasse des oiseaux au sol selon la proximité discrète ; aucune action agressive envers l'Arche ou les humains. Les futures espèces devront avoir capacités et anatomies propres, avec contrat de compatibilité indépendant du catalogue graphique.

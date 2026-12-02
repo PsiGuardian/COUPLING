@@ -1,0 +1,13 @@
+{
+  "compared": 951,
+  "unchanged": 949,
+  "changedRootDocs": [
+    "./AGENTS.md",
+    "./README.md"
+  ],
+  "missing": [],
+  "characterGLB": [],
+  "existingGLB": [
+    "ARKHE/web/assets/models/ARK-001.glb"
+  ]
+}

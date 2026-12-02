@@ -1,0 +1,160 @@
+TAP version 13
+# Subtest: direction buttons respect grid edges and never wrap
+ok 1 - direction buttons respect grid edges and never wrap
+  ---
+  duration_ms: 1.369932
+  type: 'test'
+  ...
+# Subtest: nearby selector only shows owned items and physically reachable ground projections
+ok 2 - nearby selector only shows owned items and physically reachable ground projections
+  ---
+  duration_ms: 0.323246
+  type: 'test'
+  ...
+# Subtest: controlled movement shares bounded distance-driven walk projection, no frame teleport at ordinary speed
+ok 3 - controlled movement shares bounded distance-driven walk projection, no frame teleport at ordinary speed
+  ---
+  duration_ms: 0.578932
+  type: 'test'
+  ...
+# Subtest: DOMINIUM UI is bilingual, no manual assault or GLB living models
+ok 4 - DOMINIUM UI is bilingual, no manual assault or GLB living models
+  ---
+  duration_ms: 1.400308
+  type: 'test'
+  ...
+# Subtest: motor and item requests without established link are refused without state change
+ok 5 - motor and item requests without established link are refused without state change
+  ---
+  duration_ms: 46.730998
+  type: 'test'
+  ...
+# Subtest: established link commands exact native movement, costs energy, advances all agents
+ok 6 - established link commands exact native movement, costs energy, advances all agents
+  ---
+  duration_ms: 70.030823
+  type: 'test'
+  ...
+# Subtest: bad destination, illegal reproduction, and nonlocal peer cannot change a healthy session
+ok 7 - bad destination, illegal reproduction, and nonlocal peer cannot change a healthy session
+  ---
+  duration_ms: 59.181731
+  type: 'test'
+  ...
+# Subtest: release and pending suggestion bar later commands; no unauthorized movement
+ok 8 - release and pending suggestion bar later commands; no unauthorized movement
+  ---
+  duration_ms: 57.059756
+  type: 'test'
+  ...
+# Subtest: physical pickup and drop transfer ownership of existing object; mass invariant and receipt
+ok 9 - physical pickup and drop transfer ownership of existing object; mass invariant and receipt
+  ---
+  duration_ms: 69.45835
+  type: 'test'
+  ...
+# Subtest: reach, owner, hand capacity, stale transaction, and death cleanup are enforced by adapter
+ok 10 - reach, owner, hand capacity, stale transaction, and death cleanup are enforced by adapter
+  ---
+  duration_ms: 23.692556
+  type: 'test'
+  ...
+# Subtest: MORPHOS raster derives from physical part size and does not change inventory
+ok 11 - MORPHOS raster derives from physical part size and does not change inventory
+  ---
+  duration_ms: 35.241871
+  type: 'test'
+  ...
+# Subtest: joint replay restores motor, energy, item ownership and rejects altered mass
+ok 12 - joint replay restores motor, energy, item ownership and rejects altered mass
+  ---
+  duration_ms: 202.555119
+  type: 'test'
+  ...
+# Subtest: actual W12 archive save migrates without introducing native stock
+ok 13 - actual W12 archive save migrates without introducing native stock
+  ---
+  duration_ms: 70.977826
+  type: 'test'
+  ...
+# Subtest: observation and projections cannot create material or change evolution
+ok 14 - observation and projections cannot create material or change evolution
+  ---
+  duration_ms: 68.824045
+  type: 'test'
+  ...
+# Subtest: real Worker executes motor and physical transfers with full deterministic restore
+ok 15 - real Worker executes motor and physical transfers with full deterministic restore
+  ---
+  duration_ms: 273.541092
+  type: 'test'
+  ...
+# Subtest: native kinematic path admission is based on the exact projected adjacent cell
+ok 16 - native kinematic path admission is based on the exact projected adjacent cell
+  ---
+  duration_ms: 8.564722
+  type: 'test'
+  ...
+# Subtest: KINEMATICS v1 accepts bounded static ground path, exact distance
+ok 17 - KINEMATICS v1 accepts bounded static ground path, exact distance
+  ---
+  duration_ms: 1.532787
+  type: 'test'
+  ...
+# Subtest: swept body detects obstacle between samples and allows separated overhead obstacle
+ok 18 - swept body detects obstacle between samples and allows separated overhead obstacle
+  ---
+  duration_ms: 0.575296
+  type: 'test'
+  ...
+# Subtest: too steep, undersampled, overlong and outside bounds are explicitly rejected
+ok 19 - too steep, undersampled, overlong and outside bounds are explicitly rejected
+  ---
+  duration_ms: 1.735122
+  type: 'test'
+  ...
+# Subtest: invalid nonfinite input and contact budget refused
+ok 20 - invalid nonfinite input and contact budget refused
+  ---
+  duration_ms: 0.570059
+  type: 'test'
+  ...
+# Subtest: motor port executes exact adjacent cell in native tick; other agents still age
+ok 21 - motor port executes exact adjacent cell in native tick; other agents still age
+  ---
+  duration_ms: 5.91871
+  type: 'test'
+  ...
+# Subtest: native motor refusals are non-mutating and exclude reproduction
+ok 22 - native motor refusals are non-mutating and exclude reproduction
+  ---
+  duration_ms: 2.1987
+  type: 'test'
+  ...
+# Subtest: a native motor command chooses rest, not an action-score suggestion
+ok 23 - a native motor command chooses rest, not an action-score suggestion
+  ---
+  duration_ms: 0.641946
+  type: 'test'
+  ...
+# Subtest: motor command is journaled by SDK and exactly replayed without HYDROS
+ok 24 - motor command is journaled by SDK and exactly replayed without HYDROS
+  ---
+  duration_ms: 7.241461
+  type: 'test'
+  ...
+# Subtest: active suggestion is not silently overridden by motor command
+ok 25 - active suggestion is not silently overridden by motor command
+  ---
+  duration_ms: 1.254188
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1105.086507

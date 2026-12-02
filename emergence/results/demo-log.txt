@@ -1,0 +1,52 @@
+random 1 random 62 36 46
+random 1 adaptive 62 55 48
+random 7 random 62 31 51
+random 7 adaptive 62 48 55
+random 27 random 58 28 42
+random 27 adaptive 58 44 47
+random 42 random 61 31 44
+random 42 adaptive 61 42 44
+grh 1 random 61 32 51
+grh 1 adaptive 61 49 55
+grh 7 random 62 34 44
+grh 7 adaptive 62 49 46
+grh 27 random 58 30 35
+grh 27 adaptive 58 43 38
+grh 42 random 63 34 38
+grh 42 adaptive 63 45 41
+theta 1 random 62 37 51
+theta 1 adaptive 62 51 51
+theta 7 random 64 33 51
+theta 7 adaptive 64 51 52
+theta 27 random 59 27 46
+theta 27 adaptive 59 43 47
+theta 42 random 62 33 45
+theta 42 adaptive 62 46 45
+{
+  "random": {
+    "worlds": 12,
+    "attempts": 734,
+    "committed": 386,
+    "refused": 348,
+    "transmissions": 544,
+    "missedHorizontal": 0,
+    "descendants": 0,
+    "culturalDescendants": 0,
+    "retained": 386,
+    "posthumous": 0,
+    "spentUJ": "16277000"
+  },
+  "adaptive": {
+    "worlds": 12,
+    "attempts": 734,
+    "committed": 566,
+    "refused": 168,
+    "transmissions": 569,
+    "missedHorizontal": 0,
+    "descendants": 205,
+    "culturalDescendants": 59,
+    "retained": 566,
+    "posthumous": 0,
+    "spentUJ": "26521000"
+  }
+}

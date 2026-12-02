@@ -1,0 +1,13 @@
+# W14-A — RESONANCE — validation du 1 décembre 2026
+
+Livraison ARKHÉ 0.0.21, COUPLING 0.2.12, ZETA 1.8.4, HYDROS 1.0.3, MORPHOS 1.1.0, Three.js 0.180.0. Base : archive W13-VITA-C.2-BIOSPHERA, extraite dans un nouveau répertoire. Comparaison SHA-256 octet à octet : 270 fichiers ZETA, 212 HYDROS, 233 MORPHOS identiques. Les 226 exigences V–XV sont conservées. Les 120 noms et descriptions du catalogue runtime sont comparés à la source originale intégrée au référentiel.
+
+## Exécution
+- Node 22.16.0 ; `node --test Coupling/tests/resonance.test.js` : 8/8.
+- `node tools/test-workspace.mjs` : 857 tests distincts (237 ZETA couplés + 90 ARKHÉ + 276 HYDROS + 108 MORPHOS + 79 Coupling + 11 fabrication + 12 anatomy + 18 imago + 10 emergence + 15 persistence + 1 SDK), zéro échec. 935 exécutions incluant les 78 tests ZETA autonomes qui se recouvrent.
+- Contrôles HTTP : 211 ressources locales ; tests de versions pour les cinq profils. `node tools/versions.mjs --check` : 427 fichiers runtime verrouillés.
+- `node --check ARKHE/web/js/main.js` ; 93 identifiants HTML uniques et clés de localisation de l'éditeur présentes dans FR/EN.
+- Rejeu des trois anciennes sauvegardes réelles 23/38/45 via la suite existante. Nouvelle commande rejouée sur PSYCHE et DOMINIUM ; inventaire conservé ; worker réel sous Node (adaptation worker_threads au protocole navigateur). Tests de falsification, occupation, budget, horizon, extinction des influences, refus de reproduction et d'ondes non implémentées.
+
+## Résultat / limites
+Quatre ondes exécutables partiellement : Ω02, Φ12, Θ02, Θ10. Elles produisent des biais signés dans les choix natifs, pas des actions forcées. L'éditeur propose une ou deux composantes ; le contrat en autorise quatre. Rayon calculé sur positions projetées, signal continu, ciblage instantané. Le moteur rejette les canaux d'action incompatibles et les annulations exactes. Budget prépayé sur énergie PSYCHE, résistance fictive atténuante. Aucune modification de HYDROS, de la cognition native ZETA ni du rendu. Pas de nouveau cycle écologique. Les anciens boutons Ω restent séparés de l'éditeur. La portée physique, les illusions, la mémoire subjective, le contrôle multisujet, les animaux, les ondes Χ/Λ, la dynamique de propagation, les autres formes de signal, les quinze combinaisons complètes, l'éditeur libre et ECHO restent ouverts. Le catalogue et certaines erreurs ne sont pas traduits en EN. L'échec inattendu d'une série SDK rend la session inutilisable, sans rollback atomique multicommande. Recette interactive WebGL/IndexedDB non exécutée ici ; ne pas déclarer une validation graphique. Les journaux détaillés sont dans le même dossier.

@@ -1,0 +1,18 @@
+ARKHE-Workspace-W13-VITA-C.2-BIOSPHERA · ARKHE 0.0.20 · ZETA 1.8.4 · HYDROS 1.0.3 · MORPHOS 1.1.0 · COUPLING 0.2.11 · THREE 0.180.0 · 425 fichiers runtime vérifiés
+Three.js 0.180.0 : dépendance locale vérifiée
+game: http://127.0.0.1:8380/
+zeta: http://127.0.0.1:8381/
+morphos: http://127.0.0.1:8384/
+ARKHE      http://127.0.0.1:8380/
+projection: http://127.0.0.1:8382/
+hydros: http://127.0.0.1:8383/
+ZETA       http://127.0.0.1:8381/
+COUPLING   http://127.0.0.1:8382/
+  fabrication  http://127.0.0.1:8382/labs/fabrication/index.html
+  anatomy      http://127.0.0.1:8382/labs/anatomy/index.html
+  imago        http://127.0.0.1:8382/labs/imago/index.html
+HYDROS     http://127.0.0.1:8383/
+MORPHOS    http://127.0.0.1:8384/
+Ctrl+C pour arrêter tous les serveurs.
+
+Arrêt des serveurs...

@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "frameSize": 128,
+  "directions": 8,
+  "elevations": [
+    0.28,
+    0.7,
+    1.12
+  ],
+  "worldSize": 2.8,
+  "centerAbovePivot": 0.92,
+  "actions": {
+    "idle": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/idle-0.webp",
+        "sprites/idle-1.webp",
+        "sprites/idle-2.webp"
+      ]
+    },
+    "walk": {
+      "frames": 8,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/walk-0.webp",
+        "sprites/walk-1.webp",
+        "sprites/walk-2.webp"
+      ]
+    },
+    "chicken": {
+      "frames": 12,
+      "phasePeriod": 12.566370614359172,
+      "paths": [
+        "sprites/chicken-0.webp",
+        "sprites/chicken-1.webp",
+        "sprites/chicken-2.webp"
+      ]
+    },
+    "laugh": {
+      "frames": 6,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/laugh-0.webp",
+        "sprites/laugh-1.webp",
+        "sprites/laugh-2.webp"
+      ]
+    },
+    "watch": {
+      "frames": 6,
+      "phasePeriod": 12.566370614359172,
+      "paths": [
+        "sprites/watch-0.webp",
+        "sprites/watch-1.webp",
+        "sprites/watch-2.webp"
+      ]
+    },
+    "concern": {
+      "frames": 1,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/concern-0.webp",
+        "sprites/concern-1.webp",
+        "sprites/concern-2.webp"
+      ]
+    },
+    "gait": {
+      "frames": 8,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/gait-0.webp",
+        "sprites/gait-1.webp",
+        "sprites/gait-2.webp"
+      ]
+    },
+    "attack": {
+      "frames": 6,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/attack-0.webp",
+        "sprites/attack-1.webp",
+        "sprites/attack-2.webp"
+      ]
+    },
+    "talk": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/talk-0.webp",
+        "sprites/talk-1.webp",
+        "sprites/talk-2.webp"
+      ]
+    },
+    "gatherWood": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/gatherWood-0.webp",
+        "sprites/gatherWood-1.webp",
+        "sprites/gatherWood-2.webp"
+      ]
+    },
+    "build": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/build-0.webp",
+        "sprites/build-1.webp",
+        "sprites/build-2.webp"
+      ]
+    },
+    "forage": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/forage-0.webp",
+        "sprites/forage-1.webp",
+        "sprites/forage-2.webp"
+      ]
+    },
+    "fish": {
+      "frames": 4,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/fish-0.webp",
+        "sprites/fish-1.webp",
+        "sprites/fish-2.webp"
+      ]
+    },
+    "rest": {
+      "frames": 2,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/rest-0.webp",
+        "sprites/rest-1.webp",
+        "sprites/rest-2.webp"
+      ]
+    },
+    "down": {
+      "frames": 1,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/down-0.webp",
+        "sprites/down-1.webp",
+        "sprites/down-2.webp"
+      ]
+    },
+    "deliverWood": {
+      "frames": 6,
+      "phasePeriod": 6.283185307179586,
+      "paths": [
+        "sprites/deliverWood-0.webp",
+        "sprites/deliverWood-1.webp",
+        "sprites/deliverWood-2.webp"
+      ]
+    }
+  }
+}

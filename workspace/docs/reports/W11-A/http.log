@@ -1,0 +1,4 @@
+HTTP module graph: 111 resources served; blocked vendor: ['http://127.0.0.1:19402/vendor/build/three.module.js', 'http://127.0.0.1:19402/vendor/examples/jsm/loaders/GLTFLoader.js'] errors: []
+HTTP private and obsolete paths: PASS
+launcher duplicate/occupied port: PASS
+launcher cleanup: PASS

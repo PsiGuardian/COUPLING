@@ -1,0 +1,26 @@
+SAVE 23
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.4:0.25:parallel/scores/rigidity 21.839250126321783 21.839250126321787
+/psyche/zetaCheckpoint/engine/matter/catalog/1:1:0:0.4:0.25:parallel/scores/insulation 3.221330750190403 3.2213307501904027
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.2:1:parallel/scores/insulation 3.59687415034188 3.5968741503418795
+tick 23 energy 845 held []
+SAVE 38
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.4:0.25:parallel/scores/rigidity 21.839250126321783 21.839250126321787
+/psyche/zetaCheckpoint/engine/matter/catalog/1:1:0:0.4:0.25:parallel/scores/insulation 3.221330750190403 3.2213307501904027
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.2:1:parallel/scores/insulation 3.59687415034188 3.5968741503418795
+/psyche/zetaCheckpoint/engine/matter/catalog/2:3:75:0:0.25:parallel/scores/insulation 2.020525346802574 2.0205253468025735
+tick 38 energy 410 held []
+SAVE 45
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.4:0.25:parallel/scores/rigidity 21.839250126321783 21.839250126321787
+/psyche/zetaCheckpoint/engine/matter/catalog/1:1:0:0.4:0.25:parallel/scores/insulation 3.221330750190403 3.2213307501904027
+/psyche/zetaCheckpoint/engine/matter/catalog/3:3:0:0.2:1:parallel/scores/insulation 3.59687415034188 3.5968741503418795
+/psyche/zetaCheckpoint/engine/matter/catalog/2:3:75:0:0.25:parallel/scores/insulation 2.020525346802574 2.0205253468025735
+tick 45 energy 1 held [
+  {
+    id: 'stone:1',
+    owner: 'agent:17',
+    kind: 'piece',
+    parts: [ [Object] ],
+    location: null,
+    holder: 17
+  }
+]

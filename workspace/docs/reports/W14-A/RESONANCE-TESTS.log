@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: 120 catalog entries match original source, only four declared executable
+ok 1 - 120 catalog entries match original source, only four declared executable
+  ---
+  duration_ms: 5.111571
+  type: 'test'
+  ...
+# Subtest: wave sends actual native signed action influence, shared energy and expiry
+ok 2 - wave sends actual native signed action influence, shared energy and expiry
+  ---
+  duration_ms: 64.507255
+  type: 'test'
+  ...
+# Subtest: composition is order-independent for signed biases; cross-action and exact cancellation rejected
+ok 3 - composition is order-independent for signed biases; cross-action and exact cancellation rejected
+  ---
+  duration_ms: 8.349436
+  type: 'test'
+  ...
+# Subtest: direct radius uses deterministic target set, charges every target; linked and occupied targets refuse before mutation
+ok 4 - direct radius uses deterministic target set, charges every target; linked and occupied targets refuse before mutation
+  ---
+  duration_ms: 67.103241
+  type: 'test'
+  ...
+# Subtest: invalid grammar, disabled presets, reproduction, impossible horizon and budget leave state intact
+ok 5 - invalid grammar, disabled presets, reproduction, impossible horizon and budget leave state intact
+  ---
+  duration_ms: 23.915944
+  type: 'test'
+  ...
+# Subtest: complete wave journal replay and continuation, forged energy rejected
+ok 6 - complete wave journal replay and continuation, forged energy rejected
+  ---
+  duration_ms: 156.625958
+  type: 'test'
+  ...
+# Subtest: game DOMINIUM path preserves native inventory and replays waves
+ok 7 - game DOMINIUM path preserves native inventory and replays waves
+  ---
+  duration_ms: 184.584304
+  type: 'test'
+  ...
+# Subtest: actual worker entry accepts wave commands through native SDK, then expires them
+ok 8 - actual worker entry accepts wave commands through native SDK, then expires them
+  ---
+  duration_ms: 219.834313
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 910.786056

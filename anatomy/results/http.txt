@@ -1,0 +1,12 @@
+W6 anatomy: http://127.0.0.1:18084/
+200 /
+200 /Anatomy/lab/main.js
+200 /Anatomy/src/rig.js
+200 /Anatomy/src/historical-data.js
+200 /ARKHE/web/js/scene/human-lod.js
+200 /sprites/idle-0.webp
+200 /MORPHOS-engine/src/index.js
+404 /Anatomy/results/reference.json
+404 /ARKHE/tools/create-human.py
+404 /HYDROS/index.js
+404 /ARKHE/web/js/scene/other.js

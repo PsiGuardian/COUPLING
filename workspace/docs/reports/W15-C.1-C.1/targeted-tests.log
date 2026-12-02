@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+ok 1 - CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+  ---
+  duration_ms: 2203.829715
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO actual game SDK projection and exact save replay
+ok 2 - CIRCULATIO actual game SDK projection and exact save replay
+  ---
+  duration_ms: 343.332268
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS active profile pays regional work through VITALIS and replays phases exactly
+ok 3 - RHYTHMOS active profile pays regional work through VITALIS and replays phases exactly
+  ---
+  duration_ms: 754.098826
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS native local payments, funded amplitudes and exact stock closure
+ok 4 - RHYTHMOS native local payments, funded amplitudes and exact stock closure
+  ---
+  duration_ms: 10.297727
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS zero energy yields zero amplitude, no free work
+ok 5 - RHYTHMOS zero energy yields zero amplitude, no free work
+  ---
+  duration_ms: 0.254703
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS perturbation propagates and coupling reduces phase mismatch under funded conditions
+ok 6 - RHYTHMOS perturbation propagates and coupling reduces phase mismatch under funded conditions
+  ---
+  duration_ms: 1.10376
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS active transfer differs from passive transfer; retains single inventory
+ok 7 - RHYTHMOS active transfer differs from passive transfer; retains single inventory
+  ---
+  duration_ms: 0.268935
+  type: 'test'
+  ...
+# Subtest: RHYTHMOS local depletion delays phase and reduces amplitude even with large total
+ok 8 - RHYTHMOS local depletion delays phase and reduces amplitude even with large total
+  ---
+  duration_ms: 0.168243
+  type: 'test'
+  ...
+# Subtest: RESILIENTIA relaxation increases local correction without creating stocks
+ok 9 - RESILIENTIA relaxation increases local correction without creating stocks
+  ---
+  duration_ms: 0.268644
+  type: 'test'
+  ...
+# Subtest: RESILIENTIA no prior preference; comparative learning and exclusion of forced action
+ok 10 - RESILIENTIA no prior preference; comparative learning and exclusion of forced action
+  ---
+  duration_ms: 1.459175
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2682.841259

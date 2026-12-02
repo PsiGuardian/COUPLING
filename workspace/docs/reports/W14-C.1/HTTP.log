@@ -1,0 +1,25 @@
+game: http://127.0.0.1:8480/
+game 200 {"releases":{"ARKHE":"0.0.24","ZETA":"1.9.2","HYDROS":"1.0.4","MORPHOS":"1.1.1","COUPLING":"0.2.15","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-C.1-NATURA","profile":"game"}
+zeta: http://127.0.0.1:8481/
+zeta 200 {"releases":{"ARKHE":"0.0.24","ZETA":"1.9.2","HYDROS":"1.0.4","MORPHOS":"1.1.1","COUPLING":"0.2.15","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-C.1-NATURA","profile":"zeta"}
+projection: http://127.0.0.1:8482/
+projection 200 {"releases":{"ARKHE":"0.0.24","ZETA":"1.9.2","HYDROS":"1.0.4","MORPHOS":"1.1.1","COUPLING":"0.2.15","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-C.1-NATURA","profile":"projection"}
+hydros: http://127.0.0.1:8483/
+hydros 200 {"releases":{"ARKHE":"0.0.24","ZETA":"1.9.2","HYDROS":"1.0.4","MORPHOS":"1.1.1","COUPLING":"0.2.15","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-C.1-NATURA","profile":"hydros"}
+morphos: http://127.0.0.1:8484/
+morphos 200 {"releases":{"ARKHE":"0.0.24","ZETA":"1.9.2","HYDROS":"1.0.4","MORPHOS":"1.1.1","COUPLING":"0.2.15","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-C.1-NATURA","profile":"morphos"}
+200 8480 /game/index.html
+200 8480 /game/js/main.js
+200 8480 /game/js/scene/landscape.js
+200 8480 /game/js/ecology/habitat.js
+200 8480 /HYDROS/world-geometry.js
+200 8480 /HYDROS/natura.js
+200 8480 /ZETA/src/natura.js
+200 8480 /Coupling/src/dominium-session.js
+200 8480 /game/assets/models/HUM-005.glb
+200 8481 /ZETA/lab/index.html
+200 8481 /ZETA/lab/app.js
+200 8481 /HYDROS/natura.js
+200 8482 /labs/projection/index.html
+200 8483 /HYDROS/lab/integration.html
+200 8484 /examples/lab/index.html

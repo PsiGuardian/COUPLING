@@ -1,0 +1,584 @@
+
+> arkhe-origine@0.0.33 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: no prebuilt shelters; no construction without agents
+ok 1 - no prebuilt shelters; no construction without agents
+  ---
+  duration_ms: 147.068146
+  type: 'test'
+  ...
+# Subtest: default clan builds both shelters autonomously, consuming wood
+ok 2 - default clan builds both shelters autonomously, consuming wood
+  ---
+  duration_ms: 502.855265
+  type: 'test'
+  ...
+# Subtest: wood collection and delivery cannot create materials remotely or twice
+ok 3 - wood collection and delivery cannot create materials remotely or twice
+  ---
+  duration_ms: 9.235829
+  type: 'test'
+  ...
+# Subtest: conversation needs two autonomous participants and strengthens durable relation
+ok 4 - conversation needs two autonomous participants and strengthens durable relation
+  ---
+  duration_ms: 17.233009
+  type: 'test'
+  ...
+# Subtest: power interrupts both participants without rewarding unfinished conversation
+ok 5 - power interrupts both participants without rewarding unfinished conversation
+  ---
+  duration_ms: 0.777293
+  type: 'test'
+  ...
+# Subtest: herd reacts to a nearby human and recovers after departure
+ok 6 - herd reacts to a nearby human and recovers after departure
+  ---
+  duration_ms: 21.922327
+  type: 'test'
+  ...
+# Subtest: herd and community stay deterministic over several minutes
+ok 7 - herd and community stay deterministic over several minutes
+  ---
+  duration_ms: 1196.251477
+  type: 'test'
+  ...
+# Subtest: community poses are distinct and finite
+ok 8 - community poses are distinct and finite
+  ---
+  duration_ms: 1.11346
+  type: 'test'
+  ...
+# Subtest: direction buttons respect grid edges and never wrap
+ok 9 - direction buttons respect grid edges and never wrap
+  ---
+  duration_ms: 7.327419
+  type: 'test'
+  ...
+# Subtest: nearby selector only shows owned items and physically reachable ground projections
+ok 10 - nearby selector only shows owned items and physically reachable ground projections
+  ---
+  duration_ms: 0.679285
+  type: 'test'
+  ...
+# Subtest: controlled movement shares bounded distance-driven walk projection, no frame teleport at ordinary speed
+ok 11 - controlled movement shares bounded distance-driven walk projection, no frame teleport at ordinary speed
+  ---
+  duration_ms: 2.06735
+  type: 'test'
+  ...
+# Subtest: DOMINIUM UI is bilingual, no manual assault or human GLB
+ok 12 - DOMINIUM UI is bilingual, no manual assault or human GLB
+  ---
+  duration_ms: 8.261419
+  type: 'test'
+  ...
+# Subtest: ecology moves autonomously, stays deterministic and has 17 animals
+ok 13 - ecology moves autonomously, stays deterministic and has 17 animals
+  ---
+  duration_ms: 575.84815
+  type: 'test'
+  ...
+# Subtest: fish remain in river and fishing bank is on dry ground
+ok 14 - fish remain in river and fishing bank is on dry ground
+  ---
+  duration_ms: 461.862746
+  type: 'test'
+  ...
+# Subtest: hungry human harvests finite food only at a site, reducing hunger
+ok 15 - hungry human harvests finite food only at a site, reducing hunger
+  ---
+  duration_ms: 0.591593
+  type: 'test'
+  ...
+# Subtest: fisher walks to shore and consumes fish rather than berries
+ok 16 - fisher walks to shore and consumes fish rather than berries
+  ---
+  duration_ms: 14.50378
+  type: 'test'
+  ...
+# Subtest: rest requires reaching camp and recovers fatigue
+ok 17 - rest requires reaching camp and recovers fatigue
+  ---
+  duration_ms: 66.056026
+  type: 'test'
+  ...
+# Subtest: depleted resource regenerates and never becomes negative
+ok 18 - depleted resource regenerates and never becomes negative
+  ---
+  duration_ms: 247.184278
+  type: 'test'
+  ...
+# Subtest: direct control interrupts daily activity; release restores autonomy
+ok 19 - direct control interrupts daily activity; release restores autonomy
+  ---
+  duration_ms: 0.997705
+  type: 'test'
+  ...
+# Subtest: rest travel remains upright, fishing and food gathering have an idle activity pose
+ok 20 - rest travel remains upright, fishing and food gathering have an idle activity pose
+  ---
+  duration_ms: 15.240582
+  type: 'test'
+  ...
+# Subtest: historical mammoth recovered byte for byte; GLBs self-contained and articulated
+ok 21 - historical mammoth recovered byte for byte; GLBs self-contained and articulated
+  ---
+  duration_ms: 51.967213
+  type: 'test'
+  ...
+# Subtest: fish stays in river while interpolating; animal eye camera independent of human anatomy
+ok 22 - fish stays in river while interpolating; animal eye camera independent of human anatomy
+  ---
+  duration_ms: 1.262906
+  type: 'test'
+  ...
+# Subtest: GLB original: header, JSON, buffers, materials, scene, no external references
+ok 23 - GLB original: header, JSON, buffers, materials, scene, no external references
+  ---
+  duration_ms: 24.516753
+  type: 'test'
+  ...
+# Subtest: valley deterministic, central ground level, river below shore
+ok 24 - valley deterministic, central ground level, river below shore
+  ---
+  duration_ms: 0.506855
+  type: 'test'
+  ...
+# Subtest: path around Ark has no penetration
+ok 25 - path around Ark has no penetration
+  ---
+  duration_ms: 26.527487
+  type: 'test'
+  ...
+# Subtest: assault agents stop outside physical Ark and can strike
+ok 26 - assault agents stop outside physical Ark and can strike
+  ---
+  duration_ms: 86.671221
+  type: 'test'
+  ...
+# Subtest: frontend local imports only; dynamic keys, accessible labels present
+ok 27 - frontend local imports only; dynamic keys, accessible labels present
+  ---
+  duration_ms: 5.762718
+  type: 'test'
+  ...
+# Subtest: original and derived GLB parsed by real Three.js loader and isolated skeleton clones
+ok 28 - original and derived GLB parsed by real Three.js loader and isolated skeleton clones
+  ---
+  duration_ms: 70.989413
+  type: 'test'
+  ...
+# Subtest: historical rig uses MORPHOS distance based inverse kinematics at both scales
+ok 29 - historical rig uses MORPHOS distance based inverse kinematics at both scales
+  ---
+  duration_ms: 50.843425
+  type: 'test'
+  ...
+# Subtest: historical hand equipment retains physical dimensions and drop removes it
+ok 30 - historical hand equipment retains physical dimensions and drop removes it
+  ---
+  duration_ms: 70.556479
+  type: 'test'
+  ...
+# Subtest: KINESIS gestures are applied to real historical skin rigs, reset afterwards, and retain grounding
+ok 31 - KINESIS gestures are applied to real historical skin rigs, reset afterwards, and retain grounding
+  ---
+  duration_ms: 1.628969
+  type: 'test'
+  ...
+# Subtest: all behavior poses are finite, deterministic and distinct
+ok 32 - all behavior poses are finite, deterministic and distinct
+  ---
+  duration_ms: 38.503082
+  type: 'test'
+  ...
+# Subtest: all new reaction labels exist in both locales
+ok 33 - all new reaction labels exist in both locales
+  ---
+  duration_ms: 5.829548
+  type: 'test'
+  ...
+# Subtest: human atlases complete and valid dimensions
+ok 34 - human atlases complete and valid dimensions
+  ---
+  duration_ms: 86.934137
+  type: 'test'
+  ...
+# Subtest: mammoth atlases complete and valid dimensions
+ok 35 - mammoth atlases complete and valid dimensions
+  ---
+  duration_ms: 8.207618
+  type: 'test'
+  ...
+# Subtest: all current human states resolve to a sprite action
+ok 36 - all current human states resolve to a sprite action
+  ---
+  duration_ms: 0.634929
+  type: 'test'
+  ...
+# Subtest: all three mammoth states have directional atlas
+ok 37 - all three mammoth states have directional atlas
+  ---
+  duration_ms: 0.160893
+  type: 'test'
+  ...
+# Subtest: directions wrap and elevation clamps without GLB fallback
+ok 38 - directions wrap and elevation clamps without GLB fallback
+  ---
+  duration_ms: 0.321385
+  type: 'test'
+  ...
+# Subtest: motion tracking does not mutate logical state
+ok 39 - motion tracking does not mutate logical state
+  ---
+  duration_ms: 0.203337
+  type: 'test'
+  ...
+# Subtest: public GLBs restricted to Ark, four animals and two original historical human variants; distant sprites retained
+ok 40 - public GLBs restricted to Ark, four animals and two original historical human variants; distant sprites retained
+  ---
+  duration_ms: 0.424681
+  type: 'test'
+  ...
+# Subtest: historical renderer loads only Ark and uses sprite atlas
+ok 41 - historical renderer loads only Ark and uses sprite atlas
+  ---
+  duration_ms: 12.56912
+  type: 'test'
+  ...
+# Subtest: GRD-001 sprite atlas is complete
+ok 42 - GRD-001 sprite atlas is complete
+  ---
+  duration_ms: 0.753287
+  type: 'test'
+  ...
+# Subtest: ANI-002 sprite atlas is complete
+ok 43 - ANI-002 sprite atlas is complete
+  ---
+  duration_ms: 0.558223
+  type: 'test'
+  ...
+# Subtest: ANI-003 sprite atlas is complete
+ok 44 - ANI-003 sprite atlas is complete
+  ---
+  duration_ms: 8.939351
+  type: 'test'
+  ...
+# Subtest: visual motion is bounded independent of distance and frame drop
+ok 45 - visual motion is bounded independent of distance and frame drop
+  ---
+  duration_ms: 26.78803
+  type: 'test'
+  ...
+# Subtest: settles exactly and does not continue moving once arrived
+ok 46 - settles exactly and does not continue moving once arrived
+  ---
+  duration_ms: 0.406454
+  type: 'test'
+  ...
+# Subtest: walk frame depends on travelled distance, not time or actor id
+ok 47 - walk frame depends on travelled distance, not time or actor id
+  ---
+  duration_ms: 0.2517
+  type: 'test'
+  ...
+# Subtest: walk cycle scales with actor size
+ok 48 - walk cycle scales with actor size
+  ---
+  duration_ms: 0.201734
+  type: 'test'
+  ...
+# Subtest: stance feet have no horizontal slip under constant root advance in ideal continuous pose
+ok 49 - stance feet have no horizontal slip under constant root advance in ideal continuous pose
+  ---
+  duration_ms: 9.616244
+  type: 'test'
+  ...
+# Subtest: normal time waits for visual travel; accelerated time uses explicit snapshots
+ok 50 - normal time waits for visual travel; accelerated time uses explicit snapshots
+  ---
+  duration_ms: 0.508808
+  type: 'test'
+  ...
+# Subtest: visual clock uses first RAF timestamp rather than a later performance.now baseline
+ok 51 - visual clock uses first RAF timestamp rather than a later performance.now baseline
+  ---
+  duration_ms: 0.252341
+  type: 'test'
+  ...
+# Subtest: duplicate, stale and invalid frame timestamps do not rewind or move the visual clock
+ok 52 - duplicate, stale and invalid frame timestamps do not rewind or move the visual clock
+  ---
+  duration_ms: 0.296428
+  type: 'test'
+  ...
+# Subtest: resuming after a long frame gap preserves the movement cap
+ok 53 - resuming after a long frame gap preserves the movement cap
+  ---
+  duration_ms: 0.393023
+  type: 'test'
+  ...
+# Subtest: main animation loop consumes the tested visual clock
+ok 54 - main animation loop consumes the tested visual clock
+  ---
+  duration_ms: 0.862622
+  type: 'test'
+  ...
+# Subtest: zero-time sample never interrupts active gait or changes heading
+ok 55 - zero-time sample never interrupts active gait or changes heading
+  ---
+  duration_ms: 0.217348
+  type: 'test'
+  ...
+# Subtest: same distance at different real frame cadences has same gait phase
+ok 56 - same distance at different real frame cadences has same gait phase
+  ---
+  duration_ms: 1.16569
+  type: 'test'
+  ...
+# Subtest: real Three.js groups share geometry, and removal does not dispose shared assets
+ok 57 - real Three.js groups share geometry, and removal does not dispose shared assets
+  ---
+  duration_ms: 40.161905
+  type: 'test'
+  ...
+# Subtest: actual Three.js joint endpoints match IK in scaled body
+ok 58 - actual Three.js joint endpoints match IK in scaled body
+  ---
+  duration_ms: 82.68252
+  type: 'test'
+  ...
+# Subtest: LOD has hysteresis and selected or equipped bodies always remain 3D
+ok 59 - LOD has hysteresis and selected or equipped bodies always remain 3D
+  ---
+  duration_ms: 0.248916
+  type: 'test'
+  ...
+# Subtest: biological stage refreshes body without mutating actor
+ok 60 - biological stage refreshes body without mutating actor
+  ---
+  duration_ms: 2.431339
+  type: 'test'
+  ...
+# Subtest: active scene actually switches representations and keeps first-person body hidden
+ok 61 - active scene actually switches representations and keeps first-person body hidden
+  ---
+  duration_ms: 1.00062
+  type: 'test'
+  ...
+# Subtest: native inventory stone has invariant world dimensions, moves with grip and is removed on drop
+ok 62 - native inventory stone has invariant world dimensions, moves with grip and is removed on drop
+  ---
+  duration_ms: 28.167412
+  type: 'test'
+  ...
+# Subtest: all 3D mode overrides distance; scene uses only the public Coupling visual adapter
+ok 63 - all 3D mode overrides distance; scene uses only the public Coupling visual adapter
+  ---
+  duration_ms: 0.759596
+  type: 'test'
+  ...
+# Subtest: no manual assault command or UI; peaceful baseline remains autonomous
+ok 64 - no manual assault command or UI; peaceful baseline remains autonomous
+  ---
+  duration_ms: 109.127122
+  type: 'test'
+  ...
+# Subtest: follow tracks identity across position, age and action changes
+ok 65 - follow tracks identity across position, age and action changes
+  ---
+  duration_ms: 14.045529
+  type: 'test'
+  ...
+# Subtest: target disappearance exits eyes, never reassigns target
+ok 66 - target disappearance exits eyes, never reassigns target
+  ---
+  duration_ms: 1.535467
+  type: 'test'
+  ...
+# Subtest: world change and rewind require reset and discard target
+ok 67 - world change and rewind require reset and discard target
+  ---
+  duration_ms: 0.440675
+  type: 'test'
+  ...
+# Subtest: empty population and invalid selection cannot enter target modes
+ok 68 - empty population and invalid selection cannot enter target modes
+  ---
+  duration_ms: 32.627594
+  type: 'test'
+  ...
+# Subtest: bounded sampled history and actual parent/child relation
+ok 69 - bounded sampled history and actual parent/child relation
+  ---
+  duration_ms: 0.898416
+  type: 'test'
+  ...
+# Subtest: observation does not mutate the source view
+ok 70 - observation does not mutate the source view
+  ---
+  duration_ms: 0.968191
+  type: 'test'
+  ...
+# Subtest: eye camera follows ground and eye height and heading without body mutation
+ok 71 - eye camera follows ground and eye height and heading without body mutation
+  ---
+  duration_ms: 0.658224
+  type: 'test'
+  ...
+# Subtest: free independent of selected target; follow and shoulder track target
+ok 72 - free independent of selected target; follow and shoulder track target
+  ---
+  duration_ms: 0.466454
+  type: 'test'
+  ...
+# Subtest: projection heading only changes on movement; all action sprites available
+ok 73 - projection heading only changes on movement; all action sprites available
+  ---
+  duration_ms: 21.556695
+  type: 'test'
+  ...
+# Subtest: runtime is coupled only; no legacy population, no old powers; historical human adapter isolated
+ok 74 - runtime is coupled only; no legacy population, no old powers; historical human adapter isolated
+  ---
+  duration_ms: 7.815916
+  type: 'test'
+  ...
+# Subtest: named save stores exactly the exported payload and exposes only metadata
+ok 75 - named save stores exactly the exported payload and exposes only metadata
+  ---
+  duration_ms: 107.481414
+  type: 'test'
+  ...
+# Subtest: save names and schema checked; unavailable storage rejects cleanly
+ok 76 - save names and schema checked; unavailable storage rejects cleanly
+  ---
+  duration_ms: 40.652491
+  type: 'test'
+  ...
+# Subtest: eight named saves and one auto slot, replacement and quota checks
+ok 77 - eight named saves and one auto slot, replacement and quota checks
+  ---
+  duration_ms: 147.992826
+  type: 'test'
+  ...
+# Subtest: autosave throttled, failures retry without erasing dirty state, reset preserves previous slot
+ok 78 - autosave throttled, failures retry without erasing dirty state, reset preserves previous slot
+  ---
+  duration_ms: 16.556868
+  type: 'test'
+  ...
+# Subtest: nearby hunter, not only chief, can provoke laughter without controlling witness
+ok 79 - nearby hunter, not only chief, can provoke laughter without controlling witness
+  ---
+  duration_ms: 6.063231
+  type: 'test'
+  ...
+# Subtest: release ends reactions and new control episode can be noticed
+ok 80 - release ends reactions and new control episode can be noticed
+  ---
+  duration_ms: 6.719472
+  type: 'test'
+  ...
+# Subtest: same incident is not replayed by observer after reaction expires
+ok 81 - same incident is not replayed by observer after reaction expires
+  ---
+  duration_ms: 11.175858
+  type: 'test'
+  ...
+# Subtest: direct control takes priority over autonomous reaction
+ok 82 - direct control takes priority over autonomous reaction
+  ---
+  duration_ms: 8.00393
+  type: 'test'
+  ...
+# Subtest: personality changes autonomous reaction
+ok 83 - personality changes autonomous reaction
+  ---
+  duration_ms: 0.816021
+  type: 'test'
+  ...
+# Subtest: death of observed target clears reaction
+ok 84 - death of observed target clears reaction
+  ---
+  duration_ms: 0.58293
+  type: 'test'
+  ...
+# Subtest: social memory remains bounded across repeated distinct episodes
+ok 85 - social memory remains bounded across repeated distinct episodes
+  ---
+  duration_ms: 47.293338
+  type: 'test'
+  ...
+# Subtest: audio requires explicit enable and emits one brief tone per subject/tick; absence mutes
+ok 86 - audio requires explicit enable and emits one brief tone per subject/tick; absence mutes
+  ---
+  duration_ms: 20.682455
+  type: 'test'
+  ...
+# Subtest: seeded deterministic simulation
+ok 87 - seeded deterministic simulation
+  ---
+  duration_ms: 317.124831
+  type: 'test'
+  ...
+# Subtest: world moves without player
+ok 88 - world moves without player
+  ---
+  duration_ms: 26.570873
+  type: 'test'
+  ...
+# Subtest: target power, energy and expiry
+ok 89 - target power, energy and expiry
+  ---
+  duration_ms: 65.638265
+  type: 'test'
+  ...
+# Subtest: invalid target and power, insufficient energy
+ok 90 - invalid target and power, insufficient energy
+  ---
+  duration_ms: 0.34443
+  type: 'test'
+  ...
+# Subtest: release and distinct gait
+ok 91 - release and distinct gait
+  ---
+  duration_ms: 0.721629
+  type: 'test'
+  ...
+# Subtest: turncoat damages another agent
+ok 92 - turncoat damages another agent
+  ---
+  duration_ms: 0.623902
+  type: 'test'
+  ...
+# Subtest: assault damages ark, defeat state
+ok 93 - assault damages ark, defeat state
+  ---
+  duration_ms: 0.579185
+  type: 'test'
+  ...
+# Subtest: locales have identical keys
+ok 94 - locales have identical keys
+  ---
+  duration_ms: 1.188684
+  type: 'test'
+  ...
+# Subtest: chief behavior can trigger autonomous imitation
+ok 95 - chief behavior can trigger autonomous imitation
+  ---
+  duration_ms: 21.966423
+  type: 'test'
+  ...
+1..95
+# tests 95
+# suites 0
+# pass 95
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4980.727771

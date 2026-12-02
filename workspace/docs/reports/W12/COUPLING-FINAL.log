@@ -1,0 +1,244 @@
+
+> arkhe-coupling-lab@0.2.2 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: projection deterministic and source immutable
+ok 1 - projection deterministic and source immutable
+  ---
+  duration_ms: 4.755716
+  type: 'test'
+  ...
+# Subtest: projected coordinates inside actual cell
+ok 2 - projected coordinates inside actual cell
+  ---
+  duration_ms: 0.420568
+  type: 'test'
+  ...
+# Subtest: identity independent of action and cell
+ok 3 - identity independent of action and cell
+  ---
+  duration_ms: 0.565374
+  type: 'test'
+  ...
+# Subtest: same numeric id across worlds is distinct
+ok 4 - same numeric id across worlds is distinct
+  ---
+  duration_ms: 1.148175
+  type: 'test'
+  ...
+# Subtest: invalid grid, duplicate and unsupported action rejected
+ok 5 - invalid grid, duplicate and unsupported action rejected
+  ---
+  duration_ms: 0.718832
+  type: 'test'
+  ...
+# Subtest: delta creates removes and updates without duplicated identities
+ok 6 - delta creates removes and updates without duplicated identities
+  ---
+  duration_ms: 0.647052
+  type: 'test'
+  ...
+# Subtest: actual SDK init and projection use same population
+ok 7 - actual SDK init and projection use same population
+  ---
+  duration_ms: 25.820447
+  type: 'test'
+  ...
+# Subtest: actual SDK stepping is ordered and preserves agent actions
+ok 8 - actual SDK stepping is ordered and preserves agent actions
+  ---
+  duration_ms: 37.026826
+  type: 'test'
+  ...
+# Subtest: explicit player PSI, never fabricated by projection
+ok 9 - explicit player PSI, never fabricated by projection
+  ---
+  duration_ms: 10.30027
+  type: 'test'
+  ...
+# Subtest: archive queries do not mutate checkpoint; save replay restores projection
+ok 10 - archive queries do not mutate checkpoint; save replay restores projection
+  ---
+  duration_ms: 115.5425
+  type: 'test'
+  ...
+# Subtest: invalid restore preserves previous healthy session
+ok 11 - invalid restore preserves previous healthy session
+  ---
+  duration_ms: 12.85909
+  type: 'test'
+  ...
+# Subtest: all 120 stable wave IDs from source and all V–XV sections have tracked acceptance
+ok 12 - all 120 stable wave IDs from source and all V–XV sections have tracked acceptance
+  ---
+  duration_ms: 4.125646
+  type: 'test'
+  ...
+# Subtest: no embedded physics; explicit real provider, isolated sessions
+ok 13 - no embedded physics; explicit real provider, isolated sessions
+  ---
+  duration_ms: 58.579755
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation adaptive
+ok 14 - W10 exact checkpoint and continuation adaptive
+  ---
+  duration_ms: 197.014932
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation cognitive
+ok 15 - W10 exact checkpoint and continuation cognitive
+  ---
+  duration_ms: 90.478738
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation random
+ok 16 - W10 exact checkpoint and continuation random
+  ---
+  duration_ms: 29.433486
+  type: 'test'
+  ...
+# Subtest: W10 SDK journal replays exactly with injected external physics
+ok 17 - W10 SDK journal replays exactly with injected external physics
+  ---
+  duration_ms: 14.645933
+  type: 'test'
+  ...
+# Subtest: bad provider contract fails before simulation
+ok 18 - bad provider contract fails before simulation
+  ---
+  duration_ms: 0.442081
+  type: 'test'
+  ...
+# game: http://127.0.0.1:41021/
+# HTTP: 145 local resources, legacy and living GLB blocked
+# Subtest: OCULUS same-origin game, worker graph, sprites and private legacy rejection
+ok 19 - OCULUS same-origin game, worker graph, sprites and private legacy rejection
+  ---
+  duration_ms: 890.163066
+  type: 'test'
+  ...
+# Subtest: real SDK trajectories with and without observation are identical
+ok 20 - real SDK trajectories with and without observation are identical
+  ---
+  duration_ms: 374.213385
+  type: 'test'
+  ...
+# Subtest: real SDK replay resets presentation state without changing the saved world
+ok 21 - real SDK replay resets presentation state without changing the saved world
+  ---
+  duration_ms: 38.142077
+  type: 'test'
+  ...
+# Subtest: real session worker via public protocol and external physics
+ok 22 - real session worker via public protocol and external physics
+  ---
+  duration_ms: 230.604196
+  type: 'test'
+  ...
+# Subtest: actual ZETA worker: combined PSYCHE replay into fresh worker and continued evolution
+ok 23 - actual ZETA worker: combined PSYCHE replay into fresh worker and continued evolution
+  ---
+  duration_ms: 254.982053
+  type: 'test'
+  ...
+# Subtest: deterministic distinct signatures, observation is read-only
+ok 24 - deterministic distinct signatures, observation is read-only
+  ---
+  duration_ms: 3.652148
+  type: 'test'
+  ...
+# Subtest: insufficient pressure is repelled and adaptation persists
+ok 25 - insufficient pressure is repelled and adaptation persists
+  ---
+  duration_ms: 2.776286
+  type: 'test'
+  ...
+# Subtest: strong pressure alone does not ensure possession; spontaneous recovery
+ok 26 - strong pressure alone does not ensure possession; spontaneous recovery
+  ---
+  duration_ms: 4.669164
+  type: 'test'
+  ...
+# Subtest: fragmentation and reconstitution permit link but not action before authorization
+ok 27 - fragmentation and reconstitution permit link but not action before authorization
+  ---
+  duration_ms: 3.258415
+  type: 'test'
+  ...
+# Subtest: one link, invalid operations do not spend energy
+ok 28 - one link, invalid operations do not spend energy
+  ---
+  duration_ms: 0.856083
+  type: 'test'
+  ...
+# Subtest: weak maintenance ruptures; resources recover without link
+ok 29 - weak maintenance ruptures; resources recover without link
+  ---
+  duration_ms: 2.757889
+  type: 'test'
+  ...
+# Subtest: target death terminates link without reassignment
+ok 30 - target death terminates link without reassignment
+  ---
+  duration_ms: 0.389499
+  type: 'test'
+  ...
+# Subtest: actual SDK suggestion is journaled and release cancels pending command
+ok 31 - actual SDK suggestion is journaled and release cancels pending command
+  ---
+  duration_ms: 124.718105
+  type: 'test'
+  ...
+# Subtest: full replay of combined game and ZETA checkpoints; rejects tampering
+ok 32 - full replay of combined game and ZETA checkpoints; rejects tampering
+  ---
+  duration_ms: 122.418579
+  type: 'test'
+  ...
+# Subtest: W11 save import preserves ZETA state and starts a fresh fictional signature
+ok 33 - W11 save import preserves ZETA state and starts a fresh fictional signature
+  ---
+  duration_ms: 20.470037
+  type: 'test'
+  ...
+# Subtest: read-only observation and no-link stepping preserve actual ZETA evolution
+ok 34 - read-only observation and no-link stepping preserve actual ZETA evolution
+  ---
+  duration_ms: 81.39773
+  type: 'test'
+  ...
+# Subtest: finite budget ends link, even at maximum power
+ok 35 - finite budget ends link, even at maximum power
+  ---
+  duration_ms: 4.918537
+  type: 'test'
+  ...
+# Subtest: batch advancement of active link equals single ticks
+ok 36 - batch advancement of active link equals single ticks
+  ---
+  duration_ms: 35.340386
+  type: 'test'
+  ...
+# Subtest: invalid command fields and pre-existing imported influence cannot bypass the gate
+ok 37 - invalid command fields and pre-existing imported influence cannot bypass the gate
+  ---
+  duration_ms: 13.156811
+  type: 'test'
+  ...
+# Subtest: controlled counterfactual: accepted suggestion can change real ZETA choice
+ok 38 - controlled counterfactual: accepted suggestion can change real ZETA choice
+  ---
+  duration_ms: 90.794527
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1924.473582

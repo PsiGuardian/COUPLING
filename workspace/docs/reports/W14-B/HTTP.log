@@ -1,0 +1,13 @@
+8380 {"releases":{"ARKHE":"0.0.22","ZETA":"1.9.0","HYDROS":"1.0.3","MORPHOS":"1.1.0","COUPLING":"0.2.13","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-B-HARMONIA","profile":"game"}
+8381 {"releases":{"ARKHE":"0.0.22","ZETA":"1.9.0","HYDROS":"1.0.3","MORPHOS":"1.1.0","COUPLING":"0.2.13","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-B-HARMONIA","profile":"zeta"}
+8382 {"releases":{"ARKHE":"0.0.22","ZETA":"1.9.0","HYDROS":"1.0.3","MORPHOS":"1.1.0","COUPLING":"0.2.13","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-B-HARMONIA","profile":"projection"}
+8383 {"releases":{"ARKHE":"0.0.22","ZETA":"1.9.0","HYDROS":"1.0.3","MORPHOS":"1.1.0","COUPLING":"0.2.13","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-B-HARMONIA","profile":"hydros"}
+8384 {"releases":{"ARKHE":"0.0.22","ZETA":"1.9.0","HYDROS":"1.0.3","MORPHOS":"1.1.0","COUPLING":"0.2.13","THREE":"0.180.0"},"workspace":"ARKHE-Workspace-W14-B-HARMONIA","profile":"morphos"}
+/game/js/scene/human-historical.js 200 4424
+/game/assets/models/HUM-005.glb 200 1251708
+/game/assets/models/HUM-006.glb 200 1089320
+/game/index.html 200 11634
+/game/locales/fr.json 200 8994
+/ZETA/src/harmonia.js 200 2559
+/Coupling/src/resonance.js 200 6825
+Old unauthorized HUM-001: 404

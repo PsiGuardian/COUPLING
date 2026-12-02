@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "dependencies": {
+    "ZETA": {
+      "repository": "PsiGuardian/ZETA",
+      "url": "https://github.com/PsiGuardian/ZETA.git",
+      "sha": "d47cfa95c964b8e6a1c1300591f05a074040a87c"
+    },
+    "HYDROS": {
+      "repository": "PsiGuardian/HYDROS",
+      "url": "https://github.com/PsiGuardian/HYDROS.git",
+      "sha": "0ced163b764c6951fcffbd4337639571aec25cc2"
+    },
+    "MORPHOS": {
+      "repository": "PsiGuardian/MORPHOS",
+      "url": "https://github.com/PsiGuardian/MORPHOS.git",
+      "sha": "efd39b12bbe5da0bb5fb3c44f11fef0595f8a327"
+    },
+    "ARKHE": {
+      "repository": "PsiGuardian/ARKHE",
+      "url": "https://github.com/PsiGuardian/ARKHE.git",
+      "sha": "dceb6c58dc30f70814fdbbd666cb9fcc55f58134"
+    }
+  }
+}

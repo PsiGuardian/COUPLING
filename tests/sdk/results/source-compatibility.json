@@ -1,0 +1,19 @@
+{
+  "baseFiles": 1092,
+  "unchanged": 1081,
+  "changed": [
+    "AGENTS.md",
+    "MORPHOS-engine/AGENTS.md",
+    "MORPHOS-engine/CHANGELOG.md",
+    "MORPHOS-engine/README.md",
+    "MORPHOS-engine/ROADMAP.md",
+    "MORPHOS-engine/package.json",
+    "MORPHOS-engine/src/index.js",
+    "MORPHOS-engine/tools/server.js",
+    "Persistence/README.md",
+    "Persistence/src/store.js",
+    "README.md"
+  ],
+  "missing": [],
+  "note": "Before regenerated manifests."
+}

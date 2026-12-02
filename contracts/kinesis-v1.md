@@ -1,0 +1,8 @@
+# Contrat KINESIS v1
+
+- Χ01 → motor-chicken ; Χ02 → motor-mammoth ; Χ04 → motor-reverse ; Χ05 → motor-dance. Grammaire HARMONIA v2, amplitude positive, signaux continu ou pulsé, délai et durée existants, budget PSYCHÉ unique. Signal alterné refusé ; NATURA requis. Les canaux coexistent dans la banque et la neutralité atténue leurs résultantes. Un seul épisode moteur concurrent par sujet et par tick (dominante admissible).
+- ZETA possède l'intention, les besoins et l'épisode effectué. Appelle `physicsPort.kinesis.evaluate` (voir HYDROS/docs/KINESIS.md). Le reçu ne crée aucune ressource, ne permet pas de boire à distance et ne déplace pas les objets physiques arbitrairement.
+- Coupling injecte `kinesisPort` depuis l'export HYDROS ; le bridge expose `kinesisPort` et les canaux. L'observation publique contient l'épisode `actors[].natura.kinesis` via la projection existante : `{version:1,tick,kind,strength,from,to,distanceM}`. Tick de l'épisode = tick de projection − 1. Une annulation arrête les futures exécutions, ne réécrit pas le dernier épisode. Journal/rejeu et inventaire inchangés.
+- MORPHOS produit angles et orientation à partir de l'épisode. ARKHÉ applique les poses aux rigs historiques ou aux primitives, en privilégiant la 3D pendant le geste. Le temps visuel anime le dernier épisode sans faire avancer ZETA ; en pause l'animation peut continuer. Pas de nouveau pouvoir de contrôle moteur direct, de reproduction ou d'assaut.
+
+Les quatre presets sont partiels, non certifiés en jeu. Le sol, la clearance et les trajectoires sont des approximations statiques ; pas de contacts articulaires dynamiques. Imitations définies comme primitives, pas apprises par observation. Recette WebGL ouverte.

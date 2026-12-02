@@ -1,0 +1,87 @@
+
+> arkhe-w6-anatomy@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# max frame matrix error 8.881784197001252e-16
+# Subtest: frozen historical sources pinned, atlas manifest identical; active revision distinct
+ok 1 - frozen historical sources pinned, atlas manifest identical; active revision distinct
+  ---
+  duration_ms: 4.044054
+  type: 'test'
+  ...
+# Subtest: 16 unchanged joint names, 17 proposed sockets, valid CORPUS profile
+ok 2 - 16 unchanged joint names, 17 proposed sockets, valid CORPUS profile
+  ---
+  duration_ms: 1.367113
+  type: 'test'
+  ...
+# Subtest: all 80 frames agree with original NumPy bake at all 16 joints
+ok 3 - all 80 frames agree with original NumPy bake at all 16 joints
+  ---
+  duration_ms: 129.698149
+  type: 'test'
+  ...
+# Subtest: gait preserves all original limb lengths and its distinct IK endpoints
+ok 4 - gait preserves all original limb lengths and its distinct IK endpoints
+  ---
+  duration_ms: 10.62774
+  type: 'test'
+  ...
+# Subtest: all 1360 rigid sockets follow original joint and local offset
+ok 5 - all 1360 rigid sockets follow original joint and local offset
+  ---
+  duration_ms: 81.464382
+  type: 'test'
+  ...
+# Subtest: all 1360 object placements preserve the exact grip point
+ok 6 - all 1360 object placements preserve the exact grip point
+  ---
+  duration_ms: 118.174657
+  type: 'test'
+  ...
+# Subtest: CORPUS compose, transfer, detach and secondary mismatch
+ok 7 - CORPUS compose, transfer, detach and secondary mismatch
+  ---
+  duration_ms: 3.407423
+  type: 'test'
+  ...
+# Subtest: all 1920 frame-view combinations match the bake projection independently
+ok 8 - all 1920 frame-view combinations match the bake projection independently
+  ---
+  duration_ms: 107.113703
+  type: 'test'
+  ...
+# Subtest: selection agrees with historical atlas logic including attack override and action aliases
+ok 9 - selection agrees with historical atlas logic including attack override and action aliases
+  ---
+  duration_ms: 60.111184
+  type: 'test'
+  ...
+# Subtest: pause, deterministic repeat and detached snapshots
+ok 10 - pause, deterministic repeat and detached snapshots
+  ---
+  duration_ms: 1.68301
+  type: 'test'
+  ...
+# Subtest: invalid action/frame/socket and projection rejected without fallback
+ok 11 - invalid action/frame/socket and projection rejected without fallback
+  ---
+  duration_ms: 0.976013
+  type: 'test'
+  ...
+# Subtest: source frames and input equipment never mutated; offsets composed rigidly
+ok 12 - source frames and input equipment never mutated; offsets composed rigidly
+  ---
+  duration_ms: 0.872417
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 722.184119

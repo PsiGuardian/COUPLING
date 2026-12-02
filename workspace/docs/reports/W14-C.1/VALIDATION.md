@@ -1,0 +1,19 @@
+# W14-C.1 — NATURA | Validation
+
+**ARKHÉ 0.0.24 · ZETA 1.9.2 · HYDROS 1.0.4 · MORPHOS 1.1.1 · COUPLING 0.2.15 · Three.js 0.180.0.**
+
+## Résultat
+- Terrain fini existant : 126 × 115 m, 14 490 m² ; ancienne clairière 20 × 34 m. Grille humaine 12 × 12 par défaut. Marge corporelle 0,5 m. Pas de terrain infini.
+- Trajets continus HYDROS vers les quatre cibles proches des coins : (60,40), (-60,40), (60,-65), (-60,-65), depuis (10,0). Chaque pas ≤1,8 m pour l'adulte, et validé par le contrôle physique. Ancienne frontière x=25 franchie dans le test moteur ZETA. Refus du saut illégal et du dépassement de carte ; contournement de l'Arche.
+- Les sources sont issues du registre physique. Profil standard : 131 arbustes, 13 accès aux berges, 144 points. Seuil de portée 0,9 m, vérification de cellule et chemin statique. La mémoire est acquise à portée de perception approximative, pas une carte omnisciente. Nourriture, boisson et lavage distingués dans le reçu.
+- 100 ticks, graine 27, couplage réel via SDK et modules standard : 730 mises à jour de déplacement, 37 209 g de nourriture, 35 138 g d'eau bue, 11 400 g de lavage dans les reçus humains observés. 24 humains initiaux, 6 naissances, 23 décès, 7 survivants. Au tick 100 : 20 animaux (21 initialement). Bilan physique vérifié ; rejeu exact puis continuation identique de 8 ticks.
+- Exemple : individu 7, tick 1 `seek-water`, cible `water:8:1`, position (-21.618362271,11.404706441). Tick 2 (-23.372275808,11.809412882), pas 1,8 m. Tick 3 `drink`, reçu de 240 g d'eau bue ; aucun lavage dans ce reçu. Individu 1, tick 1 `seek-food`, tick 2 `eat`, reçu de 190 g à `food:75`.
+
+## Recettes exécutées
+- `node tools/test-workspace.mjs` : code 0 après les dernières modifications runtime. 892 tests distincts (253 ZETA, 93 ARKHÉ, 279 HYDROS, 108 MORPHOS, 159 Coupling et sous-modules), 983 exécutions incluant la recette ZETA autonome (91 recouvrants). Neuf nouveaux tests NATURA : 3 HYDROS, 3 ZETA, 3 Coupling. Les tests BIOSPHERA épinglent désormais explicitement leur profil historique au lieu de confondre le dernier profil et BIOSPHERA.
+- `node Coupling/tests/natura-experiment.mjs` : expérience et rejeu ci-dessus, voir EXPERIMENT.log.
+- Cinq services HTTP démarrés via serveLab : versions identiques, 15 chemins de ressources ciblés répondent 200. Voir HTTP.log. Le verrou de livraison contient 437 fichiers runtime.
+- Three.js 0.180.0 : construction et actualisation des maillages instanciés de sources sur CPU, retrait des ressources après reset. Les GLB historiques sont identiques à SPECTRUM. La recette WebGL/IndexedDB réelle n'a pas été exécutée ; les poses boire/manger restent artistiquement provisoires.
+
+## Limites et décisions
+La navigation statique est approximative et n'est pas une preuve de connexité de chaque point du monde ; les reliefs infranchissables, l'Arche et les obstacles restent des contraintes réelles. Enveloppes conservatrices, pas de collisions simultanées, eau peu profonde franchissable par approximation, pas de natation. Le milieu et les sources sont partagés, mais les animaux conservent leur ancienne projection par patch : leur consommation localisée n'est pas certifiée. La démographie chute fortement dans l'expérience ; aucune création de nourriture ou de nouveaux habitants en réponse à cette chute. Les arbustes représentent pour l'instant une ressource alimentaire de scénario, pas une botanique/diète émergente. La reconnaissance des plantes, la pêche, la chasse physique, la recherche d'abris, la navigation parentale, les perceptions réalistes, les autres ondes restent à développer. La compatibilité des exports NATURA est testée ; les trois exports utilisateur historiques ne sont pas rejoués dans cette recette spécifique, mais les suites historiques passent. Créer une nouvelle partie pour activer NATURA et le terrain natif entier.

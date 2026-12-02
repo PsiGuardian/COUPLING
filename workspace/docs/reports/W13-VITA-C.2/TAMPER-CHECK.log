@@ -1,0 +1,12 @@
+file:///tmp/bios-release-check.O9sLYg/tools/versions.mjs:31
+export function verifyRelease(){for(const [p,content] of expected)if(read(p)!==content)throw Error('Version désynchronisée: '+p);const saved=json(manifestPath),actual=lock();if(JSON.stringify(saved)!==JSON.stringify(actual)) {const names=new Set([...Object.keys(saved.files??{}),...Object.keys(actual.files)]);const changed=[...names].filter(p=>saved.files?.[p]!==actual.files[p]);throw Error('Workspace mélangé ou modifié: '+(changed.slice(0,8).join(', ')||'release-lock.json'));}return actual;}
+                                                                                             ^
+
+Error: Version désynchronisée: ZETA/src/release.js
+    at verifyRelease (file:///tmp/bios-release-check.O9sLYg/tools/versions.mjs:31:94)
+    at file:///tmp/bios-release-check.O9sLYg/tools/versions.mjs:34:10
+    at ModuleJob.run (node:internal/modules/esm/module_job:274:25)
+    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:644:26)
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+
+Node.js v22.16.0

@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: follow tracks identity across position, age and action changes
+ok 1 - follow tracks identity across position, age and action changes
+  ---
+  duration_ms: 58.078909
+  type: 'test'
+  ...
+# Subtest: target disappearance exits eyes, never reassigns target
+ok 2 - target disappearance exits eyes, never reassigns target
+  ---
+  duration_ms: 5.967459
+  type: 'test'
+  ...
+# Subtest: world change and rewind require reset and discard target
+ok 3 - world change and rewind require reset and discard target
+  ---
+  duration_ms: 0.678748
+  type: 'test'
+  ...
+# Subtest: empty population and invalid selection cannot enter target modes
+ok 4 - empty population and invalid selection cannot enter target modes
+  ---
+  duration_ms: 5.310696
+  type: 'test'
+  ...
+# Subtest: bounded sampled history and actual parent/child relation
+ok 5 - bounded sampled history and actual parent/child relation
+  ---
+  duration_ms: 0.731112
+  type: 'test'
+  ...
+# Subtest: observation does not mutate the source view
+ok 6 - observation does not mutate the source view
+  ---
+  duration_ms: 10.600548
+  type: 'test'
+  ...
+# Subtest: eye camera follows ground and eye height and heading without body mutation
+ok 7 - eye camera follows ground and eye height and heading without body mutation
+  ---
+  duration_ms: 6.339902
+  type: 'test'
+  ...
+# Subtest: free independent of selected target; follow and shoulder track target
+ok 8 - free independent of selected target; follow and shoulder track target
+  ---
+  duration_ms: 0.510559
+  type: 'test'
+  ...
+# Subtest: projection heading only changes on movement; all action sprites available
+ok 9 - projection heading only changes on movement; all action sprites available
+  ---
+  duration_ms: 17.615541
+  type: 'test'
+  ...
+# Subtest: runtime is coupled only; no legacy population, no old powers or living GLB
+ok 10 - runtime is coupled only; no legacy population, no old powers or living GLB
+  ---
+  duration_ms: 2.552507
+  type: 'test'
+  ...
+# Subtest: real SDK trajectories with and without observation are identical
+ok 11 - real SDK trajectories with and without observation are identical
+  ---
+  duration_ms: 892.480477
+  type: 'test'
+  ...
+# Subtest: real SDK replay resets presentation state without changing the saved world
+ok 12 - real SDK replay resets presentation state without changing the saved world
+  ---
+  duration_ms: 343.165101
+  type: 'test'
+  ...
+# Subtest: real session worker via public protocol and external physics
+ok 13 - real session worker via public protocol and external physics
+  ---
+  duration_ms: 760.378054
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1608.315876

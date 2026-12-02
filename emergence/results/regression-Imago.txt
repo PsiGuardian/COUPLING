@@ -1,0 +1,98 @@
+
+> arkhe-w7-historical-imago@0.1.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: all 48 compressed assets and 1920 paired frames verified
+ok 1 - all 48 compressed assets and 1920 paired frames verified
+  ---
+  duration_ms: 6116.658152
+  type: 'test'
+  ...
+# Subtest: no equipment returns original sprite, including mismatched pair
+ok 2 - no equipment returns original sprite, including mismatched pair
+  ---
+  duration_ms: 28.550981
+  type: 'test'
+  ...
+# Subtest: body depth occludes rear equipment, foreground wins
+ok 3 - body depth occludes rear equipment, foreground wins
+  ---
+  duration_ms: 48.56339
+  type: 'test'
+  ...
+# Subtest: equipment depth independent of submission order
+ok 4 - equipment depth independent of submission order
+  ---
+  duration_ms: 48.842452
+  type: 'test'
+  ...
+# Subtest: translucent surface in front blends once across shared triangle edges
+ok 5 - translucent surface in front blends once across shared triangle edges
+  ---
+  duration_ms: 46.066117
+  type: 'test'
+  ...
+# Subtest: transparent surface behind body is rejected
+ok 6 - transparent surface behind body is rejected
+  ---
+  duration_ms: 12.739923
+  type: 'test'
+  ...
+# Subtest: mismatched pair uses matching color and depth rather than old overlay
+ok 7 - mismatched pair uses matching color and depth rather than old overlay
+  ---
+  duration_ms: 9.927722
+  type: 'test'
+  ...
+# Subtest: fixed framing rejects oversize geometry and invalid view
+ok 8 - fixed framing rejects oversize geometry and invalid view
+  ---
+  duration_ms: 16.614992
+  type: 'test'
+  ...
+# Subtest: detached frame reads and bounded cache
+ok 9 - detached frame reads and bounded cache
+  ---
+  duration_ms: 676.964302
+  type: 'test'
+  ...
+# Subtest: simultaneous requests share a load
+ok 10 - simultaneous requests share a load
+  ---
+  duration_ms: 49.151881
+  type: 'test'
+  ...
+# Subtest: tampered compressed asset rejected before inflation
+ok 11 - tampered compressed asset rejected before inflation
+  ---
+  duration_ms: 32.256787
+  type: 'test'
+  ...
+# Subtest: appearance cache uses exact visual identity, detached pixels, stable pivot
+ok 12 - appearance cache uses exact visual identity, detached pixels, stable pivot
+  ---
+  duration_ms: 146.752583
+  type: 'test'
+  ...
+# Subtest: all 80 frames admit the hand probe; 24 directions on gait
+ok 13 - all 80 frames admit the hand probe; 24 directions on gait
+  ---
+  duration_ms: 4765.959839
+  type: 'test'
+  ...
+# Subtest: FORM-perforated panel is rendered as actual geometry, not an atlas preset
+ok 14 - FORM-perforated panel is rendered as actual geometry, not an atlas preset
+  ---
+  duration_ms: 332.262964
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12853.160423

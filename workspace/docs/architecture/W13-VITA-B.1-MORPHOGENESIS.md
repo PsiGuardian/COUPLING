@@ -1,0 +1,14 @@
+# W13-VITA-B.1 — MORPHOGENESIS
+
+R6.4 : retour au style procédural de la version 0.0.2 (fonction makeAgent, palette et primitives originales). Ce n'est pas une copie à l'identique : les longueurs et articulations ont été reconstruites pour le cycle de marche, et des variantes de présentation sont ajoutées. Aucun GLB humain, aucun MakeHuman. Les quatre GLB animaux sont conservés sans changement.
+
+## Contrat et responsabilités
+- MORPHOS 1.1.0, `src/anatomy/morphogenesis.js`, export public depuis `src/index.js` : profil portable v1 (joints hiérarchiques, primitives, dimensions, couleurs, sockets), pose IK sagittale, phase déterminée par distance. SDK v1 et compilateur 0.4.0 inchangés.
+- `Coupling/adapters/morphos/human-visual.js` traduit le DTO public ZETA (sex, stage) et un facteur de largeur déterministe dérivé de l'identité. Ce facteur n'est pas un gène. `corpusBody` fournit encore l'échelle et les contraintes physiques. Le profil visible ne redéfinit pas les collisions HYDROS.
+- ARKHÉ `human-procedural.js` instancie les joints Three.js et partage les géométries/matériaux. Les objets appartiennent exclusivement au registre HYDROS ; le cuboïde porté dérive des limites de `nativePartShape`, l'échelle inverse maintient ses dimensions. Aucun changement de propriétaire depuis la scène.
+- Le mode automatique conserve le proche en 3D jusqu'à 36 m puis passe au sprite ; le retour au proche se produit en dessous de 30 m. La sélection et le portage imposent le modèle 3D. Le menu « Humains : 3D » force tous les humains en 3D, quelle que soit la distance. Le gardien reste un sprite.
+- Les deux surfaces de cuisse couvertes sont des primitives de tissu sans maillage de peau sous-jacent. Les pieds en appui sont immobiles dans le repère monde lors d'une marche rectiligne sur terrain plat à phase continue. IK sagittale, pas de solveur de contact sur pente ni de déformation textile. Les poses d'arrêt et d'activité sont simplifiées ; aucun contrôle joueur individuel des articulations n'est livré.
+- Aucune migration de sauvegarde : ZETA, HYDROS, FAUNA, PSYCHÉ, DOMINIUM restent inchangés. Le rendu est en lecture seule. Pas de GLB humain dans l'allowlist HTTP.
+
+## Limites
+Le rendu distant peut présenter une silhouette historique différente du modèle proche. La transition est instantanée avec hystérésis, pas un fondu. Le nouveau profil est paramétrique humain seulement : évolution anatomique héréditaire, morphogenèse arbitraire, spéciation, simulation de tissus, doigts indépendants et contraintes biomécaniques générales ne sont pas livrées. Le rendu CPU ne remplace pas une mesure WebGL. Recette des performances, de la caméra subjective, des vêtements, des transitions de pose et du contact sur terrain irrégulier à faire sur appareil. Les exigences précédentes restent ouvertes tant que leurs critères complets ne sont pas satisfaits.

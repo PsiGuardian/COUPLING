@@ -1,0 +1,123 @@
+
+> arkhe-w7-historical-imago@0.3.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: all 18 high resolution depth atlases have verified size and SHA-256, 864 directional frames
+ok 1 - all 18 high resolution depth atlases have verified size and SHA-256, 864 directional frames
+  ---
+  duration_ms: 1333.73259
+  type: 'test'
+  ...
+# CORPUS equipment visible pixels 320; hidden fragments 510
+# Subtest: actual 256px body and depth agree; actual stone uses body depth across 6 poses and angles
+ok 2 - actual 256px body and depth agree; actual stone uses body depth across 6 poses and angles
+  ---
+  duration_ms: 468.47892
+  type: 'test'
+  ...
+# Subtest: generic rigid equipment uses named sockets and arbitrary compiled MORPHOS parts; no unknown material fallback
+ok 3 - generic rigid equipment uses named sockets and arbitrary compiled MORPHOS parts; no unknown material fallback
+  ---
+  duration_ms: 23.319215
+  type: 'test'
+  ...
+# Subtest: depth bank refuses corrupted bytes and stays within memory bound
+ok 4 - depth bank refuses corrupted bytes and stays within memory bound
+  ---
+  duration_ms: 232.936874
+  type: 'test'
+  ...
+# Subtest: all 48 compressed assets and 1920 paired frames verified
+ok 5 - all 48 compressed assets and 1920 paired frames verified
+  ---
+  duration_ms: 2159.697872
+  type: 'test'
+  ...
+# Subtest: no equipment returns original sprite, including mismatched pair
+ok 6 - no equipment returns original sprite, including mismatched pair
+  ---
+  duration_ms: 5.289063
+  type: 'test'
+  ...
+# Subtest: body depth occludes rear equipment, foreground wins
+ok 7 - body depth occludes rear equipment, foreground wins
+  ---
+  duration_ms: 6.40049
+  type: 'test'
+  ...
+# Subtest: equipment depth independent of submission order
+ok 8 - equipment depth independent of submission order
+  ---
+  duration_ms: 5.398588
+  type: 'test'
+  ...
+# Subtest: translucent surface in front blends once across shared triangle edges
+ok 9 - translucent surface in front blends once across shared triangle edges
+  ---
+  duration_ms: 7.883778
+  type: 'test'
+  ...
+# Subtest: transparent surface behind body is rejected
+ok 10 - transparent surface behind body is rejected
+  ---
+  duration_ms: 2.372771
+  type: 'test'
+  ...
+# Subtest: mismatched pair uses matching color and depth rather than old overlay
+ok 11 - mismatched pair uses matching color and depth rather than old overlay
+  ---
+  duration_ms: 2.738193
+  type: 'test'
+  ...
+# Subtest: fixed framing rejects oversize geometry and invalid view
+ok 12 - fixed framing rejects oversize geometry and invalid view
+  ---
+  duration_ms: 3.224827
+  type: 'test'
+  ...
+# Subtest: detached frame reads and bounded cache
+ok 13 - detached frame reads and bounded cache
+  ---
+  duration_ms: 102.300669
+  type: 'test'
+  ...
+# Subtest: simultaneous requests share a load
+ok 14 - simultaneous requests share a load
+  ---
+  duration_ms: 33.455413
+  type: 'test'
+  ...
+# Subtest: tampered compressed asset rejected before inflation
+ok 15 - tampered compressed asset rejected before inflation
+  ---
+  duration_ms: 3.532983
+  type: 'test'
+  ...
+# Subtest: appearance cache uses exact visual identity, detached pixels, stable pivot
+ok 16 - appearance cache uses exact visual identity, detached pixels, stable pivot
+  ---
+  duration_ms: 73.384027
+  type: 'test'
+  ...
+# Subtest: all 80 frames admit the hand probe; 24 directions on gait
+ok 17 - all 80 frames admit the hand probe; 24 directions on gait
+  ---
+  duration_ms: 1075.740976
+  type: 'test'
+  ...
+# Subtest: FORM-perforated panel is rendered as actual geometry, not an atlas preset
+ok 18 - FORM-perforated panel is rendered as actual geometry, not an atlas preset
+  ---
+  duration_ms: 56.251157
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3859.225284

@@ -1,0 +1,10 @@
+{
+  "baseline": "W5",
+  "compared": 920,
+  "differences": [],
+  "excludedRootDocs": [
+    "AGENTS.md",
+    "README.md",
+    "SHA256SUMS"
+  ]
+}

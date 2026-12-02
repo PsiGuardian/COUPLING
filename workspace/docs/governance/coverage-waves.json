@@ -1,0 +1,1820 @@
+{
+  "schema": 1,
+  "reference": "V–XV, R6.2",
+  "entries": [
+    {
+      "id": "Ω01",
+      "section": "V",
+      "description": "Intrusion — Établir une liaison avec une conscience.",
+      "lot": "W12 → W14",
+      "status": "Noyau testé",
+      "criterion": "Cycle de liaison individuel PSYCHÉ testé ; exposer comme onde composable dans W14."
+    },
+    {
+      "id": "Ω02",
+      "section": "V",
+      "description": "Impulsion — Transmettre une intention ponctuelle.",
+      "lot": "W12 → W13 → W14",
+      "status": "Primitive partielle testée W14-B",
+      "criterion": "Intention ponctuelle native testée pour actions admissibles ; composition W14. W14-A : biais natif borné ; ne garantit aucune action. W14-B : coexistence multicanal native, horloge simulée et annulation."
+    },
+    {
+      "id": "Ω03",
+      "section": "V",
+      "description": "Injonction — Imposer une tentative d'action déterminée.",
+      "lot": "W13 → W14",
+      "status": "Partiel",
+      "criterion": "Action native déterminée testée ; contrôle anatomique détaillé et composition restent ouverts."
+    },
+    {
+      "id": "Ω04",
+      "section": "V",
+      "description": "Soumission — Réduire temporairement l'opposition aux commandes.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Ω05",
+      "section": "V",
+      "description": "Possession — Contrôler directement les intentions motrices du personnage.",
+      "lot": "W12 → W13 → W14",
+      "status": "Partiel",
+      "criterion": "Commande motrice native, pas fins, transferts et composition rigide testés ; navigation collective, vêtements souples, contrôle détaillé, composition des ondes et recette ouverts."
+    },
+    {
+      "id": "Ω06",
+      "section": "V",
+      "description": "Fragmentation — Perturber la cohérence de son état psychique fictif.",
+      "lot": "W12 → W14",
+      "status": "Noyau testé",
+      "criterion": "Cycle de liaison individuel PSYCHÉ testé ; exposer comme onde composable dans W14."
+    },
+    {
+      "id": "Ω07",
+      "section": "V",
+      "description": "Reconstitution — Stabiliser une configuration psychique fragmentée.",
+      "lot": "W12 → W14",
+      "status": "Noyau testé",
+      "criterion": "Cycle de liaison individuel PSYCHÉ testé ; exposer comme onde composable dans W14."
+    },
+    {
+      "id": "Ω08",
+      "section": "V",
+      "description": "Ancrage — Maintenir une liaison déjà établie.",
+      "lot": "W12 → W14",
+      "status": "Noyau testé",
+      "criterion": "Cycle de liaison individuel PSYCHÉ testé ; exposer comme onde composable dans W14."
+    },
+    {
+      "id": "Ω09",
+      "section": "V",
+      "description": "Marionnette — Contrôler une partie précise du corps.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω10",
+      "section": "V",
+      "description": "Paralysie sélective — Inhiber les commandes motrices d'un membre.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω11",
+      "section": "V",
+      "description": "Automate — Faire répéter une séquence motrice réalisable.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω12",
+      "section": "V",
+      "description": "Délégation — Fixer un objectif, puis laisser l'individu choisir les moyens.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω13",
+      "section": "V",
+      "description": "Interception — Interrompre une action avant son exécution.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω14",
+      "section": "V",
+      "description": "Directive différée — Enregistrer une impulsion déclenchée par un événement futur.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Ω15",
+      "section": "V",
+      "description": "Sentinelle — Inciter un individu à surveiller une zone.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω16",
+      "section": "V",
+      "description": "Relais — Transférer une liaison entre deux cibles.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Ω17",
+      "section": "V",
+      "description": "Coexistence — Partager certaines commandes avec la volonté autonome.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Contrat d’intention, anatomie et faisabilité avant composition."
+    },
+    {
+      "id": "Ω18",
+      "section": "V",
+      "description": "Double commande — Alterner entre deux individus possédés.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Ω19",
+      "section": "V",
+      "description": "Libération — Mettre volontairement fin à une possession.",
+      "lot": "W12 → W14",
+      "status": "Noyau testé",
+      "criterion": "Cycle de liaison individuel PSYCHÉ testé ; exposer comme onde composable dans W14."
+    },
+    {
+      "id": "Ω20",
+      "section": "V",
+      "description": "Souveraineté partagée — Autoriser plusieurs liaisons limitées simultanément.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Ψ01",
+      "section": "V",
+      "description": "Mirage — Faire apparaître un objet fictif dans le champ perceptif.",
+      "lot": "W14-C.2 → W15",
+      "status": "Noyau testé",
+      "criterion": "Stimulus visuel privé localisé, ancrage et expiration testés ; rendu subjectif WebGL à recetter, objet non physique."
+    },
+    {
+      "id": "Ψ02",
+      "section": "V",
+      "description": "Voile — Masquer subjectivement un objet existant.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté. W14-C : Filtrage déterministe des indices matériels abstraits existants de la cellule ; aucun objet physique ou visuel masqué, aucun indice inventé ; MATTER expérimental indépendant."
+    },
+    {
+      "id": "Ψ03",
+      "section": "V",
+      "description": "Écho — Produire la perception d'un son fictif.",
+      "lot": "W14-C.2 → W15",
+      "status": "Noyau testé",
+      "criterion": "Stimulus auditif privé et atténuation testés ; synthèse audio côté client avec activation volontaire, recette navigateur ouverte."
+    },
+    {
+      "id": "Ψ04",
+      "section": "V",
+      "description": "Silence perceptif — Atténuer certains sons perçus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ05",
+      "section": "V",
+      "description": "Distorsion — Modifier l'estimation subjective des distances.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ06",
+      "section": "V",
+      "description": "Immensité — Faire paraître un objet disproportionné.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ07",
+      "section": "V",
+      "description": "Miniature — Réduire sa taille apparente.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ08",
+      "section": "V",
+      "description": "Dédoublement — Faire percevoir plusieurs représentations d'une entité.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ09",
+      "section": "V",
+      "description": "Inversion — Perturber le repérage spatial subjectif.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ10",
+      "section": "V",
+      "description": "Focalisation — Concentrer l'attention sur un élément.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ11",
+      "section": "V",
+      "description": "Distraction — Déplacer l'attention vers un autre stimulus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ12",
+      "section": "V",
+      "description": "Présence invisible — Produire la perception fictive d'une présence.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ13",
+      "section": "V",
+      "description": "Réminiscence — Réactiver une expérience réellement enregistrée.",
+      "lot": "W14-C.2 → W15",
+      "status": "Noyau testé",
+      "criterion": "Réactivation d’un épisode d’action préexistant testée, sans création de souvenir ; mémoire épisodique détaillée à développer."
+    },
+    {
+      "id": "Ψ14",
+      "section": "V",
+      "description": "Oubli temporaire — Suspendre l'accès à une connaissance.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté. W14-C : Accès réduit aux tokens de connaissances abstraits lors de la combinaison et du calcul de compétence alimentaire ; stockage intact, rétablissement après expiration ; pas de suspension générale de la mémoire LOGOS."
+    },
+    {
+      "id": "Ψ15",
+      "section": "V",
+      "description": "Confusion associative — Perturber la reconnaissance entre deux souvenirs.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ16",
+      "section": "V",
+      "description": "Déjà-vu — Introduire un sentiment fictif de familiarité.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ17",
+      "section": "V",
+      "description": "Étrangeté — Rendre momentanément méconnaissable un élément familier.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ18",
+      "section": "V",
+      "description": "Temps dilaté — Modifier le rythme subjectif des perceptions.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ19",
+      "section": "V",
+      "description": "Mémoire partagée — Tenter de transmettre une représentation entre individus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Ψ20",
+      "section": "V",
+      "description": "Révélation — Attirer l'attention sur une incohérence perceptive ou une information accessible.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Perception ou mémoire typée, preuve d’absence de modification physique ou de fait injecté."
+    },
+    {
+      "id": "Χ01",
+      "section": "V",
+      "description": "La Poule — Imiter une poule au milieu d'une activité ordinaire.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C.3",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. KINESIS : Imitation gestuelle stationnaire (bras et tête), sans apprentissage de l’animal. Recette WebGL ouverte."
+    },
+    {
+      "id": "Χ02",
+      "section": "V",
+      "description": "Le Mammouth — Tenter d'imiter le comportement d'un mammouth.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C.3",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. KINESIS : Geste de trompe stationnaire, pas d’imitation quadrupède. Recette WebGL ouverte."
+    },
+    {
+      "id": "Χ03",
+      "section": "V",
+      "description": "La Démarche impossible — Marcher sur une main et un pied lorsque la pose le permet.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ04",
+      "section": "V",
+      "description": "La Marche inversée — Privilégier les déplacements à reculons.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C.3",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. KINESIS : Trajet natif réduit et validé par HYDROS, cycle de marche et orientation inversés par MORPHOS. Recette WebGL ouverte."
+    },
+    {
+      "id": "Χ05",
+      "section": "V",
+      "description": "La Danse — Improviser des mouvements rythmiques.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C.3",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. KINESIS : Gestes rythmiques stationnaires du haut du corps, sans saut ni pas chorégraphiés. Recette WebGL ouverte."
+    },
+    {
+      "id": "Χ06",
+      "section": "V",
+      "description": "Le Fou rire — Déclencher des épisodes de rire.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ07",
+      "section": "V",
+      "description": "La Curiosité démesurée — Accroître l'intérêt pour des objets inhabituels.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ08",
+      "section": "V",
+      "description": "Le Collectionneur — Favoriser l'accumulation d'une catégorie de ressources.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ09",
+      "section": "V",
+      "description": "Le Bâtisseur extravagant — Favoriser l'exploration de formes de construction atypiques.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ10",
+      "section": "V",
+      "description": "L'Inventeur — Accroître la propension à expérimenter.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. W14-C : Amplification du score natif d’expérimentation admissible ; aucune découverte garantie."
+    },
+    {
+      "id": "Χ11",
+      "section": "V",
+      "description": "Le Mime — Reproduire les gestes observés chez autrui.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ12",
+      "section": "V",
+      "description": "Le Novice — Favoriser des méthodes nouvelles plutôt que les habitudes.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ13",
+      "section": "V",
+      "description": "Le Contradicteur — Augmenter la propension à explorer une alternative.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ14",
+      "section": "V",
+      "description": "Le Rituel — Répéter une séquence d'actions dans certaines circonstances.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ15",
+      "section": "V",
+      "description": "L'Explorateur — Accroître l'intérêt pour les territoires inconnus.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ16",
+      "section": "V",
+      "description": "L'Artiste — Favoriser les variations de formes, motifs et assemblages.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ17",
+      "section": "V",
+      "description": "Le Désordre — Perturber temporairement l'ordre des priorités.",
+      "lot": "W13 → W14",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation. W14-C : Perturbation déterministe bornée des six scores admissibles, sans rendre possible une action interdite ni biaiser directement la reproduction."
+    },
+    {
+      "id": "Χ18",
+      "section": "V",
+      "description": "Le Détournement — Encourager l'exploration d'usages inhabituels d'un objet.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ19",
+      "section": "V",
+      "description": "L'Écho comportemental — Réactiver un comportement récemment observé.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Χ20",
+      "section": "V",
+      "description": "L'Inconnu — Explorer aléatoirement les actions admissibles, sous contraintes de faisabilité.",
+      "lot": "W13 → W14",
+      "status": "Spécifiée",
+      "criterion": "Action admissible, effet sur choix réel et pose cohérente ; pas de simple animation."
+    },
+    {
+      "id": "Φ01",
+      "section": "V",
+      "description": "Unisson — Synchroniser les intentions de plusieurs individus.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte. W14-C : Biais commun de l’action choisie aux cibles sélectionnées, résistances individuelles, pas de synchronisation garantie."
+    },
+    {
+      "id": "Φ02",
+      "section": "V",
+      "description": "Rassemblement — Favoriser leur convergence vers un lieu.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ03",
+      "section": "V",
+      "description": "Dispersion — Favoriser leur éloignement les uns des autres.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ04",
+      "section": "V",
+      "description": "Chorégraphie — Coordonner des séquences motrices.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ05",
+      "section": "V",
+      "description": "Ronde — Encourager un mouvement collectif circulaire.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ06",
+      "section": "V",
+      "description": "Cortège — Favoriser le suivi d'un individu.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ07",
+      "section": "V",
+      "description": "Convergence — Orienter plusieurs attentions vers le même événement.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ08",
+      "section": "V",
+      "description": "Contagion du rire — Propager une impulsion de rire.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ09",
+      "section": "V",
+      "description": "Contagion comportementale — Faciliter l'imitation entre voisins.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ10",
+      "section": "V",
+      "description": "Panique collective — Introduire une perturbation collective de vigilance.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ11",
+      "section": "V",
+      "description": "Calme collectif — Réduire la probabilité d'actions impulsives dans un groupe.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ12",
+      "section": "V",
+      "description": "Coopération — Favoriser les intentions coopératives.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-B",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte. W14-A : biais natif borné ; ne garantit aucune action. W14-B : coexistence multicanal native, horloge simulée et annulation."
+    },
+    {
+      "id": "Φ13",
+      "section": "V",
+      "description": "Dissociation — Perturber temporairement la coordination d'un groupe.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte. W14-C : Inhibition du score coopératif natif, sans suppression des liens ni rupture forcée des institutions."
+    },
+    {
+      "id": "Φ14",
+      "section": "V",
+      "description": "Résonance alternée — Faire varier l'intensité d'une onde au sein d'une population.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ15",
+      "section": "V",
+      "description": "Amplification — Renforcer une tendance comportementale déjà présente.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ16",
+      "section": "V",
+      "description": "Atténuation — Réduire la propagation d'un comportement.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ17",
+      "section": "V",
+      "description": "Onde voyageuse — Déplacer une influence à travers le territoire.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ18",
+      "section": "V",
+      "description": "Liaison sélective — Limiter la propagation à certains individus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ19",
+      "section": "V",
+      "description": "Constellation — Maintenir un réseau temporaire de liaisons.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Φ20",
+      "section": "V",
+      "description": "Chœur — Combiner plusieurs influences compatibles sur différents membres d'un groupe.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ01",
+      "section": "V",
+      "description": "Fraternisation — Favoriser une interaction amicale.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ02",
+      "section": "V",
+      "description": "Rivalité — Accentuer une opposition relationnelle existante.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ03",
+      "section": "V",
+      "description": "Réconciliation — Favoriser la reprise d'interactions pacifiques.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ04",
+      "section": "V",
+      "description": "Admiration — Accroître l'attention portée à un individu.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ05",
+      "section": "V",
+      "description": "Indifférence — Réduire l'intérêt porté à celui-ci.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ06",
+      "section": "V",
+      "description": "Familiarité — Modifier la proximité sociale subjective.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ07",
+      "section": "V",
+      "description": "Empathie — Favoriser la prise en compte des états d'autrui.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ08",
+      "section": "V",
+      "description": "Détachement — Réduire temporairement l'influence du groupe.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ09",
+      "section": "V",
+      "description": "Confiance — Modifier une disposition relationnelle, sans falsifier les faits.",
+      "lot": "W14 → W15",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte. W14-C : Disposition relationnelle temporaire : pondération du choix parmi les pairs locaux d’après les liens existants, hors priorités parentales/institutionnelles ; aucun fait ni lien falsifié."
+    },
+    {
+      "id": "Λ10",
+      "section": "V",
+      "description": "Méfiance — Accroître l'examen critique des interactions.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ11",
+      "section": "V",
+      "description": "Courage — Réduire certaines inhibitions face au danger.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ12",
+      "section": "V",
+      "description": "Appréhension — Accroître la prudence.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ13",
+      "section": "V",
+      "description": "Humilité — Réduire la priorité accordée aux intentions de domination.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ14",
+      "section": "V",
+      "description": "Ambition — Favoriser les objectifs personnels complexes.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ15",
+      "section": "V",
+      "description": "Autorité fictive — Faire percevoir momentanément un individu comme influent.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ16",
+      "section": "V",
+      "description": "Appartenance — Favoriser les interactions avec un groupe déterminé.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ17",
+      "section": "V",
+      "description": "Solitude — Augmenter la préférence temporaire pour les activités individuelles.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ18",
+      "section": "V",
+      "description": "Identité fluctuante — Perturber certaines préférences de rôle social.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ19",
+      "section": "V",
+      "description": "Perspective croisée — Faire expérimenter une représentation subjective différente.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Λ20",
+      "section": "V",
+      "description": "Introspection — Favoriser la réévaluation de connaissances et d'intentions existantes.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Propagation et dispositions réelles, réactions autonomes et provenance distincte."
+    },
+    {
+      "id": "Θ01",
+      "section": "V",
+      "description": "Immobilisme — Suspendre les intentions de déplacement.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ02",
+      "section": "V",
+      "description": "Somnolence — Accroître la disposition au repos.",
+      "lot": "W14",
+      "status": "Primitive partielle testée W14-B",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles. W14-A : biais natif borné ; ne garantit aucune action. W14-B : coexistence multicanal native, horloge simulée et annulation."
+    },
+    {
+      "id": "Θ03",
+      "section": "V",
+      "description": "Sommeil — Tenter d'engager un état de sommeil compatible avec le contexte.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ04",
+      "section": "V",
+      "description": "Réveil — Interrompre une intention de sommeil.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ05",
+      "section": "V",
+      "description": "Pacification — Réduire la priorité des intentions agressives.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ06",
+      "section": "V",
+      "description": "Désarmement — Inciter à déposer un objet effectivement détenu.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ07",
+      "section": "V",
+      "description": "Interruption — Suspendre une activité en cours.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ08",
+      "section": "V",
+      "description": "Hésitation — Introduire un délai dans la sélection d'une action.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ09",
+      "section": "V",
+      "description": "Retraite — Favoriser l'éloignement d'une situation conflictuelle.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ10",
+      "section": "V",
+      "description": "Silence — Inhiber temporairement les intentions de communication.",
+      "lot": "W14",
+      "status": "Primitive partielle testée W14-B",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles. W14-A : biais natif borné ; ne garantit aucune action. W14-B : coexistence multicanal native, horloge simulée et annulation."
+    },
+    {
+      "id": "Θ11",
+      "section": "V",
+      "description": "Rupture — Annuler une liaison psychique compatible.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ12",
+      "section": "V",
+      "description": "Isolation — Réduire la réception des autres ondes.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ13",
+      "section": "V",
+      "description": "Apaisement — Stabiliser certaines variables psychiques perturbées.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ14",
+      "section": "V",
+      "description": "Repos profond — Favoriser une récupération naturelle prolongée.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ15",
+      "section": "V",
+      "description": "Suspension rituelle — Interrompre une répétition comportementale.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ16",
+      "section": "V",
+      "description": "Neutralité — Atténuer les impulsions concurrentes.",
+      "lot": "W14",
+      "status": "Primitive partielle testée W14-C",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles. W14-C : Atténuation des autres résultantes programmées sur le même individu, après somme bornée ; ni suppression des événements ni remboursement."
+    },
+    {
+      "id": "Θ17",
+      "section": "V",
+      "description": "Désynchronisation — Libérer un individu d'une coordination artificielle.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ18",
+      "section": "V",
+      "description": "Sanctuaire mental — Protéger temporairement une cible contre certaines influences.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ19",
+      "section": "V",
+      "description": "Extinction progressive — Réduire graduellement l'intensité d'une onde active.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "Θ20",
+      "section": "V",
+      "description": "Le Grand Silence — Interrompre les liaisons actives de l'Arche dans un périmètre défini.",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Effet réel via primitive versionnée, test isolé et composé, limites et refus visibles."
+    },
+    {
+      "id": "LAW-V-01",
+      "section": "V",
+      "description": "Illusions uniquement dans la perception des cibles ; aucun objet physique créé",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Un pont illusoire ne modifie ni géométrie physique ni inventaire."
+    },
+    {
+      "id": "LAW-V-02",
+      "section": "V",
+      "description": "Perception artificielle distincte d’une connaissance vérifiée",
+      "lot": "W15",
+      "status": "Spécifiée",
+      "criterion": "Provenance de perception, hypothèse et résultat expérimental séparées."
+    },
+    {
+      "id": "LAW-V-03",
+      "section": "V",
+      "description": "Contrôle d’un corps sans accès automatique à toutes ses connaissances",
+      "lot": "W13 → W15",
+      "status": "Spécifiée",
+      "criterion": "Lecture cognitive séparée de la liaison motrice, preuve de séparation."
+    },
+    {
+      "id": "LAW-V-04",
+      "section": "V",
+      "description": "Imitation naturelle distincte de la propagation artificielle des ondes",
+      "lot": "W15",
+      "status": "Spécifiée",
+      "criterion": "Événements causaux séparés ; imitation naturelle sans débit d’énergie artificiel."
+    },
+    {
+      "id": "LAW-V-05",
+      "section": "V",
+      "description": "Aucune onde ne crée directement chef, institution, religion ou alliance",
+      "lot": "W15 → W16",
+      "status": "Spécifiée",
+      "criterion": "Une onde modifie les entrées admissibles ; statut collectif seulement issu du moteur."
+    },
+    {
+      "id": "LAW-V-06",
+      "section": "V",
+      "description": "Défense pacifique sans élimination obligatoire",
+      "lot": "W14 → W16",
+      "status": "Spécifiée",
+      "criterion": "Tester une défense non létale et une trajectoire sans assaut."
+    },
+    {
+      "id": "EDIT-01",
+      "section": "VI",
+      "description": "fréquence fondamentale",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-02",
+      "section": "VI",
+      "description": "amplitude",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-03",
+      "section": "VI",
+      "description": "durée",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-04",
+      "section": "VI",
+      "description": "direction",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles."
+    },
+    {
+      "id": "EDIT-05",
+      "section": "VI",
+      "description": "rayon",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-06",
+      "section": "VI",
+      "description": "forme du signal",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-07",
+      "section": "VI",
+      "description": "sélectivité",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles."
+    },
+    {
+      "id": "EDIT-08",
+      "section": "VI",
+      "description": "condition d’activation",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. Déclenchement différé testé ; condition événementielle arbitraire ouverte."
+    },
+    {
+      "id": "EDIT-09",
+      "section": "VI",
+      "description": "affinité",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles."
+    },
+    {
+      "id": "EDIT-10",
+      "section": "VI",
+      "description": "propagation",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-11",
+      "section": "VI",
+      "description": "persistance",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles."
+    },
+    {
+      "id": "EDIT-12",
+      "section": "VI",
+      "description": "compatibilité",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-13",
+      "section": "VI",
+      "description": "coût énergétique",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-14",
+      "section": "VI",
+      "description": "éditeur de configurations libres",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Validation de schéma, bornes, exécution/rejeu et refus des combinaisons incompatibles."
+    },
+    {
+      "id": "EDIT-TARGET",
+      "section": "VI",
+      "description": "Cibles : individu, partie du corps, groupe, clan, zone, réseau",
+      "lot": "W13 → W14",
+      "status": "Partiel W14-B",
+      "criterion": "Résolution stable par identités et capacités ; refus des cibles inexistantes. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-SIGNAL",
+      "section": "VI",
+      "description": "Signaux continu, pulsation, alternée",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Formes échantillonnées sur le temps simulé, indépendantes du framerate. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-PROP",
+      "section": "VI",
+      "description": "Propagation aucune, radiale, en cascade, conditionnelle, par relais",
+      "lot": "W14 → W15",
+      "status": "Partiel W14-B",
+      "criterion": "Budget, limites de profondeur, cycles interdits ou bornés, provenance. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "EDIT-UNITS",
+      "section": "VI",
+      "description": "Paramètres et unités fictifs, coûts indicatifs à équilibrer",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Version du modèle et unités explicites, bornes et essais de sensibilité."
+    },
+    {
+      "id": "COMB-01",
+      "section": "VII",
+      "description": "Ω + Ψ — Posséder un individu tout en modifiant sa perception du monde.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-02",
+      "section": "VII",
+      "description": "Ω + Χ — Contrôler un corps avec des contraintes motrices absurdes.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-03",
+      "section": "VII",
+      "description": "Ω + Φ — Coordonner plusieurs individus possédés.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-04",
+      "section": "VII",
+      "description": "Ω + Λ — Faire coexister une possession avec une modification des dispositions sociales.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-05",
+      "section": "VII",
+      "description": "Ω + Θ — Posséder partiellement un individu tout en inhibant certains mouvements.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-06",
+      "section": "VII",
+      "description": "Ψ + Χ — Observer les réactions à des perceptions insolites.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-07",
+      "section": "VII",
+      "description": "Ψ + Φ — Faire percevoir un même phénomène fictif à plusieurs individus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-08",
+      "section": "VII",
+      "description": "Ψ + Λ — Modifier la reconnaissance subjective d'autres personnages.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-09",
+      "section": "VII",
+      "description": "Ψ + Θ — Atténuer les perceptions et provoquer un état contemplatif.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-10",
+      "section": "VII",
+      "description": "Χ + Φ — Favoriser la naissance d'une imitation collective absurde.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-11",
+      "section": "VII",
+      "description": "Χ + Λ — Observer comment les comportements inhabituels modifient les relations.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-12",
+      "section": "VII",
+      "description": "Χ + Θ — Alterner impulsions inhabituelles et périodes d'inhibition.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-13",
+      "section": "VII",
+      "description": "Φ + Λ — Favoriser une dynamique d'entraide entre plusieurs individus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-14",
+      "section": "VII",
+      "description": "Φ + Θ — Neutraliser temporairement un assaut collectif.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-15",
+      "section": "VII",
+      "description": "Λ + Θ — Pacifier une confrontation entre individus.",
+      "lot": "W14 → W15",
+      "status": "Spécifiée",
+      "criterion": "Résolution déterministe, budget et provenance ; pas de dernière commande gagnante implicite."
+    },
+    {
+      "id": "COMB-CONFLICT",
+      "section": "VII",
+      "description": "Ondes contradictoires",
+      "lot": "W14",
+      "status": "Partiel W14-B",
+      "criterion": "Arbitrage stable indépendant de l’ordre de soumission selon règles documentées. W14-B : signaux continu, pulsé et alterné ; délai, composition multicanal bornée et annulation. Ciblage projeté et propagation directe seulement."
+    },
+    {
+      "id": "ECHO-01",
+      "section": "VIII",
+      "description": "Résistance acquise — Adaptation individuelle aux influences déjà rencontrées.",
+      "lot": "W15 → W17",
+      "status": "Partiel",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-02",
+      "section": "VIII",
+      "description": "Habitude comportementale — Réutilisation autonome d'une action précédemment exécutée.",
+      "lot": "W15 → W17",
+      "status": "Partiel W15",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée. W15 : Biais exploratoire borné d’après une trace reçue ; répétition motrice fidèle non implémentée."
+    },
+    {
+      "id": "ECHO-03",
+      "section": "VIII",
+      "description": "Résonance persistante — Modification durable d'une variable psychique fictive.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-04",
+      "section": "VIII",
+      "description": "Souvenir de possession — Conservation d'une trace de l'événement.",
+      "lot": "W15 → W17",
+      "status": "Partiel W15",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée. W15 : Trace privée des commandes motrices effectuées ; vécu de la possession entière non modélisé."
+    },
+    {
+      "id": "ECHO-05",
+      "section": "VIII",
+      "description": "Changement de réputation — Réactions des témoins à un comportement observé.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-06",
+      "section": "VIII",
+      "description": "Éloignement social — Réorganisation spontanée des relations.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-07",
+      "section": "VIII",
+      "description": "Adoption culturelle — Transmission d'un comportement à d'autres individus.",
+      "lot": "W15 → W17",
+      "status": "Partiel W15-C",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée. W15 : Témoignage local et biais exploratoire testés ; adoption culturelle effective non démontrée. W15-C : acquisition et essai individuel natifs de trois classes de pratiques ; pas de compréhension ni d’adoption durable de techniques complexes démontrée."
+    },
+    {
+      "id": "ECHO-08",
+      "section": "VIII",
+      "description": "Réinterprétation — Attribution d'une signification différente à un événement.",
+      "lot": "W15 → W17",
+      "status": "Partiel W15-B.1",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée. W15 : Non-récurrence enregistrée lors d’une expérimentation locale ; hypothèses concurrentes et véritables contre-épreuves non implémentées. W15-B : modèles prédictifs concurrents, observation autonome et comparaison locale testés ; attribution causale, contrôle expérimental et diffusion spontanée non démontrés. W15-B.1 : repères statiques et contre-observations spatiales testés en fixtures ; aucune contre-épreuve spatiale observée en simulation libre, causalité non démontrée."
+    },
+    {
+      "id": "ECHO-09",
+      "section": "VIII",
+      "description": "Tradition — Répétition volontaire d'un comportement transmis.",
+      "lot": "W15 → W17",
+      "status": "Partiel W15-C",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée. W15-C : essais volontaires et relais avec provenance, persistance après décès en fixture ; pas de tradition collective durable démontrée."
+    },
+    {
+      "id": "ECHO-10",
+      "section": "VIII",
+      "description": "Tabou — Abandon collectif d'une pratique.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-11",
+      "section": "VIII",
+      "description": "Légende — Transmission progressive d'un récit transformé.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-12",
+      "section": "VIII",
+      "description": "Contre-mesure — Expérimentation de méthodes de protection.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-13",
+      "section": "VIII",
+      "description": "Fragmentation sociale — Séparation de groupes ayant des réponses différentes.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-14",
+      "section": "VIII",
+      "description": "Redécouverte — Réapparition d'une pratique ou connaissance oubliée.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "ECHO-15",
+      "section": "VIII",
+      "description": "Évolution héréditaire — Modification statistique des traits héritables, si la sélection le permet.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Trace observable et attribuée, pas de conséquence sociale imposée."
+    },
+    {
+      "id": "LAW-VIII-01",
+      "section": "VIII",
+      "description": "Conséquences possibles après la fin des ondes, jamais garanties",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Observer traces positives et négatives, y compris absence de transmission."
+    },
+    {
+      "id": "SCENARIO-01",
+      "section": "IX",
+      "description": "Trajectoire d’une existence : observation, échec, fragmentation, reconstitution, possession, fabrication, libération, transmission",
+      "lot": "W12 → W17",
+      "status": "Partiel",
+      "criterion": "Scénario de recette contrôlé, puis expérience libre séparée ; aucune quête forcée."
+    },
+    {
+      "id": "FAUNA-01",
+      "section": "X",
+      "description": "Mammouth — Observer en hauteur, se déplacer, suivre le troupeau.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Partiel",
+      "criterion": "Identité et modèle GLB, déplacement écologique et caméra optique testés au niveau du moteur ; possession et validation visuelle restent ouvertes."
+    },
+    {
+      "id": "FAUNA-02",
+      "section": "X",
+      "description": "Oiseau — Explorer les territoires depuis le ciel.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Partiel",
+      "criterion": "Identité et modèle GLB, déplacement écologique et caméra optique testés au niveau du moteur ; possession et validation visuelle restent ouvertes."
+    },
+    {
+      "id": "FAUNA-03",
+      "section": "X",
+      "description": "Poisson — Observer le monde sous-marin.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Partiel",
+      "criterion": "Identité et modèle GLB, déplacement écologique et caméra optique testés au niveau du moteur ; possession et validation visuelle restent ouvertes."
+    },
+    {
+      "id": "FAUNA-04",
+      "section": "X",
+      "description": "Prédateur — Étudier ses comportements et son territoire.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Partiel",
+      "criterion": "Identité et modèle GLB, déplacement écologique et caméra optique testés au niveau du moteur ; possession et validation visuelle restent ouvertes."
+    },
+    {
+      "id": "FAUNA-05",
+      "section": "X",
+      "description": "Animal domestiqué — Observer les relations entre humains et animaux.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Spécifiée",
+      "criterion": "Identité, sens, motricité et anatomie effectifs ; aucune capacité humaine attribuée automatiquement."
+    },
+    {
+      "id": "FAUNA-06",
+      "section": "X",
+      "description": "Troupeau — Influencer les déplacements collectifs.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Spécifiée",
+      "criterion": "Identité, sens, motricité et anatomie effectifs ; aucune capacité humaine attribuée automatiquement."
+    },
+    {
+      "id": "FAUNA-07",
+      "section": "X",
+      "description": "Espèce inconnue — Exploiter les capacités motrices et sensorielles définies par son anatomie.",
+      "lot": "W13 → W13-VITA → W15",
+      "status": "Spécifiée",
+      "criterion": "Identité, sens, motricité et anatomie effectifs ; aucune capacité humaine attribuée automatiquement."
+    },
+    {
+      "id": "LAW-X-01",
+      "section": "X",
+      "description": "Possession indépendante de l’espèce mais dépendante de ses capacités",
+      "lot": "W13 → W13-VITA",
+      "status": "Spécifiée",
+      "criterion": "Refuser les commandes incompatibles avec anatomie, sens et physiologie."
+    },
+    {
+      "id": "CIV-01",
+      "section": "XI",
+      "description": "Spiritualité — Croyances, rites, interprétations de l'Arche.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-02",
+      "section": "XI",
+      "description": "Philosophie — Questionnement sur la volonté et l'autonomie.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-03",
+      "section": "XI",
+      "description": "Science — Étude expérimentale des manifestations observées.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-04",
+      "section": "XI",
+      "description": "Architecture — Construction de lieux de protection ou d'observation.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-05",
+      "section": "XI",
+      "description": "Technologie — Expérimentations sur des dispositifs d'atténuation, si la physique fictive le permet.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-06",
+      "section": "XI",
+      "description": "Politique — Organisation des groupes face aux interventions.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-07",
+      "section": "XI",
+      "description": "Culture — Transmission des récits et des expériences.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-08",
+      "section": "XI",
+      "description": "Justice — Réactions sociales aux actions commises sous influence.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-09",
+      "section": "XI",
+      "description": "Diplomatie — Coopération ou opposition entre communautés.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "CIV-10",
+      "section": "XI",
+      "description": "Évolution biologique — Sélection éventuelle de traits affectant la résistance.",
+      "lot": "W15 → W17",
+      "status": "Spécifiée",
+      "criterion": "Hypothèses locales, choix autonomes, possibilité de non-émergence ; aucune progression forcée."
+    },
+    {
+      "id": "LAW-XI-01",
+      "section": "XI",
+      "description": "Civilisations : ignorance, protection, étude, opposition et erreur possibles",
+      "lot": "W15 → W16",
+      "status": "Spécifiée",
+      "criterion": "Une civilisation peut ne jamais identifier l’Arche ; aucune omniscience ni chronologie forcée."
+    },
+    {
+      "id": "RESOURCE-01",
+      "section": "XII",
+      "description": "Intégrité — État structurel de l'Arche.",
+      "lot": "W12 → W16",
+      "status": "Spécifiée",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-02",
+      "section": "XII",
+      "description": "Énergie quantique — Coût immédiat d'émission des ondes.",
+      "lot": "W12 → W16",
+      "status": "Partiel",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-03",
+      "section": "XII",
+      "description": "Bande passante psychique — Nombre et complexité des liaisons simultanées.",
+      "lot": "W12 → W16",
+      "status": "Partiel",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-04",
+      "section": "XII",
+      "description": "Cohérence — Stabilité des combinaisons d'ondes.",
+      "lot": "W12 → W16",
+      "status": "Partiel",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-05",
+      "section": "XII",
+      "description": "Résonance — Compatibilité locale ou individuelle avec une influence.",
+      "lot": "W12 → W16",
+      "status": "Partiel",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-06",
+      "section": "XII",
+      "description": "Saturation — Difficulté croissante à maintenir de multiples émissions.",
+      "lot": "W12 → W16",
+      "status": "Spécifiée",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-07",
+      "section": "XII",
+      "description": "Adaptation adverse — Résistance développée par les individus et communautés.",
+      "lot": "W12 → W16",
+      "status": "Partiel",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "RESOURCE-08",
+      "section": "XII",
+      "description": "Portée effective — Capacité à atteindre une cible dans l'environnement.",
+      "lot": "W12 → W16",
+      "status": "Spécifiée",
+      "criterion": "Budget borné, autorité unique, conservation et rejeu."
+    },
+    {
+      "id": "LAW-XII-01",
+      "section": "XII",
+      "description": "Arbitrage entre contrôle individuel et influence collective",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Les liens et ondes partagent le budget ; pas d’énergie négative ni de canal gratuit."
+    },
+    {
+      "id": "PORT-01",
+      "section": "XIII",
+      "description": "ARKHÉ émet, autorise la liaison et gère la caméra",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Contrat public et intégration réelle, une autorité par état ; test sans autre moteur embarqué."
+    },
+    {
+      "id": "PORT-02",
+      "section": "XIII",
+      "description": "ZETA conserve l’autorité décisionnelle et les connaissances",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Contrat public et intégration réelle, une autorité par état ; test sans autre moteur embarqué."
+    },
+    {
+      "id": "PORT-03",
+      "section": "XIII",
+      "description": "HYDROS valide la faisabilité et les ressources",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Trajet statique et transferts natifs validés ; dynamique et stock global ouverts."
+    },
+    {
+      "id": "PORT-04",
+      "section": "XIII",
+      "description": "MORPHOS représente anatomie, poses et objets réels",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Équipements rigides et croissance humaine par échelle ; animaux GLB historiques/procéduraux projetés. Variantes morphologiques, déformation souple et anatomies physiques animales à développer."
+    },
+    {
+      "id": "PORT-05",
+      "section": "XIII",
+      "description": "Contrat versionné : influences composées et intentions motrices, sans accès privé",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Contrat public et intégration réelle, une autorité par état ; test sans autre moteur embarqué."
+    },
+    {
+      "id": "PORT-06",
+      "section": "XIII",
+      "description": "Exemple de manipulation d’une pierre avec les quatre moteurs",
+      "lot": "W12 → W14",
+      "status": "Partiel",
+      "criterion": "Transferts de pierre, sprite au sol, liaison et déplacement natif testés ; équipement porté ouvert."
+    },
+    {
+      "id": "LOT-01",
+      "section": "XIV",
+      "description": "OCULUS",
+      "lot": "W11",
+      "status": "Partiel",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "LOT-02",
+      "section": "XIV",
+      "description": "PSYCHÉ",
+      "lot": "W12",
+      "status": "Partiel",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "LOT-03",
+      "section": "XIV",
+      "description": "DOMINIUM",
+      "lot": "W13",
+      "status": "Partiel",
+      "criterion": "W13-A/B candidats : moteur natif, pas fins et équipement rigide ; collisions simultanées, déformation vestimentaire et recette interactive restent ouvertes."
+    },
+    {
+      "id": "LOT-04",
+      "section": "XIV",
+      "description": "VITA",
+      "lot": "W13-VITA",
+      "status": "Partiel",
+      "criterion": "VITA-A humain et VITA-B premier lot animal testés ; possession animale, physiologie physique, apparences, interactions et recette restent ouvertes (VITA-B/C)."
+    },
+    {
+      "id": "LOT-05",
+      "section": "XIV",
+      "description": "RESONANCE",
+      "lot": "W14",
+      "status": "Spécifiée",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "LOT-06",
+      "section": "XIV",
+      "description": "ECHO",
+      "lot": "W15",
+      "status": "Spécifiée",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "LOT-07",
+      "section": "XIV",
+      "description": "CIVILISATION",
+      "lot": "W16",
+      "status": "Spécifiée",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "LOT-08",
+      "section": "XIV",
+      "description": "AETERNUM",
+      "lot": "W17",
+      "status": "Spécifiée",
+      "criterion": "Porte de sortie du lot dans 05_ROADMAP ; aucune validation déclarée sans recette."
+    },
+    {
+      "id": "VISION-01",
+      "section": "XV",
+      "description": "Suivre une existence et ses descendants",
+      "lot": "W11 → W17",
+      "status": "Partiel",
+      "criterion": "Filiation biparentale persistante VITA v1 ; observation généalogique complète et transmission sur générations à approfondir."
+    },
+    {
+      "id": "VISION-02",
+      "section": "XV",
+      "description": "Théâtre de comportements imprévus",
+      "lot": "W11 → W17",
+      "status": "Spécifiée",
+      "criterion": "Expériences libres, résultats négatifs recevables, aucune automatisation du scénario comme preuve."
+    },
+    {
+      "id": "VISION-03",
+      "section": "XV",
+      "description": "Faire prospérer ou laisser évoluer une civilisation autonome",
+      "lot": "W11 → W17",
+      "status": "Spécifiée",
+      "criterion": "Expériences libres, résultats négatifs recevables, aucune automatisation du scénario comme preuve."
+    },
+    {
+      "id": "VISION-04",
+      "section": "XV",
+      "description": "Étudier les résistances émergentes",
+      "lot": "W11 → W17",
+      "status": "Partiel",
+      "criterion": "Expériences libres, résultats négatifs recevables, aucune automatisation du scénario comme preuve."
+    },
+    {
+      "id": "VISION-05",
+      "section": "XV",
+      "description": "Aucun assaut déclenché par le joueur ; les civilisations seules initient leurs interventions",
+      "lot": "W11 → W17",
+      "status": "Partiel",
+      "criterion": "Expériences libres, résultats négatifs recevables, aucune automatisation du scénario comme preuve."
+    },
+    {
+      "id": "VISION-06",
+      "section": "XV",
+      "description": "Pouvoir considérable mais jamais omnipotence civilisationnelle",
+      "lot": "W11 → W17",
+      "status": "Spécifiée",
+      "criterion": "Expériences libres, résultats négatifs recevables, aucune automatisation du scénario comme preuve."
+    },
+    {
+      "id": "LAW-XV-01",
+      "section": "XV",
+      "description": "Jeu jouable sans assaut ; assauts uniquement issus des civilisations",
+      "lot": "W16",
+      "status": "Partiel",
+      "criterion": "Aucun bouton, timer ou scénario de lancement ; provenance de chaque attaque autonome."
+    }
+  ],
+  "lastTransportValidation": {
+    "lot": "W14-D.1",
+    "contract": 2,
+    "report": "docs/reports/W14-D.1/VALIDATION.md",
+    "scope": "Transport only; no requirement status upgraded. 19 partial presets, 101 unavailable."
+  }
+}

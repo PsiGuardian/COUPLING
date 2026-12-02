@@ -1,0 +1,11 @@
+projection: http://127.0.0.1:19402/
+zeta: http://127.0.0.1:19401/
+ZETA       http://127.0.0.1:19401/
+COUPLING   http://127.0.0.1:19402/
+  fabrication  http://127.0.0.1:19402/labs/fabrication/index.html
+  anatomy      http://127.0.0.1:19402/labs/anatomy/index.html
+  imago        http://127.0.0.1:19402/labs/imago/index.html
+Note : projection 3D indisponible sans Three.js ; fabrication/anatomie/imago et ZETA restent accessibles.
+Ctrl+C pour arrêter tous les serveurs.
+
+Arrêt des serveurs...

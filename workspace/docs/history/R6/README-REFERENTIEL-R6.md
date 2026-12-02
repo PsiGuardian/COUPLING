@@ -1,0 +1,4 @@
+# ARKHÉ — Ligne conductrice R6
+Ce lot contient uniquement des fichiers documentaires finaux à placer dans la racine W10. Extraire cette archive dans le dossier du Workspace W10, après sauvegarde ; elle remplace AGENTS.md et ARKHE/AGENTS.md, ajoute docs/governance et ce README. Ne pas écraser le README technique existant. Ne pas remplacer le SHA256SUMS global W10 par le manifeste documentaire. Le manifeste `SHA256SUMS-R6` contrôle uniquement les fichiers du référentiel ; lors de la prochaine archive complète, régénérer le manifeste global.
+
+Le prochain lot est W11-A SOCLE : découplage HYDROS, rangement, suppression des assauts manuels, validation de non-régression. Ensuite W11-B OCULUS. Aucune source exécutable modifiée ici, aucune mise à jour de moteur prétendue. Lire docs/governance/00_INDEX.md.

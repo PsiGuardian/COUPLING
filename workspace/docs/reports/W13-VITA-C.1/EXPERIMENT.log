@@ -1,0 +1,25 @@
+{
+  "tick": 300,
+  "population": 21,
+  "births": 39,
+  "deaths": 42,
+  "animals": 9,
+  "care": 150,
+  "drinkG": 162325,
+  "washG": 54595,
+  "foodG": 223305,
+  "oxygenG": 71077,
+  "thermalLossJ": 299859450,
+  "metabolicHeatJ": 321213000,
+  "waterAvailableG": 41014,
+  "waterSourceG": 1746102,
+  "massResiduals": {
+    "water": 0,
+    "food": 0,
+    "oxygen": 0
+  }
+}
+Rejeu 300 → 308 identique
+Historique 23 23 24 845
+Historique 38 38 24 410
+Historique 45 45 24 1

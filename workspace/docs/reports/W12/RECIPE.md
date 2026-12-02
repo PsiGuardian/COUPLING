@@ -1,0 +1,11 @@
+# W12 — Recette candidate
+
+- Node.js 22.16.0. Suites complètes réexécutées (`TESTS.log`), puis Coupling intégral réexécuté sur la version finale après ajout des contrôles (`COUPLING-FINAL.log`). Les tests du rapport PSYCHE-TESTS sont un sous-ensemble de Coupling, non additionnés.
+- 745 tests distincts : ZETA 207, HYDROS 268, MORPHOS 102, ARKHE 67, Coupling 101 (central 38, fabrication 11, anatomie 12, IMAGO 14, émergence 10, persistance 15, SDK 1). 50 tests ZETA également exécutés sans fournisseur physique ; non additionnés. 17 nouveaux tests W12.
+- HTTP 145 ressources locales, y compris graphe des nouveaux modules ; routes historiques et modèles vivants rejetés. Bash syntaxe et aide du lanceur vérifiées. Restauration réelle en nouveau Worker testée par Node worker_threads.
+- 689 fichiers ZETA/HYDROS/MORPHOS (257/204/228) strictement identiques à W11-C par SHA-256. Seul GLB : ARK-001.glb. Aucun dossier ZETA/src/hydros.
+- Expérience contrôlée, graine 27 et cible #2 : liaison établie au tick 12, énergie 670. Au tick suivant, témoin sans suggestion : communicate ; variante avec suggestion rest : rest. L'effet est causal pour cette expérience, pas une garantie pour d'autres états.
+- La signature psychique est un état ludique du lien, pas une propriété psychologique mesurée par ZETA. La confrontation ne modifie pas en elle-même le choix des actions ZETA avant l'envoi d'une suggestion. Pas de motricité directe, de perceptions réelles ni d'effets composés. Le canal Ψ expérimental W11 n'est plus proposé dans le jeu, mais reste disponible via le SDK en laboratoire. Aucun assaut manuel.
+- La couverture documentaire R6.2 conserve 226 exigences des sections V–XV (dont 120 ondes), avec statuts distincts. Aucune onde n'est déclarée entièrement validée en jeu.
+- WebGL, souris/tactile, rendu de vêtements, netteté et locomotion : non retestés sur navigateur dans cette livraison. La recette interactive W11-C reste ouverte ; les sprites n'ont pas changé. Three.js à installer via le lanceur. Aucun test de performance mobile ou de jeu à long terme n'a été exécuté. L'équilibrage des coûts, la biologie et les effets culturels sont à développer.
+- Retour arrière : conserver l'archive et le dossier W11-C, ainsi que l'export ZETA original ; une sauvegarde PSYCHE v1 n'est pas directement importable dans W11-C. Pas de patch sur W11-C.

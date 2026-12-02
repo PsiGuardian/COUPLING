@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+ok 1 - CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+  ---
+  duration_ms: 1366.010549
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO actual game SDK projection and exact save replay
+ok 2 - CIRCULATIO actual game SDK projection and exact save replay
+  ---
+  duration_ms: 314.844588
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO exact integer stock through 1000 transfers and changing totals
+ok 3 - CIRCULATIO exact integer stock through 1000 transfers and changing totals
+  ---
+  duration_ms: 24.410843
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO local starvation with abundant global reserve, and resistance limits redistribution
+ok 4 - CIRCULATIO local starvation with abundant global reserve, and resistance limits redistribution
+  ---
+  duration_ms: 6.349112
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO fan-out never overdrafts and rejects invalid checkpoints
+ok 5 - CIRCULATIO fan-out never overdrafts and rejects invalid checkpoints
+  ---
+  duration_ms: 0.637172
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO species graphs have finite 3D geometry, positive radii and independent instances
+ok 6 - CIRCULATIO species graphs have finite 3D geometry, positive radii and independent instances
+  ---
+  duration_ms: 1.277658
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1832.726682

@@ -1,0 +1,80 @@
+
+> arkhe-coupling-lab@0.1.1 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: projection deterministic and source immutable
+ok 1 - projection deterministic and source immutable
+  ---
+  duration_ms: 11.726002
+  type: 'test'
+  ...
+# Subtest: projected coordinates inside actual cell
+ok 2 - projected coordinates inside actual cell
+  ---
+  duration_ms: 0.532508
+  type: 'test'
+  ...
+# Subtest: identity independent of action and cell
+ok 3 - identity independent of action and cell
+  ---
+  duration_ms: 0.434329
+  type: 'test'
+  ...
+# Subtest: same numeric id across worlds is distinct
+ok 4 - same numeric id across worlds is distinct
+  ---
+  duration_ms: 1.075516
+  type: 'test'
+  ...
+# Subtest: invalid grid, duplicate and unsupported action rejected
+ok 5 - invalid grid, duplicate and unsupported action rejected
+  ---
+  duration_ms: 24.860656
+  type: 'test'
+  ...
+# Subtest: delta creates removes and updates without duplicated identities
+ok 6 - delta creates removes and updates without duplicated identities
+  ---
+  duration_ms: 0.342594
+  type: 'test'
+  ...
+# Subtest: actual SDK init and projection use same population
+ok 7 - actual SDK init and projection use same population
+  ---
+  duration_ms: 50.238198
+  type: 'test'
+  ...
+# Subtest: actual SDK stepping is ordered and preserves agent actions
+ok 8 - actual SDK stepping is ordered and preserves agent actions
+  ---
+  duration_ms: 192.955558
+  type: 'test'
+  ...
+# Subtest: explicit player PSI, never fabricated by projection
+ok 9 - explicit player PSI, never fabricated by projection
+  ---
+  duration_ms: 93.799407
+  type: 'test'
+  ...
+# Subtest: archive queries do not mutate checkpoint; save replay restores projection
+ok 10 - archive queries do not mutate checkpoint; save replay restores projection
+  ---
+  duration_ms: 1284.235751
+  type: 'test'
+  ...
+# Subtest: invalid restore preserves previous healthy session
+ok 11 - invalid restore preserves previous healthy session
+  ---
+  duration_ms: 221.911584
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2472.001756

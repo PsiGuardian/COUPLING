@@ -1,0 +1,6 @@
+**/node_modules/
+ARKHE/web/vendor/
+Art/Work/
+**/__pycache__/
+*.apk
+*.aab

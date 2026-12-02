@@ -1,0 +1,18 @@
+TAP version 13
+# game: http://127.0.0.1:38921/
+# HTTP: 143 local resources, legacy and living GLB blocked
+# Subtest: OCULUS same-origin game, worker graph, sprites and private legacy rejection
+ok 1 - OCULUS same-origin game, worker graph, sprites and private legacy rejection
+  ---
+  duration_ms: 498.861079
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 663.124265

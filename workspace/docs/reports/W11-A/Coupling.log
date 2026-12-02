@@ -1,0 +1,116 @@
+
+> arkhe-coupling-lab@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: projection deterministic and source immutable
+ok 1 - projection deterministic and source immutable
+  ---
+  duration_ms: 9.731997
+  type: 'test'
+  ...
+# Subtest: projected coordinates inside actual cell
+ok 2 - projected coordinates inside actual cell
+  ---
+  duration_ms: 1.368103
+  type: 'test'
+  ...
+# Subtest: identity independent of action and cell
+ok 3 - identity independent of action and cell
+  ---
+  duration_ms: 1.413274
+  type: 'test'
+  ...
+# Subtest: same numeric id across worlds is distinct
+ok 4 - same numeric id across worlds is distinct
+  ---
+  duration_ms: 2.248582
+  type: 'test'
+  ...
+# Subtest: invalid grid, duplicate and unsupported action rejected
+ok 5 - invalid grid, duplicate and unsupported action rejected
+  ---
+  duration_ms: 0.521968
+  type: 'test'
+  ...
+# Subtest: delta creates removes and updates without duplicated identities
+ok 6 - delta creates removes and updates without duplicated identities
+  ---
+  duration_ms: 0.477875
+  type: 'test'
+  ...
+# Subtest: actual SDK init and projection use same population
+ok 7 - actual SDK init and projection use same population
+  ---
+  duration_ms: 37.935124
+  type: 'test'
+  ...
+# Subtest: actual SDK stepping is ordered and preserves agent actions
+ok 8 - actual SDK stepping is ordered and preserves agent actions
+  ---
+  duration_ms: 104.679741
+  type: 'test'
+  ...
+# Subtest: explicit player PSI, never fabricated by projection
+ok 9 - explicit player PSI, never fabricated by projection
+  ---
+  duration_ms: 71.271009
+  type: 'test'
+  ...
+# Subtest: archive queries do not mutate checkpoint; save replay restores projection
+ok 10 - archive queries do not mutate checkpoint; save replay restores projection
+  ---
+  duration_ms: 349.388435
+  type: 'test'
+  ...
+# Subtest: invalid restore preserves previous healthy session
+ok 11 - invalid restore preserves previous healthy session
+  ---
+  duration_ms: 49.590315
+  type: 'test'
+  ...
+# Subtest: no embedded physics; explicit real provider, isolated sessions
+ok 12 - no embedded physics; explicit real provider, isolated sessions
+  ---
+  duration_ms: 76.510788
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation adaptive
+ok 13 - W10 exact checkpoint and continuation adaptive
+  ---
+  duration_ms: 306.624945
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation cognitive
+ok 14 - W10 exact checkpoint and continuation cognitive
+  ---
+  duration_ms: 117.428674
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation random
+ok 15 - W10 exact checkpoint and continuation random
+  ---
+  duration_ms: 107.681301
+  type: 'test'
+  ...
+# Subtest: W10 SDK journal replays exactly with injected external physics
+ok 16 - W10 SDK journal replays exactly with injected external physics
+  ---
+  duration_ms: 29.4885
+  type: 'test'
+  ...
+# Subtest: bad provider contract fails before simulation
+ok 17 - bad provider contract fails before simulation
+  ---
+  duration_ms: 0.322373
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1586.344281

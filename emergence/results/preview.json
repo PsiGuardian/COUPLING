@@ -1,0 +1,488 @@
+[
+  {
+    "item": {
+      "id": "w8:t17:a5:b",
+      "owner": "agent:5",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 940,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              94,
+              100,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t17:a5",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 0,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 128,
+    "rejectedFragments": 37,
+    "opaqueWrites": 27,
+    "transparentFragments": 0,
+    "equipmentPixels": 24,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t17:a5:b",
+      "owner": "agent:5",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 940,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              94,
+              100,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t17:a5",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 1,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 132,
+    "rejectedFragments": 32,
+    "opaqueWrites": 34,
+    "transparentFragments": 0,
+    "equipmentPixels": 27,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t17:a5:b",
+      "owner": "agent:5",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 940,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              94,
+              100,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t17:a5",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 4,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 146,
+    "rejectedFragments": 35,
+    "opaqueWrites": 23,
+    "transparentFragments": 0,
+    "equipmentPixels": 20,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t20:a12:a",
+      "owner": "agent:12",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 930,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              100,
+              93
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t20:a12",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 0,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 136,
+    "rejectedFragments": 36,
+    "opaqueWrites": 28,
+    "transparentFragments": 0,
+    "equipmentPixels": 24,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t20:a12:a",
+      "owner": "agent:12",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 930,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              100,
+              93
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t20:a12",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 1,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 132,
+    "rejectedFragments": 30,
+    "opaqueWrites": 34,
+    "transparentFragments": 0,
+    "equipmentPixels": 26,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t20:a12:a",
+      "owner": "agent:12",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 930,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              100,
+              93
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t20:a12",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 4,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 126,
+    "rejectedFragments": 36,
+    "opaqueWrites": 24,
+    "transparentFragments": 0,
+    "equipmentPixels": 21,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t3:a7:b",
+      "owner": "agent:7",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 740,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              74,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t3:a7",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 0,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 105,
+    "rejectedFragments": 29,
+    "opaqueWrites": 21,
+    "transparentFragments": 0,
+    "equipmentPixels": 18,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t3:a7:b",
+      "owner": "agent:7",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 740,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              74,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t3:a7",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 1,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 120,
+    "rejectedFragments": 27,
+    "opaqueWrites": 31,
+    "transparentFragments": 0,
+    "equipmentPixels": 24,
+    "physicalEvaluation": "not-performed"
+  },
+  {
+    "item": {
+      "id": "w8:t3:a7:b",
+      "owner": "agent:7",
+      "kind": "piece",
+      "parts": [
+        {
+          "ref": {
+            "id": "lab-solid",
+            "revision": 1
+          },
+          "massG": 740,
+          "shape": {
+            "kind": "cuboid",
+            "sizeMm": [
+              100,
+              74,
+              100
+            ]
+          },
+          "waste": false
+        }
+      ]
+    },
+    "operationId": "w8:t3:a7",
+    "geometryStatus": "candidate",
+    "physicalModel": "ideal zero-kerf cuboid partition",
+    "schemaVersion": 1,
+    "style": "arkhe-historical-depth-v1",
+    "width": 128,
+    "height": 128,
+    "view": {
+      "action": "idle",
+      "frame": 0,
+      "direction": 4,
+      "elevationIndex": 1
+    },
+    "pivot": [
+      0.5,
+      0.8285714285714286
+    ],
+    "scalePxPerM": 45.714285714285715,
+    "widthM": 2.8,
+    "heightM": 2.8,
+    "body": "matched-historical",
+    "originalMatches": true,
+    "triangles": 12,
+    "pixelVisits": 130,
+    "rejectedFragments": 37,
+    "opaqueWrites": 23,
+    "transparentFragments": 0,
+    "equipmentPixels": 18,
+    "physicalEvaluation": "not-performed"
+  }
+]

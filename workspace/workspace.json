@@ -1,0 +1,131 @@
+{
+  "workspace": "ARKHE-Workspace-W15-C.1-C.1-RESILIENTIA",
+  "milestone": "W15-C.1-C.1 — RESILIENTIA (candidat partiel)",
+  "frameworks": {
+    "ARKHE": {
+      "version": "0.0.39",
+      "path": "ARKHE"
+    },
+    "ZETA": {
+      "version": "1.18.0",
+      "path": "ZETA"
+    },
+    "HYDROS": {
+      "version": "1.0.14",
+      "path": "HYDROS"
+    },
+    "MORPHOS": {
+      "version": "1.1.7",
+      "path": "MORPHOS"
+    }
+  },
+  "coupling": {
+    "version": "0.2.30",
+    "path": "Coupling",
+    "contracts": {
+      "matter": 1,
+      "zetaGameBridge": 1,
+      "zetaSession": 1,
+      "nativePersistence": 2,
+      "psyche": 1,
+      "motor": 1,
+      "kinematics": 1,
+      "dominium": 2,
+      "corpus": 1,
+      "vita": 1,
+      "fauna": 1,
+      "morphogenesis": 1,
+      "physiologia": 1,
+      "metabolism": 1,
+      "biosphere": 1,
+      "resonance": 2,
+      "harmonia": 1,
+      "spectrum": 1,
+      "natura": 1,
+      "wildlife": 1,
+      "portableFood": 1,
+      "animalPose": 1,
+      "edibleTissue": 1,
+      "phantasia": 1,
+      "kinesis": 1,
+      "confluentia": 2,
+      "echo": 5,
+      "vitalis": 1,
+      "circulatio": 4
+    }
+  },
+  "profiles": {
+    "standard": [
+      "ARKHE",
+      "ZETA-coupled",
+      "Coupling"
+    ],
+    "game": [
+      "ARKHE"
+    ],
+    "labs": [
+      "ZETA-coupled",
+      "Coupling"
+    ],
+    "all": [
+      "ARKHE",
+      "ZETA-coupled",
+      "Coupling",
+      "HYDROS",
+      "MORPHOS"
+    ]
+  },
+  "runtime": {
+    "gamePopulation": "ZETA SDK session in one browser worker per game tab",
+    "manualAssault": false,
+    "nativeInventoryAndLegacyMatter": "separate declared native stone reserve in game; no transfer to abstract MATTER or labs",
+    "camera": "read-only optical projection; inferred heading and height",
+    "legacyPopulation": "private reference/tests only",
+    "visualClock": "Distance-driven walking; fast-forward snapshots; no authority mutation; monotonic RAF timestamps, first frame delta zero",
+    "psyche": "fictional contested link; authorized native motor commands and physical item transfers",
+    "movement": "NATURA: authoritative ZETA continuous human positions across 126 x 115 m terrain; HYDROS deterministic static A* and path admission; manual stride native; legacy profiles retain projected movement",
+    "equipment": "Physical inventory via nativePartShape, rigid 3D hand socket nearby; historical sprites at distance; flexible cloth pending",
+    "persistence": "Journal DOMINIUM v1/v2 exact sauf 4 ULP sur deux scores MATTER derives explicitement nommes ; IndexedDB local opt-out, export JSON portable",
+    "vendor": "Three.js 0.180.0, bundled minimal MIT modules and SHA-256 manifest",
+    "biology": "Native VITA and PHYSIOLOGIA; NATURA v2 consumes HYDROS physical stock receipts.",
+    "fauna": "ZETA native animals, HYDROS land/water/air position port and localized withdrawals; finite edible-tissue ledger, prototype hunting/scavenging; rigid GLB visuals through MORPHOS pose bridge.",
+    "humanVisual": "Historical original 0.0.5 skinned male and derived tunic variant near, distant atlas in auto mode; all 3D and previous MORPHOS primitive modes selectable; MORPHOS distance IK retained; no external humans",
+    "physiology": "Opt-in physiologia-v1 in new worlds, five additional normalized indices and native parental care ledger; historical profiles retained; physical environmental coupling pending",
+    "metabolism": "HYDROS finite environmental reservoirs in integer grams; heat budget in joules with fixed reference temperature; ZETA physiological indices normalized; opt-in new worlds only",
+    "biosphere": "Shared physical finite stocks; species subtotals; portable food outflows separated from ingestion; partial edible-tissue ledger, no closed biomass cycle.",
+    "resonance": "120 original catalog entries; nineteen partial executable presets; native schedules, subjective localized stimuli and recall from recorded actions; no false physical objects or forced actions",
+    "natura": "natura-v2: localized human and animal search, food carried ledger, natural shade sites and provisional shelter conductance; no artificial refill or respawn.",
+    "phantasia": "ZETA native private visual/auditory stimuli, anchored across active ticks; optional exploratory redirection through HYDROS; recall of recorded action, not new facts; MORPHOS pure visual descriptor and ARKHE optional subjective audio",
+    "kinesis": "ZETA native performed motor episodes, HYDROS conservative static clearance and reverse stride, MORPHOS procedural poses; four partial presets; no dynamic contact solver",
+    "confluentia": "Prepaid radial/sector fronts, swept linear native positions per tick, fictional static footprint transmission, signed HARMONIA schedules committed in one native batch per tick. No SI psychic energy, reflection or diffraction.",
+    "echo": "Bounded native memory, local testimony, competing predictive hypotheses, autonomous observation trials and peer comparison; no source truth or additional Psi spend. CAUSA: observed static landmark candidates and alternating spatial trials; no causal oracle. Persistent native investigation, later perceived landmarks and bounded abandonment. TRADITIO: witnessed performed routines, bounded voluntary trials and cultural lineage; no innate knowledge in ECHO births.",
+    "vitalis": "No chronological death in new worlds; audited normalized reserve flux, funded birth, terminal causes. Not a thermodynamic or anatomical model.",
+    "circulatio": "ANATOMIA: geometry from native humanoid rig and versioned historical animal GLB anchors; named conservative regional stocks, growth and action-sampled posture; passive transport, no organ physiology or pump. RHYTHMOS: attached regional oscillators, locally funded amplitude, active pressure proxy and resistance modulation; no closed vascular circuit. RESILIENTIA: bounded relaxation coupling and native observational action learning; no direct wave mapping."
+  },
+  "vendor": {
+    "three": "0.180.0"
+  },
+  "simulationProfiles": {
+    "legacy": "1.7.2",
+    "biology": "1.8.0",
+    "fauna": "1.8.1",
+    "physiology": "1.8.2",
+    "metabolism": "1.8.3",
+    "biosphere": "1.8.4",
+    "natura": "1.9.3",
+    "echo": "1.14.0",
+    "vitalis": "1.15.0",
+    "circulatio": "1.18.0"
+  },
+  "currentWorldProfile": {
+    "biology": "vita-v1",
+    "fauna": "fauna-v1",
+    "physiology": "physiologia-v1",
+    "metabolism": "metabolismos-v1",
+    "biosphere": "biosphera-v1",
+    "natura": "natura-v2",
+    "echo": "echo-v5",
+    "vitalis": "vitalis-v1",
+    "circulatio": "circulatio-v4"
+  }
+}

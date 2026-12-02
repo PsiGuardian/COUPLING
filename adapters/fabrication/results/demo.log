@@ -1,0 +1,9 @@
+{
+  runs: 6,
+  ticks: 384,
+  attempts: 360,
+  committed: 94,
+  refused: 266,
+  spentUJ: '3752300',
+  restored: 6
+}

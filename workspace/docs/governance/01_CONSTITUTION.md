@@ -1,0 +1,17 @@
+# Constitution du projet
+## Invariants impératifs
+R6-01 Autonomie : aucune attaque déclenchée par le joueur ou un calendrier, aucune vague ni changement de camp global forcé. Une décision hostile doit avoir une provenance dans les intentions autonomes des agents et des groupes.
+R6-02 Information locale : les agents n'accèdent qu'aux perceptions, témoignages, souvenirs et résultats accessibles. La vérité du monde et la causalité exacte ne sont pas injectées dans leur mémoire. Les hypothèses peuvent être erronées.
+R6-03 Liberté : ignorance, étude, protection, négociation, évitement, résistance et hostilité sont des résultats possibles, non des étapes obligatoires.
+R6-04 Une autorité par domaine : ZETA cognition humaine, HYDROS réalité physique, MORPHOS forme et représentation, ARKHÉ gameplay et ondes. L'orchestrateur coordonne sans réimplémenter.
+R6-05 Indépendance : ZETA, HYDROS et MORPHOS autonomes, testables et distribuables séparément. Pas de moteur inclus dans un autre, pas d'import direct de fichiers internes d'un autre moteur dans un noyau, pas de dépendance circulaire. HYDROS 1.0.0 unique implémentation physique active ; le port legacy nécessaire à ZETA est injecté depuis le couplage, jamais copié.
+R6-06 Matière : aucune création de stock implicite, aucune fabrication présumée à partir d'une image ; aucune liste fermée de recettes ou matériaux pour le système ouvert. Les limites legacy doivent être déclarées, puis levées par contrat.
+R6-07 Graphisme : R6.4 : humains stylisés générés en 3D procédurale par MORPHOS à proximité, sprites animés/directionnels comme LOD distant ; gardien en sprite ; animaux GLB autorisés ; monde et Arche en 3D. Aucun GLB humain, MakeHuman ou master réaliste dans le runtime. Le rendu ne crée ni population ni matière. La spéciation et les variations anatomiques héritables restent à développer.
+R6-08 Possession : observer n'est pas posséder ; tout contrôle dépend de la liaison fictive et des capacités corporelles. Aucun accès automatique à une connaissance privée ou une action impossible. La possession ne donne jamais au joueur une commande de lancement d'assaut collectif.
+R6-09 Déterminisme : décisions, événements, commandes, RNG, versions des contrats et ressources doivent être rejouables ; rendu et lectures d'observation n'affectent pas la trajectoire.
+R6-10 Continuité : tests, sauvegardes, langues, licences et historique. Pas de suppression de données utilisateur ou de correction silencieuse d'un checkpoint invalide.
+
+L'Arche ne produit pas de dégâts directs : les actions physiques passent par des agents et HYDROS. Aucun phénomène culturel n'est garanti. Les six familles d'ondes sont des règles de jeu fictives, non un modèle de psychologie humaine.
+
+## W15-C.1-A — VITALIS (candidat partiel)
+ZETA 1.15.0, HYDROS 1.0.10, COUPLING 0.2.26, ARKHÉ 0.0.35 ; MORPHOS 1.1.4 inchangé. Axe VITA AETERNA approuvé : voir `docs/governance/14_VITA_AETERNA.md`. Nouveau profil `vitalis-v1` sans échéance d'âge humaine ou animale, réserves normalisées auditées par le port HYDROS, crédit de naissance compensé et registre des causes terminales. Aucun quota d'immortels, aucune immortalité physiologique démontrée. Anciens profils non convertis ; nouvelle partie pour VITALIS. Prochain lot CIRCULATIO. Les 226 obligations historiques restent au registre. Voir `docs/architecture/W15-C.1-A-VITALIS.md`, `Coupling/contracts/vitalis-v1.md`, `docs/reports/W15-C.1-A/VALIDATION.md`.

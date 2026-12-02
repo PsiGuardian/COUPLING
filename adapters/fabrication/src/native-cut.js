@@ -1,0 +1,28 @@
+// External host only: no inventory, no authorisation inferred from a sprite.
+import {applyForm,compileShape,transform,MaterialRegistry,canonical,fields,id,integer,jsonData,rasterSprite} from '../../../../MORPHOS/src/index.js';
+const check=(v,m)=>{if(!v)throw Error('W5: '+m);};
+const equal=(a,b)=>canonical(a)===canonical(b);
+const copy=structuredClone;
+function part(item){check(item?.kind==='piece'&&item.parts?.length===1&&item.parts[0].shape?.kind==='cuboid','native cuboid piece required');return item.parts[0];}
+// Pins visual descriptors. Physical density and work are never stored here.
+export class NativeCutBridge{
+ #client;#registry;#refs;#session;#queue=Promise.resolve();
+ constructor(client,registry,session='inventory'){check(typeof client?.read==='function'&&typeof client?.transact==='function','HYDROS client required');id(session);this.#session=session;this.#client=client;this.#registry=new MaterialRegistry();this.#refs=new Map();for(const m of registry.snapshot()){this.#registry.register(m);if(m.physicalRef){const k=canonical(m.physicalRef);check(!this.#refs.has(k),'ambiguous visual mapping');this.#refs.set(k,{id:m.id,revision:m.revision});}}}
+ #serial(fn){const p=this.#queue.then(fn);this.#queue=p.catch(()=>{});return p;}
+ #material(p){const ref=this.#refs.get(canonical(p.ref));check(ref,'no pinned visual mapping for physical material');return copy(ref);}
+ design(item){const p=part(item),m=this.#material(p);id(item.id);const design={schemaVersion:1,designId:item.id,revision:1,status:'candidate',rootNodeId:'block',nodes:[{id:'block',kind:'box',sizeM:p.shape.sizeMm.map(x=>x/1000),transform:transform(),materialRef:m}],joints:[],sockets:[]};compileShape(design,this.#registry);return design;}
+ #command(p){jsonData(p);fields(p,['operationId','actor','inputId','outputIds','axis','atMm','kerfMm','kind']);check(p.kind==='cut'&&p.kerfMm===0,'HYDROS 1.0 native adapter supports only zero-kerf cut');for(const k of ['operationId','actor','inputId'])id(p[k]);check(Array.isArray(p.outputIds)&&p.outputIds.length===2&&new Set(p.outputIds).size===2,'two output ids');p.outputIds.forEach(id);integer(p.axis,0,2,'axis');integer(p.atMm,1,100000,'atMm');return {operationId:p.operationId,actor:p.actor,kind:'cut',inputIds:[p.inputId],outputIds:p.outputIds.slice(),axis:p.axis,atMm:p.atMm};}
+ #plan(c,item){check(item.id===c.inputIds[0]&&item.owner===c.actor,'source ownership mismatch');const p=part(item),L=p.shape.sizeMm[c.axis];check(c.atMm<L,'cut outside block');const before=this.design(item),r=applyForm(before,{kind:'cut',nodeId:'block',axis:['x','y','z'][c.axis],atM:(c.atMm-L/2)/1000,kerfM:0},this.#registry);check(r.balance.removedWorldM3===0,'nonzero kerf');const dims=[c.atMm,L-c.atMm].map(l=>p.shape.sizeMm.map((x,j)=>j===c.axis?l:x));const nodes=r.design.nodes.filter(n=>n.kind==='box');check(nodes.length===2&&nodes.every((n,i)=>n.sizeM.every((x,j)=>Math.abs(x*1000-dims[i][j])<1e-8)),'FORM/native dimension mismatch');return {candidate:r.design,balance:r.balance,expectedDims:dims};}
+ #verify(c,item,plan,outputs){check(outputs?.length===2,'output count');let mass=0n;const source=part(item);for(let i=0;i<2;i++){const o=outputs[i],p=part(o);check(o.id===c.outputIds[i]&&o.owner===c.actor&&equal(p.ref,source.ref)&&p.waste===source.waste&&equal(p.shape.sizeMm,plan.expectedDims[i]),'receipt geometry or identity mismatch');check(Number.isSafeInteger(p.massG)&&p.massG>0&&BigInt(p.massG)*BigInt(source.shape.sizeMm[c.axis])===BigInt(source.massG)*BigInt(p.shape.sizeMm[c.axis]),'mass fraction mismatch');mass+=BigInt(p.massG);}check(mass===BigInt(source.massG),'mass imbalance');}
+ #operations(c){return [{kind:'call',session:this.#session,command:'commit',args:{command:c}}];}
+ preview(proposal){const input=copy(proposal);return this.#serial(async()=>{const c=this.#command(input),item=await this.#client.read(this.#session,'get',{itemId:c.inputIds[0]}),plan=this.#plan(c,item),evaluation=await this.#client.read(this.#session,'preview',{command:c});check(evaluation.inventoryCommitted===false,'preview must not commit');this.#verify(c,item,plan,evaluation.outputs);return {...plan,evaluation};});}
+ commit(proposal){const input=copy(proposal);return this.#serial(async()=>{const c=this.#command(input),txId='cut:'+c.operationId;let tx=await this.#client.receipt(txId);let item,plan;
+  if(tx){ // Retry through the original exact command, including after the input was consumed.
+   tx=await this.#client.transact(txId,this.#operations(c));item=tx.results[0].inputs[0];plan=this.#plan(c,item);
+  }else{item=await this.#client.read(this.#session,'get',{itemId:c.inputIds[0]});plan=this.#plan(c,item);const preview=await this.#client.read(this.#session,'preview',{command:c});check(preview.inventoryCommitted===false,'operation already committed elsewhere');this.#verify(c,item,plan,preview.outputs);tx=await this.#client.transact(txId,this.#operations(c));}
+  const receipt=tx.results[0];check(receipt.status==='committed'&&receipt.operationId===c.operationId&&receipt.kind==='cut'&&equal(receipt.inputs,[item]),'unexpected native receipt');this.#verify(c,item,plan,receipt.outputs);
+  return {transactionId:tx.transactionId,receipt,retiredIds:[item.id],candidate:plan.candidate,outputs:receipt.outputs.map(o=>({item:o,design:this.design(o),inventoryCommitted:true,physicalModel:receipt.physicalModel}))};});}
+ async inventory(owner){return this.#client.read(this.#session,'list',owner===undefined?{}:{owner});}
+ report(){return this.#client.read(this.#session,'report');}
+ sprite(item,view={azimuth:45,elevation:35,resolution:128}){return rasterSprite(compileShape(this.design(item),this.#registry),view);}
+}

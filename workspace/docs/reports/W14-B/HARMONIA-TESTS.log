@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: four components can combine independent channels, cost covers silent phases, order stable
+ok 1 - four components can combine independent channels, cost covers silent phases, order stable
+  ---
+  duration_ms: 25.748122
+  type: 'test'
+  ...
+# Subtest: independent emissions coexist, delay and cancellation replay through DOMINIUM
+ok 2 - independent emissions coexist, delay and cancellation replay through DOMINIUM
+  ---
+  duration_ms: 202.108419
+  type: 'test'
+  ...
+# Subtest: arbitration with Ω link, scheduled future slots, and shared budget is explicit
+ok 3 - arbitration with Ω link, scheduled future slots, and shared budget is explicit
+  ---
+  duration_ms: 27.877603
+  type: 'test'
+  ...
+# Subtest: invalid schedules and falsified active phase are rejected without spending
+ok 4 - invalid schedules and falsified active phase are rejected without spending
+  ---
+  duration_ms: 41.264937
+  type: 'test'
+  ...
+# Subtest: real worker protocol accepts one native batch for simultaneous scheduled actions
+ok 5 - real worker protocol accepts one native batch for simultaneous scheduled actions
+  ---
+  duration_ms: 145.207415
+  type: 'test'
+  ...
+# Subtest: native multichannel bias alters actual decision scores independently and respects impossible choices
+ok 6 - native multichannel bias alters actual decision scores independently and respects impossible choices
+  ---
+  duration_ms: 8.780376
+  type: 'test'
+  ...
+# Subtest: integer composition independent of order with signed cancellation before clamping
+ok 7 - integer composition independent of order with signed cancellation before clamping
+  ---
+  duration_ms: 0.624095
+  type: 'test'
+  ...
+# Subtest: delay, pulse and alternation follow simulated tick, not wall time
+ok 8 - delay, pulse and alternation follow simulated tick, not wall time
+  ---
+  duration_ms: 6.928161
+  type: 'test'
+  ...
+# Subtest: atomic invalid batch, slots, exclusive legacy channel, no reproduction
+ok 9 - atomic invalid batch, slots, exclusive legacy channel, no reproduction
+  ---
+  duration_ms: 5.071004
+  type: 'test'
+  ...
+# Subtest: cancellation removes only one slot, restore validates exact ledger, continuation equal
+ok 10 - cancellation removes only one slot, restore validates exact ledger, continuation equal
+  ---
+  duration_ms: 9.344769
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 591.368299

@@ -1,0 +1,7 @@
+# Motor port v1 (additif au Game Bridge v1)
+
+ZETA 1.7.2 annonce `motorPort: 1`. Une requête `motorStep` porte l'identité vivante, l'action autorisée, la cellule cible éventuelle et le pair éventuel. Le moteur valide les préconditions et exécute un tick normal, seule l'intention de la cible étant remplacée. Les autres agents gardent leur décision. Les actions prises en charge sont explore, rest, forage, experiment, communicate et cooperate. La reproduction n'est pas une commande du joueur. Les destinations doivent être adjacentes, les partenaires vivants et locaux ; toute influence concurrente est refusée.
+
+COUPLING est la frontière de confiance de l'hôte local : liaison Ω active, progression minimale, absence d'intention en attente, énergie suffisante. Le déplacement requiert l'admission HYDROS du trajet déclaré avant exécution. Le SDK autonome n'authentifie pas un joueur distant : un futur serveur devra contrôler la possession et valider les commandes. Pas d'accès aux états privés. Une commande réussie et ses effets sont journalisés et rejouables. Un refus anticipé ne consomme ni tick ni énergie.
+
+DOMINIUM v1 ajoute un journal de commandes et un témoin natif HYDROS au format PSYCHÉ. L'import W11/W12 initialise une réserve vide ; pas de création rétroactive. Les transferts utilisent des transactions physiques stagées, puis une dépense Ω, et publication sérialisée. La version native v2 des laboratoires garde son ancien témoin de version pour la compatibilité des chaînes historiques ; elle n'est pas un format DOMINIUM.

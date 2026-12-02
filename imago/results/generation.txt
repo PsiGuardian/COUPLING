@@ -1,0 +1,17 @@
+idle
+walk
+chicken
+laugh
+watch
+concern
+gait
+attack
+talk
+gatherWood
+build
+forage
+fish
+rest
+down
+deliverWood
+{'schemaVersion': 1, 'format': 'original RGBA8, paired RGBA8, int16le depth per frame, frame-major direction-minor', 'depthUnitsPerM': 10000, 'noDepth': -32768, 'frameSize': 128, 'directions': 8, 'views': 1920, 'identicalViews': 1920, 'silhouetteDifferencePixels': 0, 'sourceTriangles': 16444, 'seconds': 8.402808548000394}

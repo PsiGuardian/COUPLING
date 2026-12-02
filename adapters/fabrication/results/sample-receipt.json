@@ -1,0 +1,321 @@
+{
+  "transactionId": "cut:sample",
+  "receipt": {
+    "operationId": "sample",
+    "sequence": 1,
+    "kind": "cut",
+    "actor": "agent:1",
+    "inputs": [
+      {
+        "id": "stock:1",
+        "owner": "agent:1",
+        "kind": "piece",
+        "parts": [
+          {
+            "ref": {
+              "id": "lab-solid",
+              "revision": 1
+            },
+            "massG": 1000,
+            "shape": {
+              "kind": "cuboid",
+              "sizeMm": [
+                100,
+                100,
+                100
+              ]
+            },
+            "waste": false
+          }
+        ]
+      }
+    ],
+    "outputs": [
+      {
+        "id": "fragment-a",
+        "owner": "agent:1",
+        "kind": "piece",
+        "parts": [
+          {
+            "ref": {
+              "id": "lab-solid",
+              "revision": 1
+            },
+            "massG": 600,
+            "shape": {
+              "kind": "cuboid",
+              "sizeMm": [
+                60,
+                100,
+                100
+              ]
+            },
+            "waste": false
+          }
+        ]
+      },
+      {
+        "id": "fragment-b",
+        "owner": "agent:1",
+        "kind": "piece",
+        "parts": [
+          {
+            "ref": {
+              "id": "lab-solid",
+              "revision": 1
+            },
+            "massG": 400,
+            "shape": {
+              "kind": "cuboid",
+              "sizeMm": [
+                40,
+                100,
+                100
+              ]
+            },
+            "waste": false
+          }
+        ]
+      }
+    ],
+    "energyCostUJ": 50000,
+    "status": "committed",
+    "physicalModel": "ideal zero-kerf cuboid partition"
+  },
+  "retiredIds": [
+    "stock:1"
+  ],
+  "candidate": {
+    "designId": "stock:1",
+    "joints": [],
+    "nodes": [
+      {
+        "id": "block",
+        "kind": "group",
+        "materialRef": {
+          "id": "visual-lab-solid",
+          "revision": 1
+        },
+        "transform": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "block:negative",
+        "kind": "box",
+        "parentId": "block",
+        "sizeM": [
+          0.060000000000000005,
+          0.1,
+          0.1
+        ],
+        "transform": {
+          "position": [
+            -0.02,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "id": "block:positive",
+        "kind": "box",
+        "parentId": "block",
+        "sizeM": [
+          0.04,
+          0.1,
+          0.1
+        ],
+        "transform": {
+          "position": [
+            0.030000000000000002,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      }
+    ],
+    "revision": 2,
+    "rootNodeId": "block",
+    "schemaVersion": 1,
+    "sockets": [],
+    "status": "candidate"
+  },
+  "outputs": [
+    {
+      "item": {
+        "id": "fragment-a",
+        "owner": "agent:1",
+        "kind": "piece",
+        "parts": [
+          {
+            "ref": {
+              "id": "lab-solid",
+              "revision": 1
+            },
+            "massG": 600,
+            "shape": {
+              "kind": "cuboid",
+              "sizeMm": [
+                60,
+                100,
+                100
+              ]
+            },
+            "waste": false
+          }
+        ]
+      },
+      "design": {
+        "schemaVersion": 1,
+        "designId": "fragment-a",
+        "revision": 1,
+        "status": "candidate",
+        "rootNodeId": "block",
+        "nodes": [
+          {
+            "id": "block",
+            "kind": "box",
+            "sizeM": [
+              0.06,
+              0.1,
+              0.1
+            ],
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "materialRef": {
+              "id": "visual-lab-solid",
+              "revision": 1
+            }
+          }
+        ],
+        "joints": [],
+        "sockets": []
+      },
+      "inventoryCommitted": true,
+      "physicalModel": "ideal zero-kerf cuboid partition"
+    },
+    {
+      "item": {
+        "id": "fragment-b",
+        "owner": "agent:1",
+        "kind": "piece",
+        "parts": [
+          {
+            "ref": {
+              "id": "lab-solid",
+              "revision": 1
+            },
+            "massG": 400,
+            "shape": {
+              "kind": "cuboid",
+              "sizeMm": [
+                40,
+                100,
+                100
+              ]
+            },
+            "waste": false
+          }
+        ]
+      },
+      "design": {
+        "schemaVersion": 1,
+        "designId": "fragment-b",
+        "revision": 1,
+        "status": "candidate",
+        "rootNodeId": "block",
+        "nodes": [
+          {
+            "id": "block",
+            "kind": "box",
+            "sizeM": [
+              0.04,
+              0.1,
+              0.1
+            ],
+            "transform": {
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "rotation": [
+                0,
+                0,
+                0,
+                1
+              ],
+              "scale": [
+                1,
+                1,
+                1
+              ]
+            },
+            "materialRef": {
+              "id": "visual-lab-solid",
+              "revision": 1
+            }
+          }
+        ],
+        "joints": [],
+        "sockets": []
+      },
+      "inventoryCommitted": true,
+      "physicalModel": "ideal zero-kerf cuboid partition"
+    }
+  ]
+}

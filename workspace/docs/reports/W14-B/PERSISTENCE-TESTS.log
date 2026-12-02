@@ -1,0 +1,25 @@
+(node:19010) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ restart deterministic and idempotent (512.274838ms)
+✔ failure recovery after-intent (81.184265ms)
+✔ failure recovery after-apply (64.108647ms)
+✔ failure recovery before-commit (52.072822ms)
+✔ failure recovery after-commit (48.011588ms)
+✔ portable export import and tampering (109.341186ms)
+✔ journal tampering detected (27.461739ms)
+✔ two handles stale revisions and duplicate requests (59.061958ms)
+✔ invalid commands leave no pending intent (16.561583ms)
+✔ W8 legacy checkpoint exact migration (5594.251191ms)
+✔ equipment and camera survive restart (150.02637ms)
+✔ SIGKILL recovery after-intent (203.141678ms)
+✔ SIGKILL recovery before-commit (235.161536ms)
+✔ SIGKILL recovery after-commit (233.906134ms)
+✔ real W10 portable v1 migration verifies full legacy hash chain and publishes v2 (119.898256ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7761.751607

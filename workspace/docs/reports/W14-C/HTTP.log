@@ -1,0 +1,13 @@
+8480 {"workspace": "ARKHE-Workspace-W14-C-SPECTRUM", "releases": {"ARKHE": "0.0.23", "ZETA": "1.9.1", "HYDROS": "1.0.3", "MORPHOS": "1.1.0", "COUPLING": "0.2.14", "THREE": "0.180.0"}, "profile": "game"}
+8481 {"workspace": "ARKHE-Workspace-W14-C-SPECTRUM", "releases": {"ARKHE": "0.0.23", "ZETA": "1.9.1", "HYDROS": "1.0.3", "MORPHOS": "1.1.0", "COUPLING": "0.2.14", "THREE": "0.180.0"}, "profile": "zeta"}
+8482 {"workspace": "ARKHE-Workspace-W14-C-SPECTRUM", "releases": {"ARKHE": "0.0.23", "ZETA": "1.9.1", "HYDROS": "1.0.3", "MORPHOS": "1.1.0", "COUPLING": "0.2.14", "THREE": "0.180.0"}, "profile": "projection"}
+8483 {"workspace": "ARKHE-Workspace-W14-C-SPECTRUM", "releases": {"ARKHE": "0.0.23", "ZETA": "1.9.1", "HYDROS": "1.0.3", "MORPHOS": "1.1.0", "COUPLING": "0.2.14", "THREE": "0.180.0"}, "profile": "hydros"}
+8484 {"workspace": "ARKHE-Workspace-W14-C-SPECTRUM", "releases": {"ARKHE": "0.0.23", "ZETA": "1.9.1", "HYDROS": "1.0.3", "MORPHOS": "1.1.0", "COUPLING": "0.2.14", "THREE": "0.180.0"}, "profile": "morphos"}
+/game/index.html 200 11767
+/game/js/main.js 200 26658
+/game/locales/fr.json 200 9772
+/game/locales/en.json 200 9105
+/ZETA/src/spectrum.js 200 1115
+/Coupling/src/resonance.js 200 7853
+/game/assets/models/HUM-005.glb 200 1251708
+/game/assets/models/HUM-006.glb 200 1089320

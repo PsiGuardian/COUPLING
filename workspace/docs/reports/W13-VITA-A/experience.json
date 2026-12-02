@@ -1,0 +1,75 @@
+{
+  "profile": "vita-v1",
+  "seed": 27,
+  "initialSex": {
+    "female": 12,
+    "male": 12
+  },
+  "rows": [
+    {
+      "tick": 0,
+      "population": 24,
+      "births": 0,
+      "deaths": 0,
+      "conceptions": 0,
+      "gestations": 0,
+      "losses": 0,
+      "capacity": 0
+    },
+    {
+      "tick": 25,
+      "population": 33,
+      "births": 9,
+      "deaths": 0,
+      "conceptions": 11,
+      "gestations": 2,
+      "losses": 0,
+      "capacity": 0
+    },
+    {
+      "tick": 50,
+      "population": 42,
+      "births": 18,
+      "deaths": 0,
+      "conceptions": 21,
+      "gestations": 3,
+      "losses": 0,
+      "capacity": 0
+    },
+    {
+      "tick": 100,
+      "population": 36,
+      "births": 21,
+      "deaths": 9,
+      "conceptions": 21,
+      "gestations": 0,
+      "losses": 0,
+      "capacity": 0
+    },
+    {
+      "tick": 200,
+      "population": 17,
+      "births": 25,
+      "deaths": 32,
+      "conceptions": 26,
+      "gestations": 1,
+      "losses": 0,
+      "capacity": 0
+    },
+    {
+      "tick": 300,
+      "population": 21,
+      "births": 37,
+      "deaths": 40,
+      "conceptions": 42,
+      "gestations": 5,
+      "losses": 0,
+      "capacity": 0
+    }
+  ],
+  "continuation": {
+    "from": 300,
+    "to": 308,
+    "exact": true
+  }
+}

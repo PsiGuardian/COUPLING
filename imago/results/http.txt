@@ -1,0 +1,10 @@
+W7 historical IMAGO: http://127.0.0.1:8085/
+/ 200
+/Imago/lab/main.js 200
+/Imago/assets/manifest.json 200
+/Imago/assets/idle-0.bin.gz 200
+/Anatomy/src/rig.js 200
+/MORPHOS-engine/src/index.js 200
+/ARKHE/web/js/scene/human-lod.js 200
+/ARKHE/tools/create-human.py 404
+/ARKHE/web/assets/models/ARK-001.glb 404

@@ -1,0 +1,5 @@
+historic 23 23 24 845
+historic 38 38 24 410
+historic 45 45 24 1
+coupled {"tick":300,"population":25,"births":39,"deaths":38,"care":155,"fauna":9}
+coupled continuation true

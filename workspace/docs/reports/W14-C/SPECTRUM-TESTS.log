@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: all eight new partial presets emit the intended native channel, cost and expiry
+ok 1 - all eight new partial presets emit the intended native channel, cost and expiry
+  ---
+  duration_ms: 107.833065
+  type: 'test'
+  ...
+# Subtest: common group bias covers each target; dissociation cancels cooperation only
+ok 2 - common group bias covers each target; dissociation cancels cooperation only
+  ---
+  duration_ms: 12.406819
+  type: 'test'
+  ...
+# Subtest: native resultant is different from raw slots, replay with cancellation and inventory preserved
+ok 3 - native resultant is different from raw slots, replay with cancellation and inventory preserved
+  ---
+  duration_ms: 141.118488
+  type: 'test'
+  ...
+# Subtest: unknown effects, direct reproduction, alternating unipolar and legacy v1 refuse before debit
+ok 4 - unknown effects, direct reproduction, alternating unipolar and legacy v1 refuse before debit
+  ---
+  duration_ms: 20.040036
+  type: 'test'
+  ...
+# Subtest: real worker protocol executes and expires spectral schedules
+ok 5 - real worker protocol executes and expires spectral schedules
+  ---
+  duration_ms: 142.677406
+  type: 'test'
+  ...
+# Subtest: temporary knowledge access changes native recall without deleting stored facts
+ok 6 - temporary knowledge access changes native recall without deleting stored facts
+  ---
+  duration_ms: 10.269669
+  type: 'test'
+  ...
+# Subtest: deterministic priority noise actually changes scores; reproduction never directly biased
+ok 7 - deterministic priority noise actually changes scores; reproduction never directly biased
+  ---
+  duration_ms: 2.869761
+  type: 'test'
+  ...
+# Subtest: subjective peer choice changes distribution only within supplied peers and preserves ties
+ok 8 - subjective peer choice changes distribution only within supplied peers and preserves ties
+  ---
+  duration_ms: 0.386608
+  type: 'test'
+  ...
+# Subtest: neutrality composes deterministically across scheduled channels and expires
+ok 9 - neutrality composes deterministically across scheduled channels and expires
+  ---
+  duration_ms: 0.513797
+  type: 'test'
+  ...
+# Subtest: native batch rejects invalid polarity, alternating unipolar channels and unknown channels atomically
+ok 10 - native batch rejects invalid polarity, alternating unipolar channels and unknown channels atomically
+  ---
+  duration_ms: 6.524619
+  type: 'test'
+  ...
+# Subtest: spectral native ledger and resultant survive checkpoint and expiration
+ok 11 - spectral native ledger and resultant survive checkpoint and expiration
+  ---
+  duration_ms: 8.783021
+  type: 'test'
+  ...
+# Subtest: veiling material cues cannot create or remove physical resources or invent token zero
+ok 12 - veiling material cues cannot create or remove physical resources or invent token zero
+  ---
+  duration_ms: 1.767717
+  type: 'test'
+  ...
+# Subtest: native peer selection changes the actual communication partner under a fixed seed
+ok 13 - native peer selection changes the actual communication partner under a fixed seed
+  ---
+  duration_ms: 0.767234
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 554.75224

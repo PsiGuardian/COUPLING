@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+ok 1 - CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+  ---
+  duration_ms: 6.900184
+  type: 'test'
+  ...
+# Subtest: ECHO is active in new worlds, a front leaves a private memory after expiry without further debits, and the complete session replays
+ok 2 - ECHO is active in new worlds, a front leaves a private memory after expiry without further debits, and the complete session replays
+  ---
+  duration_ms: 749.376365
+  type: 'test'
+  ...
+# Subtest: physical static landmark observations are local, bounded, deterministic and anonymous
+ok 3 - physical static landmark observations are local, bounded, deterministic and anonymous
+  ---
+  duration_ms: 3.867758
+  type: 'test'
+  ...
+# Subtest: CAUSA records only observed landmarks, no source metadata, no port means no candidates
+ok 4 - CAUSA records only observed landmarks, no source metadata, no port means no candidates
+  ---
+  duration_ms: 1.646435
+  type: 'test'
+  ...
+# Subtest: CAUSA compares alternating physically reached sites, not arrivals or wrong locations
+ok 5 - CAUSA compares alternating physically reached sites, not arrivals or wrong locations
+  ---
+  duration_ms: 0.790072
+  type: 'test'
+  ...
+# Subtest: CAUSA proposes native navigation only after an eligible autonomous decision, preserves survival
+ok 6 - CAUSA proposes native navigation only after an eligible autonomous decision, preserves survival
+  ---
+  duration_ms: 0.335056
+  type: 'test'
+  ...
+# Subtest: CAUSA testimony cannot import a personal spatial experiment
+ok 7 - CAUSA testimony cannot import a personal spatial experiment
+  ---
+  duration_ms: 1.33186
+  type: 'test'
+  ...
+# Subtest: CAUSA refuses malformed counts and trial position
+ok 8 - CAUSA refuses malformed counts and trial position
+  ---
+  duration_ms: 0.507776
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 911.843906

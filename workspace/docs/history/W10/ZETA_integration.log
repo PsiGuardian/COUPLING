@@ -1,0 +1,5 @@
+
+> zeta-evolution-framework@1.0.0 integration
+> node examples/integration-demo.js
+
+{"tick":32,"created":0,"updated":24,"removed":0,"journal":7,"verified":true}

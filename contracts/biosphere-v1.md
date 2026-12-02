@@ -1,0 +1,7 @@
+# BIOSPHERA — port v1
+
+Le port HYDROS `biosphere` injecté dans ZETA expose `version:1`, `initialize(field)`, `assert(field)`, `take(field,id,speciesId,kind,requestedG)`. `field` est le registre `metabolism` unique. `initialize` ajoute des sous-totaux par espèce et cellule, pas un stock. `take` renvoie une masse entière positive ou nulle, bornée par la réserve disponible et la demande ; elle débite exactement le même stock que le port `metabolism` des humains. Un débit d'eau animal est compté comme boisson. La projection des ressources des cellules ZETA est synchronisée après chaque débit.
+
+L'état FAUNA v2 ne contient plus `patches`. Les positions écologiques animales sur 5×5 sont projetées vers les cellules humaines ; les poissons utilisent la colonne 0. ZETA conserve la décision, les identités, le cycle biologique et la généalogie. L'ordre actuel des échanges est humain puis animal (séquentiel, déterministe, non équitable par construction). Un sous-total animal ne peut excéder le débit total de sa ressource. Les compteurs de masse vérifient `initialG = availableG + sourceG + spentG`.
+
+Ce contrat n'est ni un bilan de masse des organismes, ni un modèle de concentration de gaz, de réseau trophique ou de thermorégulation animale. Le poisson consomme une réserve d'oxygène commune comme approximation ; la chasse historique n'est pas une transaction de masse de proie. Le profil ancien conserve ses stocks indépendants uniquement pour les expériences historiques.

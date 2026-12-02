@@ -1,0 +1,17 @@
+Three.js 0.180.0 : dépendance locale vérifiée
+projection: http://127.0.0.1:18792/
+MORPHOS lab http://127.0.0.1:18794
+hydros: http://127.0.0.1:18793/
+game: http://127.0.0.1:18790/
+zeta: http://127.0.0.1:18791/
+ARKHE      http://127.0.0.1:18790/
+ZETA       http://127.0.0.1:18791/
+COUPLING   http://127.0.0.1:18792/
+  fabrication  http://127.0.0.1:18792/labs/fabrication/index.html
+  anatomy      http://127.0.0.1:18792/labs/anatomy/index.html
+  imago        http://127.0.0.1:18792/labs/imago/index.html
+HYDROS     http://127.0.0.1:18793/
+MORPHOS    http://127.0.0.1:18794/
+Ctrl+C pour arrêter tous les serveurs.
+
+Arrêt des serveurs...

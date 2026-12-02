@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: VITALIS humans and animals remain eligible beyond old age ceilings
+ok 1 - VITALIS humans and animals remain eligible beyond old age ceilings
+  ---
+  duration_ms: 108.659525
+  type: 'test'
+  ...
+# Subtest: VITALIS removes exhausted human, identifies terminal cause and accounts every tick
+ok 2 - VITALIS removes exhausted human, identifies terminal cause and accounts every tick
+  ---
+  duration_ms: 44.915559
+  type: 'test'
+  ...
+# Subtest: VITALIS births have funded reserve, no age cap, and exact ledger survives replay
+ok 3 - VITALIS births have funded reserve, no age cap, and exact ledger survives replay
+  ---
+  duration_ms: 1116.823086
+  type: 'test'
+  ...
+# Subtest: VITALIS coupled game starts, steps, saves, and replays with the native audit
+ok 4 - VITALIS coupled game starts, steps, saves, and replays with the native audit
+  ---
+  duration_ms: 355.7466
+  type: 'test'
+  ...
+# Subtest: VITALIS exact ledger records independent debit categories and credit
+ok 5 - VITALIS exact ledger records independent debit categories and credit
+  ---
+  duration_ms: 1.697562
+  type: 'test'
+  ...
+# Subtest: VITALIS rejects unbalanced or mislabeled flux without mutation
+ok 6 - VITALIS rejects unbalanced or mislabeled flux without mutation
+  ---
+  duration_ms: 1.847879
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1812.840421

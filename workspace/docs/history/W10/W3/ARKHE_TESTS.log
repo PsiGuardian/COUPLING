@@ -1,0 +1,332 @@
+
+> arkhe-origine@0.0.6 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: inspect baseline humanoid
+ok 1 - inspect baseline humanoid
+  ---
+  duration_ms: 6.229769
+  type: 'test'
+  ...
+# Subtest: inspect baseline mammoth
+ok 2 - inspect baseline mammoth
+  ---
+  duration_ms: 2.117935
+  type: 'test'
+  ...
+# Subtest: reject malformed header
+ok 3 - reject malformed header
+  ---
+  duration_ms: 0.338269
+  type: 'test'
+  ...
+# Subtest: reject external asset references
+ok 4 - reject external asset references
+  ---
+  duration_ms: 0.49196
+  type: 'test'
+  ...
+# Subtest: triangle strips and fans
+ok 5 - triangle strips and fans
+  ---
+  duration_ms: 0.279811
+  type: 'test'
+  ...
+# Subtest: no prebuilt shelters; no construction without agents
+ok 6 - no prebuilt shelters; no construction without agents
+  ---
+  duration_ms: 17.036395
+  type: 'test'
+  ...
+# Subtest: default clan builds both shelters autonomously, consuming wood
+ok 7 - default clan builds both shelters autonomously, consuming wood
+  ---
+  duration_ms: 116.27551
+  type: 'test'
+  ...
+# Subtest: wood collection and delivery cannot create materials remotely or twice
+ok 8 - wood collection and delivery cannot create materials remotely or twice
+  ---
+  duration_ms: 0.565791
+  type: 'test'
+  ...
+# Subtest: conversation needs two autonomous participants and strengthens durable relation
+ok 9 - conversation needs two autonomous participants and strengthens durable relation
+  ---
+  duration_ms: 13.878594
+  type: 'test'
+  ...
+# Subtest: power or wave interrupts both participants without rewarding unfinished conversation
+ok 10 - power or wave interrupts both participants without rewarding unfinished conversation
+  ---
+  duration_ms: 0.821365
+  type: 'test'
+  ...
+# Subtest: herd reacts to a nearby human and recovers after departure
+ok 11 - herd reacts to a nearby human and recovers after departure
+  ---
+  duration_ms: 1.597353
+  type: 'test'
+  ...
+# Subtest: herd and community stay deterministic over several minutes
+ok 12 - herd and community stay deterministic over several minutes
+  ---
+  duration_ms: 159.56344
+  type: 'test'
+  ...
+# Subtest: community poses are distinct and finite
+ok 13 - community poses are distinct and finite
+  ---
+  duration_ms: 1.299875
+  type: 'test'
+  ...
+# Subtest: ecology moves autonomously, stays deterministic and has 17 animals
+ok 14 - ecology moves autonomously, stays deterministic and has 17 animals
+  ---
+  duration_ms: 224.930451
+  type: 'test'
+  ...
+# Subtest: fish remain in river and fishing bank is on dry ground
+ok 15 - fish remain in river and fishing bank is on dry ground
+  ---
+  duration_ms: 82.727375
+  type: 'test'
+  ...
+# Subtest: hungry human harvests finite food only at a site, reducing hunger
+ok 16 - hungry human harvests finite food only at a site, reducing hunger
+  ---
+  duration_ms: 0.45883
+  type: 'test'
+  ...
+# Subtest: fisher walks to shore and consumes fish rather than berries
+ok 17 - fisher walks to shore and consumes fish rather than berries
+  ---
+  duration_ms: 1.828891
+  type: 'test'
+  ...
+# Subtest: rest requires reaching camp and recovers fatigue
+ok 18 - rest requires reaching camp and recovers fatigue
+  ---
+  duration_ms: 14.869966
+  type: 'test'
+  ...
+# Subtest: depleted resource regenerates and never becomes negative
+ok 19 - depleted resource regenerates and never becomes negative
+  ---
+  duration_ms: 34.148494
+  type: 'test'
+  ...
+# Subtest: direct control and assault interrupt daily activity
+ok 20 - direct control and assault interrupt daily activity
+  ---
+  duration_ms: 0.844991
+  type: 'test'
+  ...
+# Subtest: rest travel remains upright, fishing and food gathering have an idle activity pose
+ok 21 - rest travel remains upright, fishing and food gathering have an idle activity pose
+  ---
+  duration_ms: 0.617789
+  type: 'test'
+  ...
+# Subtest: GLB original: header, JSON, buffers, materials, scene, no external references
+ok 22 - GLB original: header, JSON, buffers, materials, scene, no external references
+  ---
+  duration_ms: 9.13503
+  type: 'test'
+  ...
+# Subtest: valley deterministic, central ground level, river below shore
+ok 23 - valley deterministic, central ground level, river below shore
+  ---
+  duration_ms: 0.549888
+  type: 'test'
+  ...
+# Subtest: path around Ark has no penetration
+ok 24 - path around Ark has no penetration
+  ---
+  duration_ms: 14.605778
+  type: 'test'
+  ...
+# Subtest: assault agents stop outside physical Ark and can strike
+ok 25 - assault agents stop outside physical Ark and can strike
+  ---
+  duration_ms: 61.43944
+  type: 'test'
+  ...
+# Subtest: frontend local imports only; dynamic keys, accessible labels present
+ok 26 - frontend local imports only; dynamic keys, accessible labels present
+  ---
+  duration_ms: 6.050461
+  type: 'test'
+  ...
+# Subtest: original humanoid GLB has valid skeleton, bind transforms and no external dependencies
+ok 27 - original humanoid GLB has valid skeleton, bind transforms and no external dependencies
+  ---
+  duration_ms: 1.782761
+  type: 'test'
+  ...
+# Subtest: skin arrays match position counts, weights normalized, indices in range
+ok 28 - skin arrays match position counts, weights normalized, indices in range
+  ---
+  duration_ms: 18.368138
+  type: 'test'
+  ...
+# Subtest: all behavior poses are finite, deterministic and distinct
+ok 29 - all behavior poses are finite, deterministic and distinct
+  ---
+  duration_ms: 1.375018
+  type: 'test'
+  ...
+# Subtest: all new reaction labels exist in both locales
+ok 30 - all new reaction labels exist in both locales
+  ---
+  duration_ms: 0.458099
+  type: 'test'
+  ...
+# Subtest: continuous body uses blended weights and bounded vertex colors
+ok 31 - continuous body uses blended weights and bounded vertex colors
+  ---
+  duration_ms: 4.218085
+  type: 'test'
+  ...
+# Subtest: HUM texture maps embedded, UV counts correct and triangle budget reduced
+ok 32 - HUM texture maps embedded, UV counts correct and triangle budget reduced
+  ---
+  duration_ms: 2.523365
+  type: 'test'
+  ...
+# Subtest: ANI GLB articulated nodes, textured masked fur and body geometry budgets
+ok 33 - ANI GLB articulated nodes, textured masked fur and body geometry budgets
+  ---
+  duration_ms: 1.160987
+  type: 'test'
+  ...
+# Subtest: all 18 local WebP atlases present, header and dimensions match declared grid
+ok 34 - all 18 local WebP atlases present, header and dimensions match declared grid
+  ---
+  duration_ms: 7.499691
+  type: 'test'
+  ...
+# Subtest: atlas direction wraps across 360 degrees, uses relative heading and stable phase
+ok 35 - atlas direction wraps across 360 degrees, uses relative heading and stable phase
+  ---
+  duration_ms: 0.308584
+  type: 'test'
+  ...
+# Subtest: hysteresis, selection and unsupported actions always preserve detailed mesh
+ok 36 - hysteresis, selection and unsupported actions always preserve detailed mesh
+  ---
+  duration_ms: 0.243056
+  type: 'test'
+  ...
+# Subtest: motion tracking does not mutate logical state, same-tick repeat stable
+ok 37 - motion tracking does not mutate logical state, same-tick repeat stable
+  ---
+  duration_ms: 0.15331
+  type: 'test'
+  ...
+# Subtest: nearby hunter, not only chief, can provoke laughter without controlling witness
+ok 38 - nearby hunter, not only chief, can provoke laughter without controlling witness
+  ---
+  duration_ms: 2.306359
+  type: 'test'
+  ...
+# Subtest: release ends reactions and new control episode can be noticed
+ok 39 - release ends reactions and new control episode can be noticed
+  ---
+  duration_ms: 0.977851
+  type: 'test'
+  ...
+# Subtest: same incident is not replayed by observer after reaction expires
+ok 40 - same incident is not replayed by observer after reaction expires
+  ---
+  duration_ms: 4.650074
+  type: 'test'
+  ...
+# Subtest: direct control takes priority over autonomous reaction
+ok 41 - direct control takes priority over autonomous reaction
+  ---
+  duration_ms: 0.310016
+  type: 'test'
+  ...
+# Subtest: personality changes autonomous reaction
+ok 42 - personality changes autonomous reaction
+  ---
+  duration_ms: 0.383347
+  type: 'test'
+  ...
+# Subtest: death of observed target clears reaction
+ok 43 - death of observed target clears reaction
+  ---
+  duration_ms: 0.546332
+  type: 'test'
+  ...
+# Subtest: social memory remains bounded across repeated distinct episodes
+ok 44 - social memory remains bounded across repeated distinct episodes
+  ---
+  duration_ms: 2.643185
+  type: 'test'
+  ...
+# Subtest: seeded deterministic simulation
+ok 45 - seeded deterministic simulation
+  ---
+  duration_ms: 78.033901
+  type: 'test'
+  ...
+# Subtest: world moves without player
+ok 46 - world moves without player
+  ---
+  duration_ms: 2.701533
+  type: 'test'
+  ...
+# Subtest: target power, energy and expiry
+ok 47 - target power, energy and expiry
+  ---
+  duration_ms: 6.363701
+  type: 'test'
+  ...
+# Subtest: invalid target and power, insufficient energy
+ok 48 - invalid target and power, insufficient energy
+  ---
+  duration_ms: 0.178859
+  type: 'test'
+  ...
+# Subtest: release and distinct gait
+ok 49 - release and distinct gait
+  ---
+  duration_ms: 0.359431
+  type: 'test'
+  ...
+# Subtest: turncoat damages another agent
+ok 50 - turncoat damages another agent
+  ---
+  duration_ms: 0.205309
+  type: 'test'
+  ...
+# Subtest: assault damages ark, defeat state
+ok 51 - assault damages ark, defeat state
+  ---
+  duration_ms: 0.294764
+  type: 'test'
+  ...
+# Subtest: locales have identical keys
+ok 52 - locales have identical keys
+  ---
+  duration_ms: 0.366111
+  type: 'test'
+  ...
+# Subtest: chief behavior can trigger autonomous imitation
+ok 53 - chief behavior can trigger autonomous imitation
+  ---
+  duration_ms: 0.653503
+  type: 'test'
+  ...
+1..53
+# tests 53
+# suites 0
+# pass 53
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 596.482878

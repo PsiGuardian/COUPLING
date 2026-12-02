@@ -1,0 +1,14 @@
+9880 release.json OK {'ARKHE': '0.0.27', 'ZETA': '1.9.5', 'HYDROS': '1.0.6', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.18', 'THREE': '0.180.0'}
+9881 release.json OK {'ARKHE': '0.0.27', 'ZETA': '1.9.5', 'HYDROS': '1.0.6', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.18', 'THREE': '0.180.0'}
+9882 release.json OK {'ARKHE': '0.0.27', 'ZETA': '1.9.5', 'HYDROS': '1.0.6', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.18', 'THREE': '0.180.0'}
+9883 release.json OK {'ARKHE': '0.0.27', 'ZETA': '1.9.5', 'HYDROS': '1.0.6', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.18', 'THREE': '0.180.0'}
+9884 release.json OK {'ARKHE': '0.0.27', 'ZETA': '1.9.5', 'HYDROS': '1.0.6', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.18', 'THREE': '0.180.0'}
+/ZETA/src/kinesis.js HTTP 200 2041 bytes
+/HYDROS/kinesis.js HTTP 200 1406 bytes
+/MORPHOS/src/anatomy/morphogenesis.js HTTP 200 5150 bytes
+/Coupling/src/resonance.js HTTP 200 8664 bytes
+/game/js/scene/human-historical.js HTTP 200 4620 bytes
+/game/js/scene/oculus.js HTTP 200 14383 bytes
+/game/locales/fr.json HTTP 200 12117 bytes
+/game/locales/en.json HTTP 200 11249 bytes
+/game/assets/models/HUM-005.glb HTTP 200 1251708 bytes

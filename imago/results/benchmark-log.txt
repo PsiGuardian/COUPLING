@@ -1,0 +1,162 @@
+{
+  "node": "v22.16.0",
+  "scope": "sequential prepared panel, preloaded one walk depth atlas, 16 recurring views, no GPU/browser/FPS",
+  "runs": [
+    {
+      "n": 12,
+      "phase": "cold-sprite",
+      "totalMs": 54.42278400000001,
+      "p50Ms": 4.123252000000008,
+      "p95Ms": 9.641829999999999,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 12,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 12,
+          "bytes": 971726,
+          "maxBytes": 16777216,
+          "hits": 0,
+          "misses": 12,
+          "evictions": 0,
+          "renders": 12
+        }
+      }
+    },
+    {
+      "n": 12,
+      "phase": "warm-sprite",
+      "totalMs": 4.9447529999999915,
+      "p50Ms": 0.3976430000000164,
+      "p95Ms": 0.5973020000000133,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 24,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 12,
+          "bytes": 971726,
+          "maxBytes": 16777216,
+          "hits": 12,
+          "misses": 12,
+          "evictions": 0,
+          "renders": 12
+        }
+      }
+    },
+    {
+      "n": 100,
+      "phase": "cold-sprite",
+      "totalMs": 130.50697799999995,
+      "p50Ms": 0.543596999999977,
+      "p95Ms": 5.914641000000017,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 100,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 16,
+          "bytes": 1295630,
+          "maxBytes": 16777216,
+          "hits": 84,
+          "misses": 16,
+          "evictions": 0,
+          "renders": 16
+        }
+      }
+    },
+    {
+      "n": 100,
+      "phase": "warm-sprite",
+      "totalMs": 42.777093000000036,
+      "p50Ms": 0.40488600000003316,
+      "p95Ms": 0.6741780000000972,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 200,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 16,
+          "bytes": 1295630,
+          "maxBytes": 16777216,
+          "hits": 184,
+          "misses": 16,
+          "evictions": 0,
+          "renders": 16
+        }
+      }
+    },
+    {
+      "n": 500,
+      "phase": "cold-sprite",
+      "totalMs": 281.91486699999996,
+      "p50Ms": 0.3598250000000007,
+      "p95Ms": 1.3238500000001068,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 500,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 16,
+          "bytes": 1295630,
+          "maxBytes": 16777216,
+          "hits": 484,
+          "misses": 16,
+          "evictions": 0,
+          "renders": 16
+        }
+      }
+    },
+    {
+      "n": 500,
+      "phase": "warm-sprite",
+      "totalMs": 210.918994,
+      "p50Ms": 0.34304999999994834,
+      "p95Ms": 0.9036490000000867,
+      "stats": {
+        "frames": {
+          "bytes": 10485760,
+          "maxBytes": 33554432,
+          "entries": 1,
+          "pending": 0,
+          "hits": 1000,
+          "loads": 1
+        },
+        "sprites": {
+          "entries": 16,
+          "bytes": 1295630,
+          "maxBytes": 16777216,
+          "hits": 984,
+          "misses": 16,
+          "evictions": 0,
+          "renders": 16
+        }
+      }
+    }
+  ]
+}

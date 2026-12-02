@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+ok 1 - CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+  ---
+  duration_ms: 6.065815
+  type: 'test'
+  ...
+# Subtest: INQUISITIO resumes the same goal after survival interruption using real HYDROS movement
+ok 2 - INQUISITIO resumes the same goal after survival interruption using real HYDROS movement
+  ---
+  duration_ms: 2.939997
+  type: 'test'
+  ...
+# Subtest: INQUISITIO persists across survival and manual interruptions, including memory decay, then resumes same candidate
+ok 3 - INQUISITIO persists across survival and manual interruptions, including memory decay, then resumes same candidate
+  ---
+  duration_ms: 2.647786
+  type: 'test'
+  ...
+# Subtest: INQUISITIO new landmarks are acquired only after performed autonomous exploration, not retroactively
+ok 4 - INQUISITIO new landmarks are acquired only after performed autonomous exploration, not retroactively
+  ---
+  duration_ms: 0.406574
+  type: 'test'
+  ...
+# Subtest: INQUISITIO abandons blocked route after three executed no-progress attempts, not interrupted ticks
+ok 5 - INQUISITIO abandons blocked route after three executed no-progress attempts, not interrupted ticks
+  ---
+  duration_ms: 0.535588
+  type: 'test'
+  ...
+# Subtest: INQUISITIO counterexamples at both sites close an unproductive candidate without asserting cause
+ok 6 - INQUISITIO counterexamples at both sites close an unproductive candidate without asserting cause
+  ---
+  duration_ms: 0.811264
+  type: 'test'
+  ...
+# Subtest: INQUISITIO malformed persisted reference and future discovery rejected
+ok 7 - INQUISITIO malformed persisted reference and future discovery rejected
+  ---
+  duration_ms: 0.853819
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.114734

@@ -1,0 +1,27 @@
+release.json 19980 OK
+release.json 19981 OK
+release.json 19982 OK
+release.json 19983 OK
+release.json 19984 OK
+200 SHA256 OK /game/index.html
+200 SHA256 OK /game/js/main.js
+200 SHA256 OK /game/js/release.js
+200 SHA256 OK /Coupling/src/confluentia.js
+200 SHA256 OK /Coupling/src/psyche-session.js
+200 SHA256 OK /Coupling/adapters/hydros/front-geometry.js
+200 SHA256 OK /HYDROS/radial-front.js
+200 SHA256 OK /HYDROS/world-geometry.js
+200 SHA256 OK /ZETA/src/game-bridge.js
+200 SHA256 OK /MORPHOS/src/release.js
+404 private /AGENTS.md
+404 private /SHA256SUMS
+404 private /docs/governance/coverage-waves.json
+ARKHE-Workspace-W14-D.1-CONFLUENTIA · ARKHE 0.0.29 · ZETA 1.9.6 · HYDROS 1.0.8 · MORPHOS 1.1.4 · COUPLING 0.2.20 · THREE 0.180.0 · 453 fichiers runtime vérifiés
+Three.js 0.180.0 : dépendance locale vérifiée
+projection: http://127.0.0.1:19982/
+hydros: http://127.0.0.1:19983/
+zeta: http://127.0.0.1:19981/
+game: http://127.0.0.1:19980/
+morphos: http://127.0.0.1:19984/
+./lancer.sh: line 60: wait_for: No record of process 3143
+

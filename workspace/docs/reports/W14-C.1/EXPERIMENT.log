@@ -1,0 +1,8 @@
+sites 144 13 131
+tick 20 humans 24 fauna 23 births 0 deaths 0
+tick 40 humans 29 fauna 21 births 5 deaths 0
+tick 60 humans 20 fauna 21 births 5 deaths 9
+tick 80 humans 12 fauna 19 births 6 deaths 18
+tick 100 humans 7 fauna 20 births 6 deaths 23
+amounts {"foodG":37209,"drinkG":35138,"washG":11400} moves 730 examples {"food":{"agent":1,"trace":[{"tick":1,"activity":"seek-food","goal":"food:75","x":-26.001230235,"z":-7.24406763,"receipt":null},{"tick":2,"activity":"eat","goal":"food:75","x":-26.001230235,"z":-7.24406763,"receipt":{"tick":2,"site":"food:75","kind":"food","grams":190,"foodG":190,"drinkG":0,"washG":0}}]},"water":{"agent":7,"trace":[{"tick":1,"activity":"seek-water","goal":"water:8:1","x":-21.618362271,"z":11.404706441,"receipt":null},{"tick":2,"activity":"seek-water","goal":"water:8:1","x":-23.372275808,"z":11.809412882,"receipt":null},{"tick":3,"activity":"drink","goal":"water:8:1","x":-23.372275808,"z":11.809412882,"receipt":{"tick":3,"site":"water:8:1","kind":"water","grams":240,"foodG":0,"drinkG":240,"washG":0}}]}}
+replay true; mass ledger valid

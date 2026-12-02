@@ -1,0 +1,434 @@
+[
+  {
+    "action": "idle",
+    "path": "sprites/idle-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "177583d33c74425a7e100eaed4d82e8ebe6484d95ca1fcd077785cd8a4a77916"
+  },
+  {
+    "action": "idle",
+    "path": "sprites/idle-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "a36c49dbdd82cdbc3ae4f7a7ad18d464a3afbdbfb22c41b26778e6a70334d255"
+  },
+  {
+    "action": "idle",
+    "path": "sprites/idle-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "d77eed54eea9810a4e1f44e9c1903e86dc0070ee7d3876be7f80994c3bfd2c54"
+  },
+  {
+    "action": "walk",
+    "path": "sprites/walk-0.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "b018c09f8368e1f921df64e09e2328c35bda840fb5a678650aae00c69ef22887"
+  },
+  {
+    "action": "walk",
+    "path": "sprites/walk-1.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "b88243f8de59fd700aca07dbc058027f45192e4dfb6b267b8c91412a8e408277"
+  },
+  {
+    "action": "walk",
+    "path": "sprites/walk-2.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "0c0fc2c5803d4efc96cac6eb62fc0bfa47b992e05c85b850e3d2e85f5933ad89"
+  },
+  {
+    "action": "chicken",
+    "path": "sprites/chicken-0.webp",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "5b64e25f7d037e76bbe5e49037b26fcff30b1b60aed2a3973c16019848aa0e27"
+  },
+  {
+    "action": "chicken",
+    "path": "sprites/chicken-1.webp",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "ac2f57e9a063cf93555ad07c3ea4249490a7096689f93ced42ca4dd966a10c1c"
+  },
+  {
+    "action": "chicken",
+    "path": "sprites/chicken-2.webp",
+    "size": [
+      1024,
+      1536
+    ],
+    "sha256": "20038f44c4c9eb74a6a1c27edeb2f298fd4859dbabad6eeadd1fe8b7280e8c8f"
+  },
+  {
+    "action": "laugh",
+    "path": "sprites/laugh-0.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "ef2d8e76b257afdcd3e9cce56607de217ee4ff787b7a6fe490400981185d8b51"
+  },
+  {
+    "action": "laugh",
+    "path": "sprites/laugh-1.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "c8c5b487fb05b381c603fd58a5fba5399574deebdd7451df72558ccb240d70a6"
+  },
+  {
+    "action": "laugh",
+    "path": "sprites/laugh-2.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "31949637e543d403c8fb4ddef51d588ba0fac225117632af44366c6839dabf3b"
+  },
+  {
+    "action": "watch",
+    "path": "sprites/watch-0.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "2881b31e03b50495de6d7a07c0add7df36e963c85925bb9802c66398e685b06f"
+  },
+  {
+    "action": "watch",
+    "path": "sprites/watch-1.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "d93869fec1ac4f8702cc003e1a9b8bc70dced1008c02d735be422a039845c82d"
+  },
+  {
+    "action": "watch",
+    "path": "sprites/watch-2.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "bbe9389ea604cf6c23b76ad0639a6244b6e2fb83260e54368e005ec107e9fa37"
+  },
+  {
+    "action": "concern",
+    "path": "sprites/concern-0.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "9f81132829ab56931542b8fde3c7e577f16302348d9ca57ef38642838eebfa91"
+  },
+  {
+    "action": "concern",
+    "path": "sprites/concern-1.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "a2c62532ce9605cd2ac9de6b9b87bfe731e88f6edc891dcd2024064940c0f539"
+  },
+  {
+    "action": "concern",
+    "path": "sprites/concern-2.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "71a076a3f00126c2f6f52d2b3068482c7a829ff8eddf3909ddb3057dd35e1cb6"
+  },
+  {
+    "action": "gait",
+    "path": "sprites/gait-0.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "e279589bd744741531f86a7aad57c796bd612a3609e4685934e9aac91cb445f0"
+  },
+  {
+    "action": "gait",
+    "path": "sprites/gait-1.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "6a971640b787031474e742b93aeaf4fa224574f984bd2c013f303454331a0818"
+  },
+  {
+    "action": "gait",
+    "path": "sprites/gait-2.webp",
+    "size": [
+      1024,
+      1024
+    ],
+    "sha256": "aa95825cb6594038d6a6e0b459242970b04263677871eaa27207532504eacfc7"
+  },
+  {
+    "action": "attack",
+    "path": "sprites/attack-0.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "2d5495762fdb0bc08480a671b4db596cd37d36e8c86494e26c6ff353ef71f45a"
+  },
+  {
+    "action": "attack",
+    "path": "sprites/attack-1.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "788f491c111e25a9809a543ce6c29ea73088ecac51710c2b11c4dd23a210fef7"
+  },
+  {
+    "action": "attack",
+    "path": "sprites/attack-2.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "364f2812c348a7559dd95ed599e04e205ed6e1f4d0e354002c0268ef8aa7b72f"
+  },
+  {
+    "action": "talk",
+    "path": "sprites/talk-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "8a1ec848bd1377563ea3cead2c961b93e3ebd4871be1398db040b1b26302c8e5"
+  },
+  {
+    "action": "talk",
+    "path": "sprites/talk-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "9cbf4c42e5a75da69f52d61dd2472a791d550412752fcacb6184ea351a6f114b"
+  },
+  {
+    "action": "talk",
+    "path": "sprites/talk-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "4eb5e54b6d00326ef7a050b980a172ec07ac0c414e1936dd66923fba14433c1f"
+  },
+  {
+    "action": "gatherWood",
+    "path": "sprites/gatherWood-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "73c6104f089266da775290dcf4530a6d347f7ceb358619e2814d8213f696f6e0"
+  },
+  {
+    "action": "gatherWood",
+    "path": "sprites/gatherWood-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "f780d13060d6fbcafb15c588870575ca130d555f77cfd50f7e8f81a669224b48"
+  },
+  {
+    "action": "gatherWood",
+    "path": "sprites/gatherWood-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "0799c8fad6a5f10114fb810192ca9bbcce16fd5c03cd76e73e7918bf73c94bad"
+  },
+  {
+    "action": "build",
+    "path": "sprites/build-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "73c6104f089266da775290dcf4530a6d347f7ceb358619e2814d8213f696f6e0"
+  },
+  {
+    "action": "build",
+    "path": "sprites/build-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "f780d13060d6fbcafb15c588870575ca130d555f77cfd50f7e8f81a669224b48"
+  },
+  {
+    "action": "build",
+    "path": "sprites/build-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "0799c8fad6a5f10114fb810192ca9bbcce16fd5c03cd76e73e7918bf73c94bad"
+  },
+  {
+    "action": "forage",
+    "path": "sprites/forage-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "1d2ad8920167a59dda14310b553d890632ea5494a16d00921373cb21940c763d"
+  },
+  {
+    "action": "forage",
+    "path": "sprites/forage-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "41764d16c2a73ae756bb3bf848979583404f1e0b386696edcd505a7a2296fbb0"
+  },
+  {
+    "action": "forage",
+    "path": "sprites/forage-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "b4dd45cf973071a48df66e52ade8d77c7607e2748a19b011e2960bb3c45e0c2a"
+  },
+  {
+    "action": "fish",
+    "path": "sprites/fish-0.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "1d2ad8920167a59dda14310b553d890632ea5494a16d00921373cb21940c763d"
+  },
+  {
+    "action": "fish",
+    "path": "sprites/fish-1.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "41764d16c2a73ae756bb3bf848979583404f1e0b386696edcd505a7a2296fbb0"
+  },
+  {
+    "action": "fish",
+    "path": "sprites/fish-2.webp",
+    "size": [
+      1024,
+      512
+    ],
+    "sha256": "b4dd45cf973071a48df66e52ade8d77c7607e2748a19b011e2960bb3c45e0c2a"
+  },
+  {
+    "action": "rest",
+    "path": "sprites/rest-0.webp",
+    "size": [
+      1024,
+      256
+    ],
+    "sha256": "de70b46a1ae2fbd25f82e1e525f95c8ee4ace1a6a1bda63cc0d05fd123400e78"
+  },
+  {
+    "action": "rest",
+    "path": "sprites/rest-1.webp",
+    "size": [
+      1024,
+      256
+    ],
+    "sha256": "35c2856f805cc9b0ad6a36ac81e7f19b5214836e7fe96a34c3679cc7a1a73411"
+  },
+  {
+    "action": "rest",
+    "path": "sprites/rest-2.webp",
+    "size": [
+      1024,
+      256
+    ],
+    "sha256": "92ccf9514743c8f7a9fa17a1a50078d68644fd97f2af316abe3a1e09eb2cc8c8"
+  },
+  {
+    "action": "down",
+    "path": "sprites/down-0.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "a19c0abd5e011c992ef9fdf9e2c0158eaab7dcb9438ff3960b53db9228f764fa"
+  },
+  {
+    "action": "down",
+    "path": "sprites/down-1.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "b13da2c0782f09a5ca8dbadc2870f4bcdefa4de34cf2f4287ebd0a74e89327ba"
+  },
+  {
+    "action": "down",
+    "path": "sprites/down-2.webp",
+    "size": [
+      1024,
+      128
+    ],
+    "sha256": "5a757a472a86a07a5f401e598512dbcd6354fe937a553535169e48d7c248a562"
+  },
+  {
+    "action": "deliverWood",
+    "path": "sprites/deliverWood-0.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "20f417ff89f6a1f5b8a48e5244c3500dbc7493fbc1544e34deeef62bff3686e1"
+  },
+  {
+    "action": "deliverWood",
+    "path": "sprites/deliverWood-1.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "1b5d697301ab57ee151330a2160e0fe26576293f8096ff09d1c4f7070278f8ac"
+  },
+  {
+    "action": "deliverWood",
+    "path": "sprites/deliverWood-2.webp",
+    "size": [
+      1024,
+      768
+    ],
+    "sha256": "c7680f94a7d130804be307508434a19be4699fbea2e8f68448671b4e96bb447c"
+  }
+]

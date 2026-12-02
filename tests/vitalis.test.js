@@ -1,0 +1,14 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {ZetaEngine} from '../../ZETA/src/index.js';
+import {CURRENT_WORLD_PROFILE as currentProfile} from '../src/release.js';
+const {circulatio:unusedCirculation,...profile}=currentProfile;
+
+import {dependencies} from '../adapters/zeta/bootstrap.js';
+import {ZetaClient,createSessionProtocol} from '../../ZETA/src/sdk.js';
+import {CoupledObservation} from '../src/session.js';
+import {PsycheSession} from '../src/psyche-session.js';
+const engine=()=>new ZetaEngine({...profile,seed:27,width:12,height:12,initialPopulation:24},dependencies);
+test('VITALIS humans and animals remain eligible beyond old age ceilings',()=>{const e=engine();const a=e.state.agents[0],bird=e.state.fauna.animals.find(a=>a.species==='mammoth');assert.equal(a.maxAge,null);assert.equal(bird.maxAge,null);a.age=10000;bird.age=10000;e.assertInvariants();e.step();e.assertInvariants();assert.ok(e.state.agents.includes(a));assert.ok(e.state.fauna.animals.includes(bird));assert.equal(a.age,10001);assert.equal(bird.age,10001);});
+test('VITALIS removes exhausted human, identifies terminal cause and accounts every tick',()=>{const e=engine();const a=e.state.agents[0];a.energy=.1;const p=dependencies.physicsPort.vitalis;e.state.vitalis.reserve=p.create(p.total([...e.state.agents,...e.state.fauna.animals]));e.step();e.assertInvariants();assert.ok(!e.state.agents.includes(a));const d=e.state.vitalis.deaths.find(x=>x.kind==='human'&&x.id===a.id);assert.equal(d.cause,'energy');assert.equal(d.energy,0);assert.equal(e.state.vitalis.reserve.ticks,1);});
+test('VITALIS births have funded reserve, no age cap, and exact ledger survives replay',()=>{const e=engine();let born=0;for(let t=0;t<120;t++){e.step();e.assertInvariants();for(const a of e.state.agents.filter(a=>a.born===e.state.tick)){born++;assert.equal(a.energy,12);assert.equal(a.maxAge,null);}for(const a of e.state.fauna.animals.filter(a=>a.born===e.state.tick)){assert.equal(a.energy,12);assert.equal(a.maxAge,null);}}assert.ok(born>0);const snap=e.snapshot();const b=ZetaEngine.restore(snap,dependencies);b.step();e.step();assert.deepEqual(b.snapshot(),e.snapshot());snap.state.vitalis.reserve.stock++;assert.throws(()=>ZetaEngine.restore(snap,dependencies),/ledger/);});
+test('VITALIS coupled game starts, steps, saves, and replays with the native audit',async()=>{const host=prefix=>new PsycheSession(new CoupledObservation(new ZetaClient(createSessionProtocol(dependencies),{prefix})));const a=host('vitalis-a');let {view}=await a.init({worldId:'vitalis-test',width:12,height:12,...profile});assert.equal(view.vitalis.reserve.ticks,0);({view}=await a.step(3));assert.equal(view.vitalis.reserve.ticks,3);const save=await a.save();const b=host('vitalis-b');const restored=await b.restore(save);assert.deepEqual(restored.view.vitalis,view.vitalis);assert.deepEqual((await b.step(1)).view.vitalis,(await a.step(1)).view.vitalis);});

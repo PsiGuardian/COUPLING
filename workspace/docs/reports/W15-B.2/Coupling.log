@@ -1,0 +1,669 @@
+
+> arkhe-coupling-lab@0.2.24 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: current BIOSPHERA profile across actual SDK, replay and physical receipt ledger
+ok 1 - current BIOSPHERA profile across actual SDK, replay and physical receipt ledger
+  ---
+  duration_ms: 1733.598035
+  type: 'test'
+  ...
+# Subtest: coupling refuses an old SDK even if its API version is unchanged
+ok 2 - coupling refuses an old SDK even if its API version is unchanged
+  ---
+  duration_ms: 3.925515
+  type: 'test'
+  ...
+# Subtest: CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+ok 3 - CAUSA integrated physical movement reaches real observation and contrast sites before counting trials
+  ---
+  duration_ms: 10.101987
+  type: 'test'
+  ...
+# Subtest: INQUISITIO resumes the same goal after survival interruption using real HYDROS movement
+ok 4 - INQUISITIO resumes the same goal after survival interruption using real HYDROS movement
+  ---
+  duration_ms: 3.27935
+  type: 'test'
+  ...
+# Subtest: prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+ok 5 - prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+  ---
+  duration_ms: 4853.855541
+  type: 'test'
+  ...
+# Subtest: delayed directional front uses current native positions, not emission target snapshot
+ok 6 - delayed directional front uses current native positions, not emission target snapshot
+  ---
+  duration_ms: 1.027811
+  type: 'test'
+  ...
+# Subtest: intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+ok 7 - intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+  ---
+  duration_ms: 424.449339
+  type: 'test'
+  ...
+# Subtest: invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+ok 8 - invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+  ---
+  duration_ms: 991.109643
+  type: 'test'
+  ...
+# Subtest: distinct fixed origins overlap at actual recipient and compose across families
+ok 9 - distinct fixed origins overlap at actual recipient and compose across families
+  ---
+  duration_ms: 514.390834
+  type: 'test'
+  ...
+# Subtest: native trajectory crossing is detected at sub-tick time and fictional medium only attenuates
+ok 10 - native trajectory crossing is detected at sub-tick time and fictional medium only attenuates
+  ---
+  duration_ms: 0.656961
+  type: 'test'
+  ...
+# Subtest: several fronts commit one native batch per tick and retain exact replay
+ok 11 - several fronts commit one native batch per tick and retain exact replay
+  ---
+  duration_ms: 967.061145
+  type: 'test'
+  ...
+# Subtest: real Chromium save 23: replay, then exact local roundtrip
+ok 12 - real Chromium save 23: replay, then exact local roundtrip
+  ---
+  duration_ms: 1477.785689
+  type: 'test'
+  ...
+# Subtest: real Chromium save 38: replay, then exact local roundtrip
+ok 13 - real Chromium save 38: replay, then exact local roundtrip
+  ---
+  duration_ms: 1605.289044
+  type: 'test'
+  ...
+# Subtest: real Chromium save 45: replay, then exact local roundtrip
+ok 14 - real Chromium save 45: replay, then exact local roundtrip
+  ---
+  duration_ms: 1902.189968
+  type: 'test'
+  ...
+# Subtest: standalone PSYCHE checkpoint allows same derived-score tolerance
+ok 15 - standalone PSYCHE checkpoint allows same derived-score tolerance
+  ---
+  duration_ms: 307.411837
+  type: 'test'
+  ...
+# Subtest: tolerance confined to named scores, 4 ULP, no integer, zero or nonfinite relaxation
+ok 16 - tolerance confined to named scores, 4 ULP, no integer, zero or nonfinite relaxation
+  ---
+  duration_ms: 78.320267
+  type: 'test'
+  ...
+# Subtest: actual replay refuses a tampered derived score and a tampered position
+ok 17 - actual replay refuses a tampered derived score and a tampered position
+  ---
+  duration_ms: 1752.386304
+  type: 'test'
+  ...
+# Subtest: no subcell movement without a valid possession; refusals do not change save
+ok 18 - no subcell movement without a valid possession; refusals do not change save
+  ---
+  duration_ms: 689.488805
+  type: 'test'
+  ...
+# Subtest: eight short strides cross one native ZETA boundary, positions are continuous and replayable
+ok 19 - eight short strides cross one native ZETA boundary, positions are continuous and replayable
+  ---
+  duration_ms: 1518.620549
+  type: 'test'
+  ...
+# Subtest: body envelopes, world boundaries, and collision with present agents are checked before moving
+ok 20 - body envelopes, world boundaries, and collision with present agents are checked before moving
+  ---
+  duration_ms: 0.552504
+  type: 'test'
+  ...
+# Subtest: overlapping historical spawn can separate but cannot move deeper into contact
+ok 21 - overlapping historical spawn can separate but cannot move deeper into contact
+  ---
+  duration_ms: 0.496369
+  type: 'test'
+  ...
+# Subtest: physical reach checks the fine position, not merely cell identity
+ok 22 - physical reach checks the fine position, not merely cell identity
+  ---
+  duration_ms: 84.04772
+  type: 'test'
+  ...
+# Subtest: release preserves last fine position until native cell changes; no new walk after release
+ok 23 - release preserves last fine position until native cell changes; no new walk after release
+  ---
+  duration_ms: 177.82062
+  type: 'test'
+  ...
+# Subtest: projection deterministic and source immutable
+ok 24 - projection deterministic and source immutable
+  ---
+  duration_ms: 8.746942
+  type: 'test'
+  ...
+# Subtest: projected coordinates inside actual cell
+ok 25 - projected coordinates inside actual cell
+  ---
+  duration_ms: 0.482879
+  type: 'test'
+  ...
+# Subtest: identity independent of action and cell
+ok 26 - identity independent of action and cell
+  ---
+  duration_ms: 4.703138
+  type: 'test'
+  ...
+# Subtest: same numeric id across worlds is distinct
+ok 27 - same numeric id across worlds is distinct
+  ---
+  duration_ms: 0.94035
+  type: 'test'
+  ...
+# Subtest: invalid grid, duplicate and unsupported action rejected
+ok 28 - invalid grid, duplicate and unsupported action rejected
+  ---
+  duration_ms: 0.365923
+  type: 'test'
+  ...
+# Subtest: delta creates removes and updates without duplicated identities
+ok 29 - delta creates removes and updates without duplicated identities
+  ---
+  duration_ms: 0.362206
+  type: 'test'
+  ...
+# Subtest: actual SDK init and projection use same population
+ok 30 - actual SDK init and projection use same population
+  ---
+  duration_ms: 54.553646
+  type: 'test'
+  ...
+# Subtest: actual SDK stepping is ordered and preserves agent actions
+ok 31 - actual SDK stepping is ordered and preserves agent actions
+  ---
+  duration_ms: 79.764827
+  type: 'test'
+  ...
+# Subtest: explicit player PSI, never fabricated by projection
+ok 32 - explicit player PSI, never fabricated by projection
+  ---
+  duration_ms: 35.297764
+  type: 'test'
+  ...
+# Subtest: archive queries do not mutate checkpoint; save replay restores projection
+ok 33 - archive queries do not mutate checkpoint; save replay restores projection
+  ---
+  duration_ms: 694.930237
+  type: 'test'
+  ...
+# Subtest: invalid restore preserves previous healthy session
+ok 34 - invalid restore preserves previous healthy session
+  ---
+  duration_ms: 80.530674
+  type: 'test'
+  ...
+# Subtest: all 120 stable wave IDs from source and all V–XV sections have tracked acceptance
+ok 35 - all 120 stable wave IDs from source and all V–XV sections have tracked acceptance
+  ---
+  duration_ms: 7.364786
+  type: 'test'
+  ...
+# Subtest: motor and item requests without established link are refused without state change
+ok 36 - motor and item requests without established link are refused without state change
+  ---
+  duration_ms: 342.49703
+  type: 'test'
+  ...
+# Subtest: established link commands exact native movement, costs energy, advances all agents
+ok 37 - established link commands exact native movement, costs energy, advances all agents
+  ---
+  duration_ms: 324.035126
+  type: 'test'
+  ...
+# Subtest: bad destination, illegal reproduction, and nonlocal peer cannot change a healthy session
+ok 38 - bad destination, illegal reproduction, and nonlocal peer cannot change a healthy session
+  ---
+  duration_ms: 260.001704
+  type: 'test'
+  ...
+# Subtest: release and pending suggestion bar later commands; no unauthorized movement
+ok 39 - release and pending suggestion bar later commands; no unauthorized movement
+  ---
+  duration_ms: 341.548818
+  type: 'test'
+  ...
+# Subtest: physical pickup and drop transfer ownership of existing object; mass invariant and receipt
+ok 40 - physical pickup and drop transfer ownership of existing object; mass invariant and receipt
+  ---
+  duration_ms: 362.045605
+  type: 'test'
+  ...
+# Subtest: reach, owner, hand capacity, stale transaction, and death cleanup are enforced by adapter
+ok 41 - reach, owner, hand capacity, stale transaction, and death cleanup are enforced by adapter
+  ---
+  duration_ms: 140.948539
+  type: 'test'
+  ...
+# Subtest: MORPHOS raster derives from physical part size and does not change inventory
+ok 42 - MORPHOS raster derives from physical part size and does not change inventory
+  ---
+  duration_ms: 102.78432
+  type: 'test'
+  ...
+# Subtest: joint replay restores motor, energy, item ownership and rejects altered mass
+ok 43 - joint replay restores motor, energy, item ownership and rejects altered mass
+  ---
+  duration_ms: 880.443437
+  type: 'test'
+  ...
+# Subtest: actual W12 archive save migrates without introducing native stock
+ok 44 - actual W12 archive save migrates without introducing native stock
+  ---
+  duration_ms: 177.710924
+  type: 'test'
+  ...
+# Subtest: observation and projections cannot create material or change evolution
+ok 45 - observation and projections cannot create material or change evolution
+  ---
+  duration_ms: 233.590211
+  type: 'test'
+  ...
+# Subtest: real Worker executes motor and physical transfers with full deterministic restore
+ok 46 - real Worker executes motor and physical transfers with full deterministic restore
+  ---
+  duration_ms: 934.948399
+  type: 'test'
+  ...
+# Subtest: native kinematic path admission is based on the exact projected adjacent cell
+ok 47 - native kinematic path admission is based on the exact projected adjacent cell
+  ---
+  duration_ms: 44.071245
+  type: 'test'
+  ...
+# Subtest: ECHO is active in new worlds, a front leaves a private memory after expiry without further debits, and the complete session replays
+ok 48 - ECHO is active in new worlds, a front leaves a private memory after expiry without further debits, and the complete session replays
+  ---
+  duration_ms: 1936.955353
+  type: 'test'
+  ...
+# Subtest: no embedded physics; explicit real provider, isolated sessions
+ok 49 - no embedded physics; explicit real provider, isolated sessions
+  ---
+  duration_ms: 88.024373
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation adaptive
+ok 50 - W10 exact checkpoint and continuation adaptive
+  ---
+  duration_ms: 88.233869
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation cognitive
+ok 51 - W10 exact checkpoint and continuation cognitive
+  ---
+  duration_ms: 134.066232
+  type: 'test'
+  ...
+# Subtest: W10 exact checkpoint and continuation random
+ok 52 - W10 exact checkpoint and continuation random
+  ---
+  duration_ms: 67.700748
+  type: 'test'
+  ...
+# Subtest: W10 SDK journal replays exactly with injected external physics
+ok 53 - W10 SDK journal replays exactly with injected external physics
+  ---
+  duration_ms: 42.561537
+  type: 'test'
+  ...
+# Subtest: bad provider contract fails before simulation
+ok 54 - bad provider contract fails before simulation
+  ---
+  duration_ms: 0.201654
+  type: 'test'
+  ...
+# Subtest: FAUNA native SDK view and full game save, observation not intrusive
+ok 55 - FAUNA native SDK view and full game save, observation not intrusive
+  ---
+  duration_ms: 1728.836155
+  type: 'test'
+  ...
+# Subtest: four components can combine independent channels, cost covers silent phases, order stable
+ok 56 - four components can combine independent channels, cost covers silent phases, order stable
+  ---
+  duration_ms: 86.108932
+  type: 'test'
+  ...
+# Subtest: independent emissions coexist, delay and cancellation replay through DOMINIUM
+ok 57 - independent emissions coexist, delay and cancellation replay through DOMINIUM
+  ---
+  duration_ms: 1022.244822
+  type: 'test'
+  ...
+# Subtest: arbitration with Ω link, scheduled future slots, and shared budget is explicit
+ok 58 - arbitration with Ω link, scheduled future slots, and shared budget is explicit
+  ---
+  duration_ms: 47.938472
+  type: 'test'
+  ...
+# Subtest: invalid schedules and falsified active phase are rejected without spending
+ok 59 - invalid schedules and falsified active phase are rejected without spending
+  ---
+  duration_ms: 79.696333
+  type: 'test'
+  ...
+# Subtest: real worker protocol accepts one native batch for simultaneous scheduled actions
+ok 60 - real worker protocol accepts one native batch for simultaneous scheduled actions
+  ---
+  duration_ms: 626.150279
+  type: 'test'
+  ...
+# Subtest: motor waves use native channels, common budget, atomic refusal and replay through DOMINIUM
+ok 61 - motor waves use native channels, common budget, atomic refusal and replay through DOMINIUM
+  ---
+  duration_ms: 999.163867
+  type: 'test'
+  ...
+# Subtest: native wave and exploratory impulse produce a performed motor episode in the integrated game
+ok 62 - native wave and exploratory impulse produce a performed motor episode in the integrated game
+  ---
+  duration_ms: 180.187672
+  type: 'test'
+  ...
+# Subtest: METABOLISMOS public SDK, resource accounting and replay
+ok 63 - METABOLISMOS public SDK, resource accounting and replay
+  ---
+  duration_ms: 2312.951506
+  type: 'test'
+  ...
+# Subtest: native fauna projection, aquatic stocks and reserves pass through public SDK and replay
+ok 64 - native fauna projection, aquatic stocks and reserves pass through public SDK and replay
+  ---
+  duration_ms: 1592.107473
+  type: 'test'
+  ...
+# Subtest: NATURA production adapters do not depend on ARKHE; core additions remain framework-local
+ok 65 - NATURA production adapters do not depend on ARKHE; core additions remain framework-local
+  ---
+  duration_ms: 2.301373
+  type: 'test'
+  ...
+# Subtest: current game SDK exposes localized resource sites and native continuous position, replay exact
+ok 66 - current game SDK exposes localized resource sites and native continuous position, replay exact
+  ---
+  duration_ms: 1874.178639
+  type: 'test'
+  ...
+# Subtest: actual SDK motor refuses jump and commits physical stride outside old clearing
+ok 67 - actual SDK motor refuses jump and commits physical stride outside old clearing
+  ---
+  duration_ms: 171.417496
+  type: 'test'
+  ...
+# Subtest: manual stride adapter has world bounds, not legacy clearing bounds
+ok 68 - manual stride adapter has world bounds, not legacy clearing bounds
+  ---
+  duration_ms: 0.766227
+  type: 'test'
+  ...
+# game: http://127.0.0.1:44191/
+# HTTP: 237 local resources, legacy and human GLB blocked
+# Subtest: OCULUS same-origin game, worker graph, sprites and private legacy rejection
+ok 69 - OCULUS same-origin game, worker graph, sprites and private legacy rejection
+  ---
+  duration_ms: 763.019446
+  type: 'test'
+  ...
+# Subtest: real SDK trajectories with and without observation are identical
+ok 70 - real SDK trajectories with and without observation are identical
+  ---
+  duration_ms: 234.25974
+  type: 'test'
+  ...
+# Subtest: real SDK replay resets presentation state without changing the saved world
+ok 71 - real SDK replay resets presentation state without changing the saved world
+  ---
+  duration_ms: 39.510392
+  type: 'test'
+  ...
+# Subtest: real session worker via public protocol and external physics
+ok 72 - real session worker via public protocol and external physics
+  ---
+  duration_ms: 196.477788
+  type: 'test'
+  ...
+# Subtest: SDK mirage and echo are private native perceptions; no addition to material sites or inventory; replay and cancellation
+ok 73 - SDK mirage and echo are private native perceptions; no addition to material sites or inventory; replay and cancellation
+  ---
+  duration_ms: 713.826857
+  type: 'test'
+  ...
+# Subtest: delay, attenuation, pulse and rejection remain native and atomic
+ok 74 - delay, attenuation, pulse and rejection remain native and atomic
+  ---
+  duration_ms: 236.647053
+  type: 'test'
+  ...
+# Subtest: PHYSIOLOGIA projected through public SDK and preserved by DOMINIUM replay
+ok 75 - PHYSIOLOGIA projected through public SDK and preserved by DOMINIUM replay
+  ---
+  duration_ms: 1713.3388
+  type: 'test'
+  ...
+# Subtest: actual ZETA worker: combined PSYCHE replay into fresh worker and continued evolution
+ok 76 - actual ZETA worker: combined PSYCHE replay into fresh worker and continued evolution
+  ---
+  duration_ms: 309.547951
+  type: 'test'
+  ...
+# Subtest: deterministic distinct signatures, observation is read-only
+ok 77 - deterministic distinct signatures, observation is read-only
+  ---
+  duration_ms: 4.475094
+  type: 'test'
+  ...
+# Subtest: insufficient pressure is repelled and adaptation persists
+ok 78 - insufficient pressure is repelled and adaptation persists
+  ---
+  duration_ms: 2.004265
+  type: 'test'
+  ...
+# Subtest: strong pressure alone does not ensure possession; spontaneous recovery
+ok 79 - strong pressure alone does not ensure possession; spontaneous recovery
+  ---
+  duration_ms: 2.248954
+  type: 'test'
+  ...
+# Subtest: fragmentation and reconstitution permit link but not action before authorization
+ok 80 - fragmentation and reconstitution permit link but not action before authorization
+  ---
+  duration_ms: 2.411369
+  type: 'test'
+  ...
+# Subtest: one link, invalid operations do not spend energy
+ok 81 - one link, invalid operations do not spend energy
+  ---
+  duration_ms: 0.735521
+  type: 'test'
+  ...
+# Subtest: weak maintenance ruptures; resources recover without link
+ok 82 - weak maintenance ruptures; resources recover without link
+  ---
+  duration_ms: 4.018745
+  type: 'test'
+  ...
+# Subtest: target death terminates link without reassignment
+ok 83 - target death terminates link without reassignment
+  ---
+  duration_ms: 0.536609
+  type: 'test'
+  ...
+# Subtest: actual SDK suggestion is journaled and release cancels pending command
+ok 84 - actual SDK suggestion is journaled and release cancels pending command
+  ---
+  duration_ms: 62.369072
+  type: 'test'
+  ...
+# Subtest: full replay of combined game and ZETA checkpoints; rejects tampering
+ok 85 - full replay of combined game and ZETA checkpoints; rejects tampering
+  ---
+  duration_ms: 205.180583
+  type: 'test'
+  ...
+# Subtest: W11 save import preserves ZETA state and starts a fresh fictional signature
+ok 86 - W11 save import preserves ZETA state and starts a fresh fictional signature
+  ---
+  duration_ms: 42.221634
+  type: 'test'
+  ...
+# Subtest: read-only observation and no-link stepping preserve actual ZETA evolution
+ok 87 - read-only observation and no-link stepping preserve actual ZETA evolution
+  ---
+  duration_ms: 79.020093
+  type: 'test'
+  ...
+# Subtest: finite budget ends link, even at maximum power
+ok 88 - finite budget ends link, even at maximum power
+  ---
+  duration_ms: 4.054179
+  type: 'test'
+  ...
+# Subtest: batch advancement of active link equals single ticks
+ok 89 - batch advancement of active link equals single ticks
+  ---
+  duration_ms: 38.897517
+  type: 'test'
+  ...
+# Subtest: invalid command fields and pre-existing imported influence cannot bypass the gate
+ok 90 - invalid command fields and pre-existing imported influence cannot bypass the gate
+  ---
+  duration_ms: 19.997982
+  type: 'test'
+  ...
+# Subtest: controlled counterfactual: accepted suggestion can change real ZETA choice
+ok 91 - controlled counterfactual: accepted suggestion can change real ZETA choice
+  ---
+  duration_ms: 81.173713
+  type: 'test'
+  ...
+# game: http://127.0.0.1:38777/
+# zeta: http://127.0.0.1:39543/
+# hydros: http://127.0.0.1:34695/
+# projection: http://127.0.0.1:45699/
+# morphos: http://127.0.0.1:46613/
+# Subtest: release lock covers actual served modules and all five profiles report the same release
+ok 92 - release lock covers actual served modules and all five profiles report the same release
+  ---
+  duration_ms: 510.055571
+  type: 'test'
+  ...
+# Subtest: 120 catalog entries match original source, legacy four unchanged and nineteen partial presets
+ok 93 - 120 catalog entries match original source, legacy four unchanged and nineteen partial presets
+  ---
+  duration_ms: 3.508845
+  type: 'test'
+  ...
+# Subtest: wave sends actual native signed action influence, shared energy and expiry
+ok 94 - wave sends actual native signed action influence, shared energy and expiry
+  ---
+  duration_ms: 139.243266
+  type: 'test'
+  ...
+# Subtest: composition is order-independent for signed biases; cross-action and exact cancellation rejected
+ok 95 - composition is order-independent for signed biases; cross-action and exact cancellation rejected
+  ---
+  duration_ms: 12.746408
+  type: 'test'
+  ...
+# Subtest: direct radius uses deterministic target set, charges every target; linked and occupied targets refuse before mutation
+ok 96 - direct radius uses deterministic target set, charges every target; linked and occupied targets refuse before mutation
+  ---
+  duration_ms: 109.78173
+  type: 'test'
+  ...
+# Subtest: invalid grammar, disabled presets, reproduction, impossible horizon and budget leave state intact
+ok 97 - invalid grammar, disabled presets, reproduction, impossible horizon and budget leave state intact
+  ---
+  duration_ms: 29.304429
+  type: 'test'
+  ...
+# Subtest: complete wave journal replay and continuation, forged energy rejected
+ok 98 - complete wave journal replay and continuation, forged energy rejected
+  ---
+  duration_ms: 370.569598
+  type: 'test'
+  ...
+# Subtest: game DOMINIUM path preserves native inventory and replays waves
+ok 99 - game DOMINIUM path preserves native inventory and replays waves
+  ---
+  duration_ms: 291.985094
+  type: 'test'
+  ...
+# Subtest: actual worker entry accepts wave commands through native SDK, then expires them
+ok 100 - actual worker entry accepts wave commands through native SDK, then expires them
+  ---
+  duration_ms: 382.55554
+  type: 'test'
+  ...
+# Subtest: all eight new partial presets emit the intended native channel, cost and expiry
+ok 101 - all eight new partial presets emit the intended native channel, cost and expiry
+  ---
+  duration_ms: 511.133858
+  type: 'test'
+  ...
+# Subtest: common group bias covers each target; dissociation cancels cooperation only
+ok 102 - common group bias covers each target; dissociation cancels cooperation only
+  ---
+  duration_ms: 15.952897
+  type: 'test'
+  ...
+# Subtest: native resultant is different from raw slots, replay with cancellation and inventory preserved
+ok 103 - native resultant is different from raw slots, replay with cancellation and inventory preserved
+  ---
+  duration_ms: 305.674315
+  type: 'test'
+  ...
+# Subtest: unknown effects, direct reproduction, alternating unipolar and legacy v1 refuse before debit
+ok 104 - unknown effects, direct reproduction, alternating unipolar and legacy v1 refuse before debit
+  ---
+  duration_ms: 24.329079
+  type: 'test'
+  ...
+# Subtest: real worker protocol executes and expires spectral schedules
+ok 105 - real worker protocol executes and expires spectral schedules
+  ---
+  duration_ms: 363.546298
+  type: 'test'
+  ...
+# Subtest: VITA game host exposes native needs and persistent biparental genealogy; deterministic full save and continuation
+ok 106 - VITA game host exposes native needs and persistent biparental genealogy; deterministic full save and continuation
+  ---
+  duration_ms: 1306.829758
+  type: 'test'
+  ...
+# Subtest: legacy worlds are not silently migrated and VITA scales body envelopes and carrying capacity
+ok 107 - legacy worlds are not silently migrated and VITA scales body envelopes and carrying capacity
+  ---
+  duration_ms: 12.430391
+  type: 'test'
+  ...
+# Subtest: real Worker executes and restores VITA profile through the public SDK
+ok 108 - real Worker executes and restores VITA profile through the public SDK
+  ---
+  duration_ms: 286.701686
+  type: 'test'
+  ...
+1..108
+# tests 108
+# suites 0
+# pass 108
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19305.618014

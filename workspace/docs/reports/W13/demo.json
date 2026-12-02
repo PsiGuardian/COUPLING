@@ -1,0 +1,57 @@
+{
+  "initial": {
+    "tick": 0,
+    "cell": 1,
+    "energy": 1000,
+    "holder": null,
+    "location": {
+      "cell": 1,
+      "x": 14.070173121461023,
+      "z": -14.18485533328106
+    }
+  },
+  "link": {
+    "tick": 12,
+    "cell": 1,
+    "energy": 670,
+    "holder": null,
+    "location": {
+      "cell": 1,
+      "x": 14.070173121461023,
+      "z": -14.18485533328106
+    }
+  },
+  "picked": {
+    "tick": 12,
+    "cell": 1,
+    "energy": 658,
+    "holder": 2,
+    "location": null
+  },
+  "moved": {
+    "tick": 13,
+    "cell": 2,
+    "energy": 621,
+    "holder": 2,
+    "location": null
+  },
+  "dropped": {
+    "tick": 13,
+    "cell": 2,
+    "energy": 609,
+    "holder": null,
+    "location": {
+      "cell": 2,
+      "x": 20.73683978812769,
+      "z": -14.18485533328106
+    }
+  },
+  "massReport": [
+    {
+      "key": "dominium-native-stone@1",
+      "value": "30720"
+    }
+  ],
+  "inventoryCount": 24,
+  "replay": "exact"
+}

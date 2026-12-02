@@ -1,0 +1,26 @@
+{
+  "node": "v22.16.0",
+  "results": [
+    {
+      "ticks": 8,
+      "writeMs": 275.911495,
+      "reopenMs": 142.23709899999994,
+      "bytes": 131072,
+      "digest": "266386f0290d86172710fa6b73a7a1dfd0743ac1ba23991bac80efb4fd54ac4f"
+    },
+    {
+      "ticks": 16,
+      "writeMs": 293.445012,
+      "reopenMs": 266.5990109999999,
+      "bytes": 176128,
+      "digest": "c138ee4d524d92c3548a34440abbbef381f4675b9b6050c045cc0df4a9ed5083"
+    },
+    {
+      "ticks": 32,
+      "writeMs": 757.0860270000001,
+      "reopenMs": 616.5718629999999,
+      "bytes": 262144,
+      "digest": "b5ceeab846b4c7c1cc95a792b59ca2b509d20775f8125d4adb6673979ef6ebdd"
+    }
+  ]
+}

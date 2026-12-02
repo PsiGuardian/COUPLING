@@ -1,0 +1,2949 @@
+=== z/ZETA ===
+
+> zeta-evolution-framework@1.9.3 test
+> node --test tests/causality.test.js tests/core.test.js tests/entropy.test.js tests/theta.test.js tests/topology.test.js tests/standalone.test.js tests/motor.test.js tests/vita.test.js tests/fauna.test.js tests/physiologia.test.js tests/metabolismos.test.js tests/biosphera.test.js tests/harmonia.test.js tests/spectrum.test.js
+
+TAP version 13
+# Subtest: public VERSION identifies release, latest profile requires HYDROS
+ok 1 - public VERSION identifies release, latest profile requires HYDROS
+  ---
+  duration_ms: 32.790382
+  type: 'test'
+  ...
+# Subtest: GRH integer bound dominates Corollary 1.4 and stays in exact range
+ok 2 - GRH integer bound dominates Corollary 1.4 and stays in exact range
+  ---
+  duration_ms: 1.66292
+  type: 'test'
+  ...
+# Subtest: exact primality against independent integer trial division
+ok 3 - exact primality against independent integer trial division
+  ---
+  duration_ms: 7.061008
+  type: 'test'
+  ...
+# Subtest: GRH witnesses in every reduced class and strict interval; verify least candidate
+ok 4 - GRH witnesses in every reduced class and strict interval; verify least candidate
+  ---
+  duration_ms: 24.96258
+  type: 'test'
+  ...
+# Subtest: GRH mode and control use same categories and exact six-epoch local balance
+ok 5 - GRH mode and control use same categories and exact six-epoch local balance
+  ---
+  duration_ms: 49.438695
+  type: 'test'
+  ...
+# Subtest: all six modes preserve equal completed epoch budgets and restart
+ok 6 - all six modes preserve equal completed epoch budgets and restart
+  ---
+  duration_ms: 2726.068842
+  type: 'test'
+  ...
+# Subtest: surrogate shares categories, weights and beta-zero schedule with prime mode
+ok 7 - surrogate shares categories, weights and beta-zero schedule with prime mode
+  ---
+  duration_ms: 11.392029
+  type: 'test'
+  ...
+# Subtest: trace actual decision and same-state counterfactual; no simulation change
+ok 8 - trace actual decision and same-state counterfactual; no simulation change
+  ---
+  duration_ms: 972.606283
+  type: 'test'
+  ...
+# Subtest: protocol init, trace, snapshot, restart, invalid command
+ok 9 - protocol init, trace, snapshot, restart, invalid command
+  ---
+  duration_ms: 6.538007
+  type: 'test'
+  ...
+# Subtest: Genesis snapshots migrate without changing legacy simulation
+ok 10 - Genesis snapshots migrate without changing legacy simulation
+  ---
+  duration_ms: 42.252227
+  type: 'test'
+  ...
+# Subtest: prime stream excludes 7 and contains only primes
+ok 11 - prime stream excludes 7 and contains only primes
+  ---
+  duration_ms: 28.406853
+  type: 'test'
+  ...
+# Subtest: field normalized and bounded
+ok 12 - field normalized and bounded
+  ---
+  duration_ms: 9.541458
+  type: 'test'
+  ...
+# Subtest: keyed RNG deterministic and bounded
+ok 13 - keyed RNG deterministic and bounded
+  ---
+  duration_ms: 6.079261
+  type: 'test'
+  ...
+# Subtest: same count and legal window in all modes; prime and zeta share categories
+ok 14 - same count and legal window in all modes; prime and zeta share categories
+  ---
+  duration_ms: 65.377422
+  type: 'test'
+  ...
+# Subtest: beta zero gives identical prime and zeta schedule
+ok 15 - beta zero gives identical prime and zeta schedule
+  ---
+  duration_ms: 3.318917
+  type: 'test'
+  ...
+# Subtest: initial world independent of mode
+ok 16 - initial world independent of mode
+  ---
+  duration_ms: 9.54818
+  type: 'test'
+  ...
+# Subtest: fixed seed reproducibility and batching
+ok 17 - fixed seed reproducibility and batching
+  ---
+  duration_ms: 637.814397
+  type: 'test'
+  ...
+# Subtest: snapshot restart in middle of epoch
+ok 18 - snapshot restart in middle of epoch
+  ---
+  duration_ms: 711.429081
+  type: 'test'
+  ...
+# Subtest: snapshot isolated from live state
+ok 19 - snapshot isolated from live state
+  ---
+  duration_ms: 34.806902
+  type: 'test'
+  ...
+# Subtest: invariants, same opportunity budget at completed epochs, demographic ledger
+ok 20 - invariants, same opportunity budget at completed epochs, demographic ledger
+  ---
+  duration_ms: 1202.037542
+  type: 'test'
+  ...
+# Subtest: beta zero simulation equals prime state
+ok 21 - beta zero simulation equals prime state
+  ---
+  duration_ms: 157.777802
+  type: 'test'
+  ...
+# Subtest: influence scoped, bounded, expires, persists through snapshot
+ok 22 - influence scoped, bounded, expires, persists through snapshot
+  ---
+  duration_ms: 6.363871
+  type: 'test'
+  ...
+# Subtest: population cap, tiny world, empty world remains valid
+ok 23 - population cap, tiny world, empty world remains valid
+  ---
+  duration_ms: 30.703283
+  type: 'test'
+  ...
+# Subtest: config validation and tick bounds
+ok 24 - config validation and tick bounds
+  ---
+  duration_ms: 0.499499
+  type: 'test'
+  ...
+# Subtest: Shannon entropy and effective diversity
+ok 25 - Shannon entropy and effective diversity
+  ---
+  duration_ms: 13.15621
+  type: 'test'
+  ...
+# Subtest: same knowledge distribution, different spatial specialization
+ok 26 - same knowledge distribution, different spatial specialization
+  ---
+  duration_ms: 1.42418
+  type: 'test'
+  ...
+# Subtest: empty population and empty knowledge conventions
+ok 27 - empty population and empty knowledge conventions
+  ---
+  duration_ms: 0.427955
+  type: 'test'
+  ...
+# Subtest: weak social components use existing ties, not imposed groups
+ok 28 - weak social components use existing ties, not imposed groups
+  ---
+  duration_ms: 0.627852
+  type: 'test'
+  ...
+# Subtest: loss, rediscovery, and exact cultural incidence conservation
+ok 29 - loss, rediscovery, and exact cultural incidence conservation
+  ---
+  duration_ms: 9.386336
+  type: 'test'
+  ...
+# Subtest: instrumentation leaves trajectories unchanged across nine modes
+ok 30 - instrumentation leaves trajectories unchanged across nine modes
+  ---
+  duration_ms: 2672.043431
+  type: 'test'
+  ...
+# Subtest: entropy snapshot restores exactly, rejects inconsistent checkpoint
+ok 31 - entropy snapshot restores exactly, rejects inconsistent checkpoint
+  ---
+  duration_ms: 457.292479
+  type: 'test'
+  ...
+# Subtest: v0.3 migration starts observation at current time without invented history
+ok 32 - v0.3 migration starts observation at current time without invented history
+  ---
+  duration_ms: 85.033678
+  type: 'test'
+  ...
+# Subtest: entropy worker protocol and explicit initialization
+ok 33 - entropy worker protocol and explicit initialization
+  ---
+  duration_ms: 30.526291
+  type: 'test'
+  ...
+# Subtest: FAUNA opt-in and four distinct founding species, legacy untouched
+ok 34 - FAUNA opt-in and four distinct founding species, legacy untouched
+  ---
+  duration_ms: 6.842331
+  type: 'test'
+  ...
+# Subtest: FAUNA native life, reproduction, mortality and deterministic restore
+ok 35 - FAUNA native life, reproduction, mortality and deterministic restore
+  ---
+  duration_ms: 536.031807
+  type: 'test'
+  ...
+# Subtest: FAUNA does not introduce a parallel human population or perturb human RNG
+ok 36 - FAUNA does not introduce a parallel human population or perturb human RNG
+  ---
+  duration_ms: 174.397193
+  type: 'test'
+  ...
+# Subtest: no artificial animal replenishment after extinction
+ok 37 - no artificial animal replenishment after extinction
+  ---
+  duration_ms: 56.762731
+  type: 'test'
+  ...
+# Subtest: native multichannel bias alters actual decision scores independently and respects impossible choices
+ok 38 - native multichannel bias alters actual decision scores independently and respects impossible choices
+  ---
+  duration_ms: 9.880436
+  type: 'test'
+  ...
+# Subtest: integer composition independent of order with signed cancellation before clamping
+ok 39 - integer composition independent of order with signed cancellation before clamping
+  ---
+  duration_ms: 0.449516
+  type: 'test'
+  ...
+# Subtest: delay, pulse and alternation follow simulated tick, not wall time
+ok 40 - delay, pulse and alternation follow simulated tick, not wall time
+  ---
+  duration_ms: 7.032578
+  type: 'test'
+  ...
+# Subtest: atomic invalid batch, slots, exclusive legacy channel, no reproduction
+ok 41 - atomic invalid batch, slots, exclusive legacy channel, no reproduction
+  ---
+  duration_ms: 19.641325
+  type: 'test'
+  ...
+# Subtest: cancellation removes only one slot, restore validates exact ledger, continuation equal
+ok 42 - cancellation removes only one slot, restore validates exact ledger, continuation equal
+  ---
+  duration_ms: 9.692552
+  type: 'test'
+  ...
+# Subtest: METABOLISMOS requires physical provider and preserves historical profile
+ok 43 - METABOLISMOS requires physical provider and preserves historical profile
+  ---
+  duration_ms: 4.140859
+  type: 'test'
+  ...
+# Subtest: oxygen deficit worsens respiratory reserve relative to complete supply
+ok 44 - oxygen deficit worsens respiratory reserve relative to complete supply
+  ---
+  duration_ms: 0.830312
+  type: 'test'
+  ...
+# Subtest: motor port executes exact adjacent cell in native tick; other agents still age
+ok 45 - motor port executes exact adjacent cell in native tick; other agents still age
+  ---
+  duration_ms: 13.545599
+  type: 'test'
+  ...
+# Subtest: native motor refusals are non-mutating and exclude reproduction
+ok 46 - native motor refusals are non-mutating and exclude reproduction
+  ---
+  duration_ms: 2.223763
+  type: 'test'
+  ...
+# Subtest: a native motor command chooses rest, not an action-score suggestion
+ok 47 - a native motor command chooses rest, not an action-score suggestion
+  ---
+  duration_ms: 2.113626
+  type: 'test'
+  ...
+# Subtest: motor command is journaled by SDK and exactly replayed without HYDROS
+ok 48 - motor command is journaled by SDK and exactly replayed without HYDROS
+  ---
+  duration_ms: 14.621102
+  type: 'test'
+  ...
+# Subtest: active suggestion is not silently overridden by motor command
+ok 49 - active suggestion is not silently overridden by motor command
+  ---
+  duration_ms: 8.658437
+  type: 'test'
+  ...
+# Subtest: PHYSIOLOGIA opt-in, historical profiles not migrated
+ok 50 - PHYSIOLOGIA opt-in, historical profiles not migrated
+  ---
+  duration_ms: 11.710568
+  type: 'test'
+  ...
+# Subtest: washing consumes existing water and cannot create it
+ok 51 - washing consumes existing water and cannot create it
+  ---
+  duration_ms: 0.850931
+  type: 'test'
+  ...
+# Subtest: exertion, low hygiene and rest affect physiology and health
+ok 52 - exertion, low hygiene and rest affect physiology and health
+  ---
+  duration_ms: 1.054755
+  type: 'test'
+  ...
+# Subtest: care requires a chosen cooperative action, local parent and dependent child; conserves reserves
+ok 53 - care requires a chosen cooperative action, local parent and dependent child; conserves reserves
+  ---
+  duration_ms: 1.306277
+  type: 'test'
+  ...
+# Subtest: dependent children cannot independently forage, experiment, reproduce or move
+ok 54 - dependent children cannot independently forage, experiment, reproduce or move
+  ---
+  duration_ms: 0.722739
+  type: 'test'
+  ...
+# Subtest: 300 tick care ledger and exact continuation, corrupted state refused
+ok 55 - 300 tick care ledger and exact continuation, corrupted state refused
+  ---
+  duration_ms: 984.175739
+  type: 'test'
+  ...
+# Subtest: temporary knowledge access changes native recall without deleting stored facts
+ok 56 - temporary knowledge access changes native recall without deleting stored facts
+  ---
+  duration_ms: 10.363133
+  type: 'test'
+  ...
+# Subtest: deterministic priority noise actually changes scores; reproduction never directly biased
+ok 57 - deterministic priority noise actually changes scores; reproduction never directly biased
+  ---
+  duration_ms: 2.256094
+  type: 'test'
+  ...
+# Subtest: subjective peer choice changes distribution only within supplied peers and preserves ties
+ok 58 - subjective peer choice changes distribution only within supplied peers and preserves ties
+  ---
+  duration_ms: 1.069562
+  type: 'test'
+  ...
+# Subtest: neutrality composes deterministically across scheduled channels and expires
+ok 59 - neutrality composes deterministically across scheduled channels and expires
+  ---
+  duration_ms: 0.605309
+  type: 'test'
+  ...
+# Subtest: native batch rejects invalid polarity, alternating unipolar channels and unknown channels atomically
+ok 60 - native batch rejects invalid polarity, alternating unipolar channels and unknown channels atomically
+  ---
+  duration_ms: 4.992791
+  type: 'test'
+  ...
+# Subtest: spectral native ledger and resultant survive checkpoint and expiration
+ok 61 - spectral native ledger and resultant survive checkpoint and expiration
+  ---
+  duration_ms: 11.23858
+  type: 'test'
+  ...
+# Subtest: veiling material cues cannot create or remove physical resources or invent token zero
+ok 62 - veiling material cues cannot create or remove physical resources or invent token zero
+  ---
+  duration_ms: 1.520931
+  type: 'test'
+  ...
+# Subtest: native peer selection changes the actual communication partner under a fixed seed
+ok 63 - native peer selection changes the actual communication partner under a fixed seed
+  ---
+  duration_ms: 0.73338
+  type: 'test'
+  ...
+# Subtest: standalone explicitly without physics: pure evolution and restore
+ok 64 - standalone explicitly without physics: pure evolution and restore
+  ---
+  duration_ms: 25.700823
+  type: 'test'
+  ...
+# Subtest: standalone session reports absent physics and rejects enableDiscovery
+ok 65 - standalone session reports absent physics and rejects enableDiscovery
+  ---
+  duration_ms: 5.329234
+  type: 'test'
+  ...
+# Subtest: theta matches independent trial division on small integers
+ok 66 - theta matches independent trial division on small integers
+  ---
+  duration_ms: 61.379185
+  type: 'test'
+  ...
+# Subtest: published bounds: domain and improvement
+ok 67 - published bounds: domain and improvement
+  ---
+  duration_ms: 1.431272
+  type: 'test'
+  ...
+# Subtest: adaptive windows across supported time and periods
+ok 68 - adaptive windows across supported time and periods
+  ---
+  duration_ms: 2.909523
+  type: 'test'
+  ...
+# Subtest: stratified schedules satisfy prefix and all contiguous interval bounds
+ok 69 - stratified schedules satisfy prefix and all contiguous interval bounds
+  ---
+  duration_ms: 26.483296
+  type: 'test'
+  ...
+# Subtest: three THETA modes share GRH-control categories and equal budgets
+ok 70 - three THETA modes share GRH-control categories and equal budgets
+  ---
+  duration_ms: 42.310075
+  type: 'test'
+  ...
+# Subtest: v0.2 snapshots migrate only legacy modes
+ok 71 - v0.2 snapshots migrate only legacy modes
+  ---
+  duration_ms: 57.798459
+  type: 'test'
+  ...
+# Subtest: isolates and empty graph
+ok 72 - isolates and empty graph
+  ---
+  duration_ms: 3.33381
+  type: 'test'
+  ...
+# Subtest: triangle is filled, four-cycle is essential
+ok 73 - triangle is filled, four-cycle is essential
+  ---
+  duration_ms: 2.106152
+  type: 'test'
+  ...
+# Subtest: square with weaker diagonal has nonzero finite lifetime
+ok 74 - square with weaker diagonal has nonzero finite lifetime
+  ---
+  duration_ms: 0.524927
+  type: 'test'
+  ...
+# Subtest: projection, threshold, bridges and articulation risk
+ok 75 - projection, threshold, bridges and articulation risk
+  ---
+  duration_ms: 2.190991
+  type: 'test'
+  ...
+# Subtest: complete graph has zero H1 and no articulation
+ok 76 - complete graph has zero H1 and no articulation
+  ---
+  duration_ms: 0.345059
+  type: 'test'
+  ...
+# Subtest: exhaustive 1024 labelled five-vertex graphs against independent rank oracle
+ok 77 - exhaustive 1024 labelled five-vertex graphs against independent rank oracle
+  ---
+  duration_ms: 155.882897
+  type: 'test'
+  ...
+# Subtest: weighted graphs agree with rank oracle at every threshold
+ok 78 - weighted graphs agree with rank oracle at every threshold
+  ---
+  duration_ms: 295.397387
+  type: 'test'
+  ...
+# Subtest: temporal overlap is sampled and handles empty edge sets
+ok 79 - temporal overlap is sampled and handles empty edge sets
+  ---
+  duration_ms: 42.439179
+  type: 'test'
+  ...
+# Subtest: observing all nine modes leaves state and entropy unchanged
+ok 80 - observing all nine modes leaves state and entropy unchanged
+  ---
+  duration_ms: 1095.161057
+  type: 'test'
+  ...
+# Subtest: 0.4 entropy checkpoint migration and protocol
+ok 81 - 0.4 entropy checkpoint migration and protocol
+  ---
+  duration_ms: 69.134735
+  type: 'test'
+  ...
+# Subtest: VITA profile is opt-in and legacy worlds retain original version
+ok 82 - VITA profile is opt-in and legacy worlds retain original version
+  ---
+  duration_ms: 4.476775
+  type: 'test'
+  ...
+# Subtest: mutual reproductive intentions are required and both parents must be eligible
+ok 83 - mutual reproductive intentions are required and both parents must be eligible
+  ---
+  duration_ms: 1.129756
+  type: 'test'
+  ...
+# Subtest: natural births, gestation, two-parent ancestry, deaths and growth across 300 ticks
+ok 84 - natural births, gestation, two-parent ancestry, deaths and growth across 300 ticks
+  ---
+  duration_ms: 440.153683
+  type: 'test'
+  ...
+# Subtest: single individual cannot give birth, extinction is not replenished
+ok 85 - single individual cannot give birth, extinction is not replenished
+  ---
+  duration_ms: 38.692408
+  type: 'test'
+  ...
+# Subtest: needs change through actual actions, water stock cannot go negative
+ok 86 - needs change through actual actions, water stock cannot go negative
+  ---
+  duration_ms: 4.04882
+  type: 'test'
+  ...
+# Subtest: direct motor and suggestion cannot force reproduction
+ok 87 - direct motor and suggestion cannot force reproduction
+  ---
+  duration_ms: 0.700688
+  type: 'test'
+  ...
+# Subtest: snapshot restores and continues exactly, rejects corrupted genealogy and water
+ok 88 - snapshot restores and continues exactly, rejects corrupted genealogy and water
+  ---
+  duration_ms: 77.569077
+  type: 'test'
+  ...
+# Subtest: population capacity includes simultaneous deliveries
+ok 89 - population capacity includes simultaneous deliveries
+  ---
+  duration_ms: 58.052008
+  type: 'test'
+  ...
+# Subtest: same-sex and geographically separated reproduction plans never form a gestation
+ok 90 - same-sex and geographically separated reproduction plans never form a gestation
+  ---
+  duration_ms: 0.709516
+  type: 'test'
+  ...
+# Subtest: complete conception ledger is reconciled with every birth and loss
+ok 91 - complete conception ledger is reconciled with every birth and loss
+  ---
+  duration_ms: 141.451866
+  type: 'test'
+  ...
+1..91
+# tests 91
+# suites 0
+# pass 91
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6623.857342
+=== h/HYDROS ===
+
+> hydros-physics-framework@1.0.5 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: all laboratory scenarios: exact intermediate reports, snapshots, load changes and restoration
+ok 1 - all laboratory scenarios: exact intermediate reports, snapshots, load changes and restoration
+  ---
+  duration_ms: 554.85009
+  type: 'test'
+  ...
+# Subtest: stationary skip preserves clock, substeps, static reactions and ledgers exactly
+ok 2 - stationary skip preserves clock, substeps, static reactions and ledgers exactly
+  ---
+  duration_ms: 7.812734
+  type: 'test'
+  ...
+# Subtest: signed zeros and static contact remain equivalent
+ok 3 - signed zeros and static contact remain equivalent
+  ---
+  duration_ms: 1.444498
+  type: 'test'
+  ...
+# Subtest: stationary work and substep budgets still reject atomically
+ok 4 - stationary work and substep budgets still reject atomically
+  ---
+  duration_ms: 4.114594
+  type: 'test'
+  ...
+# Subtest: shared copies diverge only after explicit intervention; no cross-instance physics
+ok 5 - shared copies diverge only after explicit intervention; no cross-instance physics
+  ---
+  duration_ms: 4.71831
+  type: 'test'
+  ...
+# Subtest: ensemble failure commits no branch
+ok 6 - ensemble failure commits no branch
+  ---
+  duration_ms: 1.650096
+  type: 'test'
+  ...
+# Subtest: ballistic arbitrary 3D load, mass and gravity; work and energy
+ok 7 - ballistic arbitrary 3D load, mass and gravity; work and energy
+  ---
+  duration_ms: 12.426506
+  type: 'test'
+  ...
+# Subtest: unforced oscillator large duration, independent closed form
+ok 8 - unforced oscillator large duration, independent closed form
+  ---
+  duration_ms: 7.221661
+  type: 'test'
+  ...
+# Subtest: constant axial load and initial velocity
+ok 9 - constant axial load and initial velocity
+  ---
+  duration_ms: 2.889818
+  type: 'test'
+  ...
+# Subtest: negative orientation, y axis, reversed bar order
+ok 10 - negative orientation, y axis, reversed bar order
+  ---
+  duration_ms: 4.644712
+  type: 'test'
+  ...
+# Subtest: mixed independent oscillators and ballistic, shared fixed anchor
+ok 11 - mixed independent oscillators and ballistic, shared fixed anchor
+  ---
+  duration_ms: 5.225053
+  type: 'test'
+  ...
+# Subtest: safe fracture thresholds, unsafe extrema rejected even when endpoint safe
+ok 12 - safe fracture thresholds, unsafe extrema rejected even when endpoint safe
+  ---
+  duration_ms: 1.136329
+  type: 'test'
+  ...
+# Subtest: collapse envelope is refused
+ok 13 - collapse envelope is refused
+  ---
+  duration_ms: 0.492828
+  type: 'test'
+  ...
+# Subtest: transverse motion and damping refused
+ok 14 - transverse motion and damping refused
+  ---
+  duration_ms: 9.018412
+  type: 'test'
+  ...
+# Subtest: contacts and hinges rejected regardless of current contact
+ok 15 - contacts and hinges rejected regardless of current contact
+  ---
+  duration_ms: 0.892188
+  type: 'test'
+  ...
+# Subtest: mobile-mobile bars rejected, numeric fallback matches historical exactly
+ok 16 - mobile-mobile bars rejected, numeric fallback matches historical exactly
+  ---
+  duration_ms: 4.779475
+  type: 'test'
+  ...
+# Subtest: fixed structure, snapshot is detached, restore and ordinary continuation
+ok 17 - fixed structure, snapshot is detached, restore and ordinary continuation
+  ---
+  duration_ms: 3.43783
+  type: 'test'
+  ...
+# Subtest: compiled random access agrees with committed state; no mutation from returned sample or certificate
+ok 18 - compiled random access agrees with committed state; no mutation from returned sample or certificate
+  ---
+  duration_ms: 19.041806
+  type: 'test'
+  ...
+# Subtest: semigroup consistency within floating error
+ok 19 - semigroup consistency within floating error
+  ---
+  duration_ms: 3.102549
+  type: 'test'
+  ...
+# Subtest: invalid duration and snapshots refused atomically
+ok 20 - invalid duration and snapshots refused atomically
+  ---
+  duration_ms: 0.462059
+  type: 'test'
+  ...
+# Subtest: versioned stateless protocol and malformed commands
+ok 21 - versioned stateless protocol and malformed commands
+  ---
+  duration_ms: 0.882971
+  type: 'test'
+  ...
+# Subtest: Verlet converges toward analytical trajectory at second order
+ok 22 - Verlet converges toward analytical trajectory at second order
+  ---
+  duration_ms: 36.215366
+  type: 'test'
+  ...
+# Subtest: fixed-only geometry is unchanged by direct time advance
+ok 23 - fixed-only geometry is unchanged by direct time advance
+  ---
+  duration_ms: 0.62188
+  type: 'test'
+  ...
+# Subtest: phase limit and bounds reject without mutation
+ok 24 - phase limit and bounds reject without mutation
+  ---
+  duration_ms: 0.549384
+  type: 'test'
+  ...
+# Subtest: real ANALYTIC worker thread roundtrip
+ok 25 - real ANALYTIC worker thread roundtrip
+  ---
+  duration_ms: 263.459198
+  type: 'test'
+  ...
+# Subtest: BIOSPHERA animal and human compete for exactly the same stocks
+ok 26 - BIOSPHERA animal and human compete for exactly the same stocks
+  ---
+  duration_ms: 9.196016
+  type: 'test'
+  ...
+# Subtest: local connected perturbation reuses interactions exactly and expands its discrete cone
+ok 27 - local connected perturbation reuses interactions exactly and expands its discrete cone
+  ---
+  duration_ms: 1051.866641
+  type: 'test'
+  ...
+# Subtest: independent stationary islands are not reevaluated during local motion
+ok 28 - independent stationary islands are not reevaluated during local motion
+  ---
+  duration_ms: 688.163967
+  type: 'test'
+  ...
+# Subtest: load invalidation rebuilds only changed external node and no geometry
+ok 29 - load invalidation rebuilds only changed external node and no geometry
+  ---
+  duration_ms: 12.982733
+  type: 'test'
+  ...
+# Subtest: dense changes take complete arithmetic fallback and can rebuild sparse cache afterwards
+ok 30 - dense changes take complete arithmetic fallback and can rebuild sparse cache afterwards
+  ---
+  duration_ms: 44.646813
+  type: 'test'
+  ...
+# Subtest: restoration has no serialized cache, preserves signed zeros and old schema
+ok 31 - restoration has no serialized cache, preserves signed zeros and old schema
+  ---
+  duration_ms: 24.429305
+  type: 'test'
+  ...
+# Subtest: failed advance or load never commits cache or metrics
+ok 32 - failed advance or load never commits cache or metrics
+  ---
+  duration_ms: 19.287318
+  type: 'test'
+  ...
+# Subtest: fracture invalidates dependent hinge even when coordinates unchanged at event
+ok 33 - fracture invalidates dependent hinge even when coordinates unchanged at event
+  ---
+  duration_ms: 205.811151
+  type: 'test'
+  ...
+# Subtest: pair and plane contact reports retain exact order on activation and deactivation
+ok 34 - pair and plane contact reports retain exact order on activation and deactivation
+  ---
+  duration_ms: 467.959413
+  type: 'test'
+  ...
+# Subtest: many mixed load changes and restores match original 0.6.0 reference
+ok 35 - many mixed load changes and restores match original 0.6.0 reference
+  ---
+  duration_ms: 920.045363
+  type: 'test'
+  ...
+# Subtest: stationary compression still evaluates no interactions during call
+ok 36 - stationary compression still evaluates no interactions during call
+  ---
+  duration_ms: 7.827114
+  type: 'test'
+  ...
+# Subtest: causal metrics detached and available through version 1 protocol
+ok 37 - causal metrics detached and available through version 1 protocol
+  ---
+  duration_ms: 17.317328
+  type: 'test'
+  ...
+# Subtest: all analytic: clock barriers do not reclassify or integrate
+ok 38 - all analytic: clock barriers do not reclassify or integrate
+  ---
+  duration_ms: 19.039071
+  type: 'test'
+  ...
+# Subtest: sample and report do not change state or checkpoint
+ok 39 - sample and report do not change state or checkpoint
+  ---
+  duration_ms: 3.433772
+  type: 'test'
+  ...
+# Subtest: exact stationary contact state can advance without numerical steps
+ok 40 - exact stationary contact state can advance without numerical steps
+  ---
+  duration_ms: 0.904172
+  type: 'test'
+  ...
+# Subtest: tiny nonzero speed never qualifies for invariant
+ok 41 - tiny nonzero speed never qualifies for invariant
+  ---
+  duration_ms: 1.321127
+  type: 'test'
+  ...
+# Subtest: load invalidation is local, with continuous position and velocity
+ok 42 - load invalidation is local, with continuous position and velocity
+  ---
+  duration_ms: 7.585165
+  type: 'test'
+  ...
+# Subtest: transverse load invalidates analytic plan and uses full dynamics
+ok 43 - transverse load invalidates analytic plan and uses full dynamics
+  ---
+  duration_ms: 5.567648
+  type: 'test'
+  ...
+# Subtest: expired horizons recompile only affected branches
+ok 44 - expired horizons recompile only affected branches
+  ---
+  duration_ms: 5.245402
+  type: 'test'
+  ...
+# Subtest: same numeric islands share execution, then copy on load change
+ok 45 - same numeric islands share execution, then copy on load change
+  ---
+  duration_ms: 4.976887
+  type: 'test'
+  ...
+# Subtest: declared dormant sphere pair prevents splitting
+ok 46 - declared dormant sphere pair prevents splitting
+  ---
+  duration_ms: 37.207793
+  type: 'test'
+  ...
+# Subtest: plane impact transitions to numerical regime and retains mass
+ok 47 - plane impact transitions to numerical regime and retains mass
+  ---
+  duration_ms: 10.276099
+  type: 'test'
+  ...
+# Subtest: fracture energy counted once after checkpoint and further advances
+ok 48 - fracture energy counted once after checkpoint and further advances
+  ---
+  duration_ms: 8.984849
+  type: 'test'
+  ...
+# Subtest: failure on a later branch is atomic, including journal and counters
+ok 49 - failure on a later branch is atomic, including journal and counters
+  ---
+  duration_ms: 4.772862
+  type: 'test'
+  ...
+# Subtest: initial history survives legacy snapshot import
+ok 50 - initial history survives legacy snapshot import
+  ---
+  duration_ms: 2.735248
+  type: 'test'
+  ...
+# Subtest: replay retains analytic origins and numeric schedule
+ok 51 - replay retains analytic origins and numeric schedule
+  ---
+  duration_ms: 67.054013
+  type: 'test'
+  ...
+# Subtest: numeric policy retains legacy independent local trajectory at identical barriers
+ok 52 - numeric policy retains legacy independent local trajectory at identical barriers
+  ---
+  duration_ms: 32.062821
+  type: 'test'
+  ...
+# Subtest: versioned protocol, detached checkpoints and actual worker
+ok 53 - versioned protocol, detached checkpoints and actual worker
+  ---
+  duration_ms: 171.343141
+  type: 'test'
+  ...
+# Subtest: shared branches count physical work per island, not per distinct computation
+ok 54 - shared branches count physical work per island, not per distinct computation
+  ---
+  duration_ms: 2.881874
+  type: 'test'
+  ...
+# Subtest: a rejected later island cannot commit an earlier compiled renewal
+ok 55 - a rejected later island cannot commit an earlier compiled renewal
+  ---
+  duration_ms: 2.060017
+  type: 'test'
+  ...
+# Subtest: constant density and periodic volume in SI
+ok 56 - constant density and periodic volume in SI
+  ---
+  duration_ms: 95.542918
+  type: 'test'
+  ...
+# Subtest: stationary zero flow
+ok 57 - stationary zero flow
+  ---
+  duration_ms: 13.063756
+  type: 'test'
+  ...
+# Subtest: initial projection removes discrete gradient on a rectangular grid
+ok 58 - initial projection removes discrete gradient on a rectangular grid
+  ---
+  duration_ms: 10.049623
+  type: 'test'
+  ...
+# Subtest: projection preserves mean velocity and decreases kinetic energy
+ok 59 - projection preserves mean velocity and decreases kinetic energy
+  ---
+  duration_ms: 8.386443
+  type: 'test'
+  ...
+# Subtest: uniform acceleration yields exact momentum and external work
+ok 60 - uniform acceleration yields exact momentum and external work
+  ---
+  duration_ms: 57.542713
+  type: 'test'
+  ...
+# Subtest: nontrivial nonlinear flow preserves momentum and local incompressibility
+ok 61 - nontrivial nonlinear flow preserves momentum and local incompressibility
+  ---
+  duration_ms: 21.734734
+  type: 'test'
+  ...
+# Subtest: inviscid nonlinear periodic energy drift is bounded for a resolved short run
+ok 62 - inviscid nonlinear periodic energy drift is bounded for a resolved short run
+  ---
+  duration_ms: 205.836256
+  type: 'test'
+  ...
+# Subtest: Taylor Green second-order spatial convergence in velocity and pressure
+ok 63 - Taylor Green second-order spatial convergence in velocity and pressure
+  ---
+  duration_ms: 238.710984
+  type: 'test'
+  ...
+# Subtest: translation of Taylor Green exercises nonzero convection
+ok 64 - translation of Taylor Green exercises nonzero convection
+  ---
+  duration_ms: 80.128568
+  type: 'test'
+  ...
+# Subtest: third order time convergence against a discrete shear eigenmode
+ok 65 - third order time convergence against a discrete shear eigenmode
+  ---
+  duration_ms: 5.016161
+  type: 'test'
+  ...
+# Subtest: vorticity matches staggered Taylor Green curl
+ok 66 - vorticity matches staggered Taylor Green curl
+  ---
+  duration_ms: 2.057603
+  type: 'test'
+  ...
+# Subtest: snapshot JSON replay with changed acceleration
+ok 67 - snapshot JSON replay with changed acceleration
+  ---
+  duration_ms: 2.602528
+  type: 'test'
+  ...
+# Subtest: reject corrupt states, malformed input, and unsupported grids
+ok 68 - reject corrupt states, malformed input, and unsupported grids
+  ---
+  duration_ms: 1.442926
+  type: 'test'
+  ...
+# Subtest: failed steps and loads are atomic; detached reports
+ok 69 - failed steps and loads are atomic; detached reports
+  ---
+  duration_ms: 0.672315
+  type: 'test'
+  ...
+# Subtest: JSON protocol and failed initialization preserve world
+ok 70 - JSON protocol and failed initialization preserve world
+  ---
+  duration_ms: 0.812298
+  type: 'test'
+  ...
+# Subtest: MATTER sample converts kinematic to dynamic viscosity without inventing heat
+ok 71 - MATTER sample converts kinematic to dynamic viscosity without inventing heat
+  ---
+  duration_ms: 0.587296
+  type: 'test'
+  ...
+# Subtest: one-way FLUIDS to MATTER coupling leaves physical ledgers independent
+ok 72 - one-way FLUIDS to MATTER coupling leaves physical ledgers independent
+  ---
+  duration_ms: 1.530661
+  type: 'test'
+  ...
+# Subtest: module worker handles a real threaded message exchange through a Node shim
+ok 73 - module worker handles a real threaded message exchange through a Node shim
+  ---
+  duration_ms: 136.741402
+  type: 'test'
+  ...
+# Subtest: all nine ports advertise distinct versioned mutation/read contracts
+ok 74 - all nine ports advertise distinct versioned mutation/read contracts
+  ---
+  duration_ms: 1.732861
+  type: 'test'
+  ...
+# Subtest: strict JSON preserves negative zero through wire and rejects invalid structures
+ok 75 - strict JSON preserves negative zero through wire and rejects invalid structures
+  ---
+  duration_ms: 3.919717
+  type: 'test'
+  ...
+# Subtest: open and mutate matter in a single transaction; exact physical ledger
+ok 76 - open and mutate matter in a single transaction; exact physical ledger
+  ---
+  duration_ms: 7.180133
+  type: 'test'
+  ...
+# Subtest: mechanics session is identical to direct solver
+ok 77 - mechanics session is identical to direct solver
+  ---
+  duration_ms: 15.032771
+  type: 'test'
+  ...
+# Subtest: fluids and thermos ports retain direct numerical results
+ok 78 - fluids and thermos ports retain direct numerical results
+  ---
+  duration_ms: 46.319571
+  type: 'test'
+  ...
+# Subtest: material register remains open and descriptors do not create inventory
+ok 79 - material register remains open and descriptors do not create inventory
+  ---
+  duration_ms: 4.635303
+  type: 'test'
+  ...
+# Subtest: independent structure and compiler state; exact targeted read after advancement
+ok 80 - independent structure and compiler state; exact targeted read after advancement
+  ---
+  duration_ms: 16.549856
+  type: 'test'
+  ...
+# Subtest: multiphysics import and step equal direct coupled state
+ok 81 - multiphysics import and step equal direct coupled state
+  ---
+  duration_ms: 44.09748
+  type: 'test'
+  ...
+# Subtest: batch rolls back successful inventory cut when later physical call fails
+ok 82 - batch rolls back successful inventory cut when later physical call fails
+  ---
+  duration_ms: 33.091466
+  type: 'test'
+  ...
+# Subtest: failed open and failed mutation of same new session are atomic
+ok 83 - failed open and failed mutation of same new session are atomic
+  ---
+  duration_ms: 1.103417
+  type: 'test'
+  ...
+# Subtest: idempotent batch retry returns original receipt after subsequent mutation
+ok 84 - idempotent batch retry returns original receipt after subsequent mutation
+  ---
+  duration_ms: 5.378953
+  type: 'test'
+  ...
+# Subtest: checkpoint JSON roundtrip reconstructs receipts and all states
+ok 85 - checkpoint JSON roundtrip reconstructs receipts and all states
+  ---
+  duration_ms: 21.807421
+  type: 'test'
+  ...
+# Subtest: checkpoint alteration of state rejected, duplicate journal IDs rejected
+ok 86 - checkpoint alteration of state rejected, duplicate journal IDs rejected
+  ---
+  duration_ms: 13.155949
+  type: 'test'
+  ...
+# Subtest: reads and pure invocations cannot mutate or reserve stock
+ok 87 - reads and pure invocations cannot mutate or reserve stock
+  ---
+  duration_ms: 6.465438
+  type: 'test'
+  ...
+# Subtest: strict command, arguments, session identifiers and no replacement of live sessions
+ok 88 - strict command, arguments, session identifiers and no replacement of live sessions
+  ---
+  duration_ms: 4.834378
+  type: 'test'
+  ...
+# Subtest: exhausted experiment rolls back earlier calls
+ok 89 - exhausted experiment rolls back earlier calls
+  ---
+  duration_ms: 1.996277
+  type: 'test'
+  ...
+# Subtest: stateless analytic and multiscale calls are explicit detached candidates
+ok 90 - stateless analytic and multiscale calls are explicit detached candidates
+  ---
+  duration_ms: 9.353623
+  type: 'test'
+  ...
+# Subtest: protocol versions and restore into a fresh handler only
+ok 91 - protocol versions and restore into a fresh handler only
+  ---
+  duration_ms: 1.149684
+  type: 'test'
+  ...
+# Subtest: client serializes concurrent calls and expected refusals do not poison transport
+ok 92 - client serializes concurrent calls and expected refusals do not poison transport
+  ---
+  duration_ms: 2.036352
+  type: 'test'
+  ...
+# Subtest: lost response locks client, receipt resolves uncertainty without a second debit
+ok 93 - lost response locks client, receipt resolves uncertainty without a second debit
+  ---
+  duration_ms: 1.942716
+  type: 'test'
+  ...
+# Subtest: actual Node worker transport and checkpoint restoration across two workers
+ok 94 - actual Node worker transport and checkpoint restoration across two workers
+  ---
+  duration_ms: 651.350976
+  type: 'test'
+  ...
+# Subtest: inventory fork isolates owner balances, retired ids, receipts and journal
+ok 95 - inventory fork isolates owner balances, retired ids, receipts and journal
+  ---
+  duration_ms: 2.409755
+  type: 'test'
+  ...
+# Subtest: compiler fork preserves compiled paths and isolates clock, loads and work counters
+ok 96 - compiler fork preserves compiled paths and isolates clock, loads and work counters
+  ---
+  duration_ms: 14.833826
+  type: 'test'
+  ...
+# Subtest: compiler staged branch is discarded when second domain fails
+ok 97 - compiler staged branch is discarded when second domain fails
+  ---
+  duration_ms: 10.677034
+  type: 'test'
+  ...
+# Subtest: KINEMATICS v1 accepts bounded static ground path, exact distance
+ok 98 - KINEMATICS v1 accepts bounded static ground path, exact distance
+  ---
+  duration_ms: 5.693896
+  type: 'test'
+  ...
+# Subtest: swept body detects obstacle between samples and allows separated overhead obstacle
+ok 99 - swept body detects obstacle between samples and allows separated overhead obstacle
+  ---
+  duration_ms: 0.523786
+  type: 'test'
+  ...
+# Subtest: too steep, undersampled, overlong and outside bounds are explicitly rejected
+ok 100 - too steep, undersampled, overlong and outside bounds are explicitly rejected
+  ---
+  duration_ms: 1.538816
+  type: 'test'
+  ...
+# Subtest: invalid nonfinite input and contact budget refused
+ok 101 - invalid nonfinite input and contact budget refused
+  ---
+  duration_ms: 0.613234
+  type: 'test'
+  ...
+# Subtest: standalone port: version and finite SI measurements for every canonical design
+ok 102 - standalone port: version and finite SI measurements for every canonical design
+  ---
+  duration_ms: 36.373882
+  type: 'test'
+  ...
+# Subtest: physical experiment is atomic and consumes exactly mass and heat
+ok 103 - physical experiment is atomic and consumes exactly mass and heat
+  ---
+  duration_ms: 7.835691
+  type: 'test'
+  ...
+# Subtest: no overspending after exhaustion
+ok 104 - no overspending after exhaustion
+  ---
+  duration_ms: 2.650225
+  type: 'test'
+  ...
+# Subtest: snapshots and measurements cannot mutate internal physical state
+ok 105 - snapshots and measurements cannot mutate internal physical state
+  ---
+  duration_ms: 21.149917
+  type: 'test'
+  ...
+# Subtest: restore validates ledger and preserves subsequent experiment results
+ok 106 - restore validates ledger and preserves subsequent experiment results
+  ---
+  duration_ms: 0.850931
+  type: 'test'
+  ...
+# Subtest: invalid fluid update cannot alter field or stock
+ok 107 - invalid fluid update cannot alter field or stock
+  ---
+  duration_ms: 0.264979
+  type: 'test'
+  ...
+# Subtest: empty open registry, unknown properties remain null
+ok 108 - empty open registry, unknown properties remain null
+  ---
+  duration_ms: 3.305057
+  type: 'test'
+  ...
+# Subtest: reference revisions immutable, contiguous, detached
+ok 109 - reference revisions immutable, contiguous, detached
+  ---
+  duration_ms: 4.19391
+  type: 'test'
+  ...
+# Subtest: mass versus volume weighting; exact analytical laminate
+ok 110 - mass versus volume weighting; exact analytical laminate
+  ---
+  duration_ms: 4.905789
+  type: 'test'
+  ...
+# Subtest: unknown architecture never invents directional rigidity or conductivity
+ok 111 - unknown architecture never invents directional rigidity or conductivity
+  ---
+  duration_ms: 0.677284
+  type: 'test'
+  ...
+# Subtest: missing density prevents volume-dependent models but not mass-weighted heat
+ok 112 - missing density prevents volume-dependent models but not mass-weighted heat
+  ---
+  duration_ms: 1.065364
+  type: 'test'
+  ...
+# Subtest: principal-axis properties and zero conductivity series
+ok 113 - principal-axis properties and zero conductivity series
+  ---
+  duration_ms: 0.594628
+  type: 'test'
+  ...
+# Subtest: interval envelopes contain independent sampled parameters
+ok 114 - interval envelopes contain independent sampled parameters
+  ---
+  duration_ms: 0.804583
+  type: 'test'
+  ...
+# Subtest: nested composition aggregates leaf masses exactly
+ok 115 - nested composition aggregates leaf masses exactly
+  ---
+  duration_ms: 3.535932
+  type: 'test'
+  ...
+# Subtest: plans preserve pinned revisions even if material updated
+ok 116 - plans preserve pinned revisions even if material updated
+  ---
+  duration_ms: 2.183137
+  type: 'test'
+  ...
+# Subtest: reject malformed properties, sparse arrays, bad fractions and unresolved refs atomically
+ok 117 - reject malformed properties, sparse arrays, bad fractions and unresolved refs atomically
+  ---
+  duration_ms: 4.144747
+  type: 'test'
+  ...
+# Subtest: nested depth bounded and no forward references or cycles
+ok 118 - nested depth bounded and no forward references or cycles
+  ---
+  duration_ms: 1.008847
+  type: 'test'
+  ...
+# Subtest: restore reconstructs derived properties and exact plans, rejects tampering
+ok 119 - restore reconstructs derived properties and exact plans, rejects tampering
+  ---
+  duration_ms: 7.979622
+  type: 'test'
+  ...
+# Subtest: legacy fixtures optional, estimated, import conflict atomic
+ok 120 - legacy fixtures optional, estimated, import conflict atomic
+  ---
+  duration_ms: 0.721898
+  type: 'test'
+  ...
+# Subtest: MECHANICS descriptor drives actual solver, no stock mutation
+ok 121 - MECHANICS descriptor drives actual solver, no stock mutation
+  ---
+  duration_ms: 2.7642
+  type: 'test'
+  ...
+# Subtest: THERMOS descriptor drives actual solver and requires explicit axis
+ok 122 - THERMOS descriptor drives actual solver and requires explicit axis
+  ---
+  duration_ms: 4.812343
+  type: 'test'
+  ...
+# Subtest: physical adapters reject unknowns without defaults
+ok 123 - physical adapters reject unknowns without defaults
+  ---
+  duration_ms: 0.246052
+  type: 'test'
+  ...
+# Subtest: versioned protocol, detached responses and failed restore atomic
+ok 124 - versioned protocol, detached responses and failed restore atomic
+  ---
+  duration_ms: 0.601001
+  type: 'test'
+  ...
+# Subtest: standalone port: version and finite SI measurements for every canonical design
+ok 125 - standalone port: version and finite SI measurements for every canonical design
+  ---
+  duration_ms: 70.328742
+  type: 'test'
+  ...
+# Subtest: physical experiment is atomic and consumes exactly mass and heat
+ok 126 - physical experiment is atomic and consumes exactly mass and heat
+  ---
+  duration_ms: 14.037898
+  type: 'test'
+  ...
+# Subtest: no overspending after exhaustion
+ok 127 - no overspending after exhaustion
+  ---
+  duration_ms: 12.306551
+  type: 'test'
+  ...
+# Subtest: snapshots and measurements cannot mutate internal physical state
+ok 128 - snapshots and measurements cannot mutate internal physical state
+  ---
+  duration_ms: 0.353485
+  type: 'test'
+  ...
+# Subtest: restore validates ledger and preserves subsequent experiment results
+ok 129 - restore validates ledger and preserves subsequent experiment results
+  ---
+  duration_ms: 0.638451
+  type: 'test'
+  ...
+# Subtest: invalid fluid update cannot alter field or stock
+ok 130 - invalid fluid update cannot alter field or stock
+  ---
+  duration_ms: 0.344468
+  type: 'test'
+  ...
+# Subtest: free particle: constant velocity in three dimensions
+ok 131 - free particle: constant velocity in three dimensions
+  ---
+  duration_ms: 31.31518
+  type: 'test'
+  ...
+# Subtest: uniform acceleration and exact constant-force work
+ok 132 - uniform acceleration and exact constant-force work
+  ---
+  duration_ms: 0.61711
+  type: 'test'
+  ...
+# Subtest: axial stiffness, strain, stress and reaction
+ok 133 - axial stiffness, strain, stress and reaction
+  ---
+  duration_ms: 5.016167
+  type: 'test'
+  ...
+# Subtest: static equilibrium remains stationary
+ok 134 - static equilibrium remains stationary
+  ---
+  duration_ms: 1.284636
+  type: 'test'
+  ...
+# Subtest: second-order convergence against analytical oscillator
+ok 135 - second-order convergence against analytical oscillator
+  ---
+  duration_ms: 49.410551
+  type: 'test'
+  ...
+# Subtest: undamped oscillator energy error bounded for small step
+ok 136 - undamped oscillator energy error bounded for small step
+  ---
+  duration_ms: 149.887007
+  type: 'test'
+  ...
+# Subtest: exponential damping alone matches analytic velocity and dissipation
+ok 137 - exponential damping alone matches analytic velocity and dissipation
+  ---
+  duration_ms: 3.645968
+  type: 'test'
+  ...
+# Subtest: internal forces conserve total linear momentum
+ok 138 - internal forces conserve total linear momentum
+  ---
+  duration_ms: 19.018137
+  type: 'test'
+  ...
+# Subtest: rigid translation causes no linear axial strain
+ok 139 - rigid translation causes no linear axial strain
+  ---
+  duration_ms: 0.656214
+  type: 'test'
+  ...
+# Subtest: load changes perform no instantaneous mechanical work
+ok 140 - load changes perform no instantaneous mechanical work
+  ---
+  duration_ms: 0.881288
+  type: 'test'
+  ...
+# Subtest: checkpoint is detached and deterministic
+ok 141 - checkpoint is detached and deterministic
+  ---
+  duration_ms: 1.003849
+  type: 'test'
+  ...
+# Subtest: invalid topology, zero mass and forged fixed displacement rejected
+ok 142 - invalid topology, zero mass and forged fixed displacement rejected
+  ---
+  duration_ms: 0.600609
+  type: 'test'
+  ...
+# Subtest: oversized step, invalid load and numeric overflow are atomic
+ok 143 - oversized step, invalid load and numeric overflow are atomic
+  ---
+  duration_ms: 5.348562
+  type: 'test'
+  ...
+# Subtest: MATTER descriptor matches measured reference stiffness and mass
+ok 144 - MATTER descriptor matches measured reference stiffness and mass
+  ---
+  duration_ms: 0.883302
+  type: 'test'
+  ...
+# Subtest: JSON protocol restores and rejects invalid commands without losing world
+ok 145 - JSON protocol restores and rejects invalid commands without losing world
+  ---
+  duration_ms: 1.079401
+  type: 'test'
+  ...
+# Subtest: finite water withdrawal, washing, drinking and recharge preserve integer mass
+ok 146 - finite water withdrawal, washing, drinking and recharge preserve integer mass
+  ---
+  duration_ms: 1.459637
+  type: 'test'
+  ...
+# Subtest: finite source can exhaust; food withdrawal has no imaginary stock
+ok 147 - finite source can exhaust; food withdrawal has no imaginary stock
+  ---
+  duration_ms: 11.950811
+  type: 'test'
+  ...
+# Subtest: thermal conductance and oxygen demand are physical port inputs; counters balance
+ok 148 - thermal conductance and oxygen demand are physical port inputs; counters balance
+  ---
+  duration_ms: 0.767524
+  type: 'test'
+  ...
+# Subtest: closed drag exact relative velocity, momentum, heat
+ok 149 - closed drag exact relative velocity, momentum, heat
+  ---
+  duration_ms: 199.385653
+  type: 'test'
+  ...
+# Subtest: drag is reciprocal in both planar directions, z unaffected
+ok 150 - drag is reciprocal in both planar directions, z unaffected
+  ---
+  duration_ms: 29.760939
+  type: 'test'
+  ...
+# Subtest: drag never produces heat at zero relative speed
+ok 151 - drag never produces heat at zero relative speed
+  ---
+  duration_ms: 39.512932
+  type: 'test'
+  ...
+# Subtest: exact local two capacity exchange with no diffusion/advection
+ok 152 - exact local two capacity exchange with no diffusion/advection
+  ---
+  duration_ms: 40.696497
+  type: 'test'
+  ...
+# Subtest: heat flows in either direction
+ok 153 - heat flows in either direction
+  ---
+  duration_ms: 21.179628
+  type: 'test'
+  ...
+# Subtest: zero heat conductance isolates solid reservoir
+ok 154 - zero heat conductance isolates solid reservoir
+  ---
+  duration_ms: 31.092451
+  type: 'test'
+  ...
+# Subtest: hot and cold viscosity feedback
+ok 155 - hot and cold viscosity feedback
+  ---
+  duration_ms: 27.970288
+  type: 'test'
+  ...
+# Subtest: viscous and damping heat credited independently; fracture not heat
+ok 156 - viscous and damping heat credited independently; fracture not heat
+  ---
+  duration_ms: 22.227965
+  type: 'test'
+  ...
+# Subtest: fracture energy kept separate
+ok 157 - fracture energy kept separate
+  ---
+  duration_ms: 20.138474
+  type: 'test'
+  ...
+# Subtest: external heating not counted as internal transfer
+ok 158 - external heating not counted as internal transfer
+  ---
+  duration_ms: 39.123605
+  type: 'test'
+  ...
+# Subtest: no double counting thermal fluid mass
+ok 159 - no double counting thermal fluid mass
+  ---
+  duration_ms: 11.01111
+  type: 'test'
+  ...
+# Subtest: input immutability and deterministic JSON continuation
+ok 160 - input immutability and deterministic JSON continuation
+  ---
+  duration_ms: 44.938823
+  type: 'test'
+  ...
+# Subtest: restore validates ledger cross-checks
+ok 161 - restore validates ledger cross-checks
+  ---
+  duration_ms: 37.738538
+  type: 'test'
+  ...
+# Subtest: failure atomic when thermal field goes negative
+ok 162 - failure atomic when thermal field goes negative
+  ---
+  duration_ms: 3.01901
+  type: 'test'
+  ...
+# Subtest: window budget and invalid options refused
+ok 163 - window budget and invalid options refused
+  ---
+  duration_ms: 1.693536
+  type: 'test'
+  ...
+# Subtest: grid mismatch, invalid and duplicate links rejected
+ok 164 - grid mismatch, invalid and duplicate links rejected
+  ---
+  duration_ms: 5.453269
+  type: 'test'
+  ...
+# Subtest: thermoelastic constitutive free expansion and blocked force
+ok 165 - thermoelastic constitutive free expansion and blocked force
+  ---
+  duration_ms: 0.379925
+  type: 'test'
+  ...
+# Subtest: thermoelastic reversible adiabatic strain and energy identity
+ok 166 - thermoelastic reversible adiabatic strain and energy identity
+  ---
+  duration_ms: 0.319922
+  type: 'test'
+  ...
+# Subtest: protocol restores atomically and refuses invalid step
+ok 167 - protocol restores atomically and refuses invalid step
+  ---
+  duration_ms: 10.874437
+  type: 'test'
+  ...
+# Subtest: real worker threaded transaction
+ok 168 - real worker threaded transaction
+  ---
+  duration_ms: 198.970857
+  type: 'test'
+  ...
+# Subtest: multiple declared links and final thermal velocity consistent
+ok 169 - multiple declared links and final thermal velocity consistent
+  ---
+  duration_ms: 23.677552
+  type: 'test'
+  ...
+# Subtest: clock mismatch rejected, existing heat ledger not credited again
+ok 170 - clock mismatch rejected, existing heat ledger not credited again
+  ---
+  duration_ms: 46.616004
+  type: 'test'
+  ...
+# Subtest: partition includes dormant pair and broken bar, shared fixed anchor conservative
+ok 171 - partition includes dormant pair and broken bar, shared fixed anchor conservative
+  ---
+  duration_ms: 7.927413
+  type: 'test'
+  ...
+# Subtest: static plane does not join independent participants
+ok 172 - static plane does not join independent participants
+  ---
+  duration_ms: 1.526972
+  type: 'test'
+  ...
+# Subtest: global policy reproduces snapshot and report exactly
+ok 173 - global policy reproduces snapshot and report exactly
+  ---
+  duration_ms: 139.404938
+  type: 'test'
+  ...
+# Subtest: hybrid free motion matches analytic reference and leaves global step counter
+ok 174 - hybrid free motion matches analytic reference and leaves global step counter
+  ---
+  duration_ms: 4.189782
+  type: 'test'
+  ...
+# Subtest: mixed regimes use independent clocks; isolated contact agrees with same local schedule
+ok 175 - mixed regimes use independent clocks; isolated contact agrees with same local schedule
+  ---
+  duration_ms: 20.647041
+  type: 'test'
+  ...
+# Subtest: numeric policy has local step counts and independent stiffness
+ok 176 - numeric policy has local step counts and independent stiffness
+  ---
+  duration_ms: 21.655228
+  type: 'test'
+  ...
+# Subtest: ballistic plane clearance admits complete precontact trajectory
+ok 177 - ballistic plane clearance admits complete precontact trajectory
+  ---
+  duration_ms: 4.538628
+  type: 'test'
+  ...
+# Subtest: plane impact after guarded prefix is not skipped
+ok 178 - plane impact after guarded prefix is not skipped
+  ---
+  duration_ms: 13.764534
+  type: 'test'
+  ...
+# Subtest: potential sphere contact can be guarded only before clearance horizon
+ok 179 - potential sphere contact can be guarded only before clearance horizon
+  ---
+  duration_ms: 41.21884
+  type: 'test'
+  ...
+# Subtest: already touching and damping cannot use guarded path
+ok 180 - already touching and damping cannot use guarded path
+  ---
+  duration_ms: 6.526688
+  type: 'test'
+  ...
+# Subtest: history ledger and initial fracture preserved over repeated commits
+ok 181 - history ledger and initial fracture preserved over repeated commits
+  ---
+  duration_ms: 4.424884
+  type: 'test'
+  ...
+# Subtest: new fracture in local island contributes to global ledger once
+ok 182 - new fracture in local island contributes to global ledger once
+  ---
+  duration_ms: 3.629768
+  type: 'test'
+  ...
+# Subtest: budget failure and invalid options do not mutate source
+ok 183 - budget failure and invalid options do not mutate source
+  ---
+  duration_ms: 6.762431
+  type: 'test'
+  ...
+# Subtest: determinism, detached outputs and continuation through legacy port
+ok 184 - determinism, detached outputs and continuation through legacy port
+  ---
+  duration_ms: 21.688811
+  type: 'test'
+  ...
+# Subtest: versioned protocol, error responses and real worker exchange
+ok 185 - versioned protocol, error responses and real worker exchange
+  ---
+  duration_ms: 155.656481
+  type: 'test'
+  ...
+# Subtest: inadmissible batch falls back without dropping independent admissible trajectories
+ok 186 - inadmissible batch falls back without dropping independent admissible trajectories
+  ---
+  duration_ms: 1.756745
+  type: 'test'
+  ...
+# Subtest: interleaved components preserve node and bar indices
+ok 187 - interleaved components preserve node and bar indices
+  ---
+  duration_ms: 1.764529
+  type: 'test'
+  ...
+# Subtest: collection needs physical access, carrier capacity, single debit, later consumption and abandonment conserve mass
+ok 188 - collection needs physical access, carrier capacity, single debit, later consumption and abandonment conserve mass
+  ---
+  duration_ms: 28.122504
+  type: 'test'
+  ...
+# Subtest: finite edible mass: plant uptake, carcass, localized consumption and no double debit
+ok 189 - finite edible mass: plant uptake, carcass, localized consumption and no double debit
+  ---
+  duration_ms: 48.46379
+  type: 'test'
+  ...
+# Subtest: aquatic habitats, food and movements share valid physical cells
+ok 190 - aquatic habitats, food and movements share valid physical cells
+  ---
+  duration_ms: 43.887391
+  type: 'test'
+  ...
+# Subtest: birds require a physical landing for food and move within their 3D stride
+ok 191 - birds require a physical landing for food and move within their 3D stride
+  ---
+  duration_ms: 13.848683
+  type: 'test'
+  ...
+# Subtest: natural shade positions accessible and protection is localized
+ok 192 - natural shade positions accessible and protection is localized
+  ---
+  duration_ms: 20.716001
+  type: 'test'
+  ...
+# Subtest: all four extremities of the actual finite terrain are reachable via continuous HYDROS steps
+ok 193 - all four extremities of the actual finite terrain are reachable via continuous HYDROS steps
+  ---
+  duration_ms: 616.471668
+  type: 'test'
+  ...
+# Subtest: Ark is an obstacle, route goes around it
+ok 194 - Ark is an obstacle, route goes around it
+  ---
+  duration_ms: 0.788323
+  type: 'test'
+  ...
+# Subtest: resource endpoints match river and physical cells; access only in reach
+ok 195 - resource endpoints match river and physical cells; access only in reach
+  ---
+  duration_ms: 24.121417
+  type: 'test'
+  ...
+# Subtest: finite rotation produces no axial strain or bending energy
+ok 196 - finite rotation produces no axial strain or bending energy
+  ---
+  duration_ms: 4.629418
+  type: 'test'
+  ...
+# Subtest: nonlinear axial force uses current length and direction
+ok 197 - nonlinear axial force uses current length and direction
+  ---
+  duration_ms: 0.679759
+  type: 'test'
+  ...
+# Subtest: bend energy and forces match analytical middle-node displacement
+ok 198 - bend energy and forces match analytical middle-node displacement
+  ---
+  duration_ms: 1.198806
+  type: 'test'
+  ...
+# Subtest: full 3D internal force equals negative finite difference energy gradient
+ok 199 - full 3D internal force equals negative finite difference energy gradient
+  ---
+  duration_ms: 5.534532
+  type: 'test'
+  ...
+# Subtest: free bent structure preserves linear and angular momentum
+ok 200 - free bent structure preserves linear and angular momentum
+  ---
+  duration_ms: 2.411587
+  type: 'test'
+  ...
+# Subtest: rotated axial oscillator converges at second order
+ok 201 - rotated axial oscillator converges at second order
+  ---
+  duration_ms: 28.767257
+  type: 'test'
+  ...
+# Subtest: plane contact gives normal force and stores elastic penalty energy
+ok 202 - plane contact gives normal force and stores elastic penalty energy
+  ---
+  duration_ms: 2.334522
+  type: 'test'
+  ...
+# Subtest: frictionless head-on collision conserves momentum and approximately energy
+ok 203 - frictionless head-on collision conserves momentum and approximately energy
+  ---
+  duration_ms: 30.73093
+  type: 'test'
+  ...
+# Subtest: plane bounce under gravity has no tangential friction
+ok 204 - plane bounce under gravity has no tangential friction
+  ---
+  duration_ms: 7.232977
+  type: 'test'
+  ...
+# Subtest: fracture at initial stress deactivates bar and associated hinge, retains mass and books loss
+ok 205 - fracture at initial stress deactivates bar and associated hinge, retains mass and books loss
+  ---
+  duration_ms: 1.582286
+  type: 'test'
+  ...
+# Subtest: dynamic tensile and compressive rupture are irreversible and independently configured
+ok 206 - dynamic tensile and compressive rupture are irreversible and independently configured
+  ---
+  duration_ms: 5.811081
+  type: 'test'
+  ...
+# Subtest: constant external work and exponential damping accounted separately
+ok 207 - constant external work and exponential damping accounted separately
+  ---
+  duration_ms: 4.24735
+  type: 'test'
+  ...
+# Subtest: snapshot JSON replay and detached reports retain fracture times
+ok 208 - snapshot JSON replay and detached reports retain fracture times
+  ---
+  duration_ms: 4.466562
+  type: 'test'
+  ...
+# Subtest: malformed state and invalid topology rejected
+ok 209 - malformed state and invalid topology rejected
+  ---
+  duration_ms: 3.595354
+  type: 'test'
+  ...
+# Subtest: failed load, step budget and degenerate collision roll back atomically
+ok 210 - failed load, step budget and degenerate collision roll back atomically
+  ---
+  duration_ms: 7.610166
+  type: 'test'
+  ...
+# Subtest: MATERIALS adapter refuses unknown rupture data; selected threshold and mass are explicit
+ok 211 - MATERIALS adapter refuses unknown rupture data; selected threshold and mass are explicit
+  ---
+  duration_ms: 2.412899
+  type: 'test'
+  ...
+# Subtest: versioned protocol, invalid restore leaves live world intact
+ok 212 - versioned protocol, invalid restore leaves live world intact
+  ---
+  duration_ms: 1.09995
+  type: 'test'
+  ...
+# Subtest: real worker thread message roundtrip
+ok 213 - real worker thread message roundtrip
+  ---
+  duration_ms: 130.123057
+  type: 'test'
+  ...
+# Subtest: relative travel guard prevents a fast listed pair silently crossing; weak penalty fails atomically
+ok 214 - relative travel guard prevents a fast listed pair silently crossing; weak penalty fails atomically
+  ---
+  duration_ms: 5.062233
+  type: 'test'
+  ...
+# Subtest: material descriptor beyond solver topology limits is not advertised as supported
+ok 215 - material descriptor beyond solver topology limits is not advertised as supported
+  ---
+  duration_ms: 0.384033
+  type: 'test'
+  ...
+# Subtest: all five laboratory scenario configurations run for two physical seconds
+ok 216 - all five laboratory scenario configurations run for two physical seconds
+  ---
+  duration_ms: 245.781423
+  type: 'test'
+  ...
+# Subtest: uniform equilibrium insulated and periodic
+ok 217 - uniform equilibrium insulated and periodic
+  ---
+  duration_ms: 9.296889
+  type: 'test'
+  ...
+# Subtest: source and signed sink exact energy
+ok 218 - source and signed sink exact energy
+  ---
+  duration_ms: 3.528558
+  type: 'test'
+  ...
+# Subtest: boundary flux area and sign
+ok 219 - boundary flux area and sign
+  ---
+  duration_ms: 0.383352
+  type: 'test'
+  ...
+# Subtest: heterogeneous interface harmonic conduction
+ok 220 - heterogeneous interface harmonic conduction
+  ---
+  duration_ms: 0.396756
+  type: 'test'
+  ...
+# Subtest: zero conductivity interface blocks flux
+ok 221 - zero conductivity interface blocks flux
+  ---
+  duration_ms: 4.037075
+  type: 'test'
+  ...
+# Subtest: heterogeneous heat capacities conserve weighted energy and extrema
+ok 222 - heterogeneous heat capacities conserve weighted energy and extrema
+  ---
+  duration_ms: 2.877212
+  type: 'test'
+  ...
+# Subtest: spatial conduction order near two
+ok 223 - spatial conduction order near two
+  ---
+  duration_ms: 125.897568
+  type: 'test'
+  ...
+# Subtest: temporal conduction order near two against discrete mode
+ok 224 - temporal conduction order near two against discrete mode
+  ---
+  duration_ms: 8.422896
+  type: 'test'
+  ...
+# Subtest: upwind transport converges and conserves energy
+ok 225 - upwind transport converges and conserves energy
+  ---
+  duration_ms: 91.959313
+  type: 'test'
+  ...
+# Subtest: MAC vortex preserves constant temperature with no heating
+ok 226 - MAC vortex preserves constant temperature with no heating
+  ---
+  duration_ms: 3.210389
+  type: 'test'
+  ...
+# Subtest: invalid velocity and boundary conditions rejected
+ok 227 - invalid velocity and boundary conditions rejected
+  ---
+  duration_ms: 0.925762
+  type: 'test'
+  ...
+# Subtest: invalid temperatures and inputs
+ok 228 - invalid temperatures and inputs
+  ---
+  duration_ms: 1.567679
+  type: 'test'
+  ...
+# Subtest: negative temperature and excessive computation rollback atomically
+ok 229 - negative temperature and excessive computation rollback atomically
+  ---
+  duration_ms: 5.184062
+  type: 'test'
+  ...
+# Subtest: explicit dissipation heat import tracked independently
+ok 230 - explicit dissipation heat import tracked independently
+  ---
+  duration_ms: 0.323699
+  type: 'test'
+  ...
+# Subtest: snapshot deterministic and detached; malformed restores rejected
+ok 231 - snapshot deterministic and detached; malformed restores rejected
+  ---
+  duration_ms: 2.330514
+  type: 'test'
+  ...
+# Subtest: FLUIDS thermalization transaction tracks increment and combined residual
+ok 232 - FLUIDS thermalization transaction tracks increment and combined residual
+  ---
+  duration_ms: 34.904428
+  type: 'test'
+  ...
+# Subtest: coupling failure leaves both input snapshots unchanged
+ok 233 - coupling failure leaves both input snapshots unchanged
+  ---
+  duration_ms: 3.436655
+  type: 'test'
+  ...
+# Subtest: MECHANICS damping heat increment and energy balance
+ok 234 - MECHANICS damping heat increment and energy balance
+  ---
+  duration_ms: 3.074794
+  type: 'test'
+  ...
+# Subtest: MATTER sample receives thermal kelvin and dynamic viscosity
+ok 235 - MATTER sample receives thermal kelvin and dynamic viscosity
+  ---
+  duration_ms: 0.879033
+  type: 'test'
+  ...
+# Subtest: protocol JSON roundtrip and failed restore leaves state intact
+ok 236 - protocol JSON roundtrip and failed restore leaves state intact
+  ---
+  duration_ms: 1.351372
+  type: 'test'
+  ...
+# Subtest: module worker real threaded message exchange through Node shim
+ok 237 - module worker real threaded message exchange through Node shim
+  ---
+  duration_ms: 86.092026
+  type: 'test'
+  ...
+# Subtest: restore requires complete arrays rather than broadcast scalar shorthand
+ok 238 - restore requires complete arrays rather than broadcast scalar shorthand
+  ---
+  duration_ms: 0.461638
+  type: 'test'
+  ...
+# Subtest: closed genesis ledger and detached initial data
+ok 239 - closed genesis ledger and detached initial data
+  ---
+  duration_ms: 7.012451
+  type: 'test'
+  ...
+# Subtest: preview is non-consuming and same predicted cut output
+ok 240 - preview is non-consuming and same predicted cut output
+  ---
+  duration_ms: 3.103499
+  type: 'test'
+  ...
+# Subtest: cut conserves exact mass, dimensions, and declared energy
+ok 241 - cut conserves exact mass, dimensions, and declared energy
+  ---
+  duration_ms: 1.593749
+  type: 'test'
+  ...
+# Subtest: split accounts for waste without destroying it
+ok 242 - split accounts for waste without destroying it
+  ---
+  duration_ms: 1.191201
+  type: 'test'
+  ...
+# Subtest: idempotence after input consumption, conflict and detached receipts
+ok 243 - idempotence after input consumption, conflict and detached receipts
+  ---
+  duration_ms: 3.26921
+  type: 'test'
+  ...
+# Subtest: different operation cannot reuse consumed item or id
+ok 244 - different operation cannot reuse consumed item or id
+  ---
+  duration_ms: 1.845572
+  type: 'test'
+  ...
+# Subtest: wrong owner and absent tool capability are rejected
+ok 245 - wrong owner and absent tool capability are rejected
+  ---
+  duration_ms: 1.400244
+  type: 'test'
+  ...
+# Subtest: insufficient energy rollback
+ok 246 - insufficient energy rollback
+  ---
+  duration_ms: 1.598427
+  type: 'test'
+  ...
+# Subtest: out of range cut, malformed and extra fields rejected
+ok 247 - out of range cut, malformed and extra fields rejected
+  ---
+  duration_ms: 2.020862
+  type: 'test'
+  ...
+# Subtest: cannot silently turn shaped pieces into bulk or vice versa
+ok 248 - cannot silently turn shaped pieces into bulk or vice versa
+  ---
+  duration_ms: 3.007528
+  type: 'test'
+  ...
+# Subtest: unknown density cannot seed shaped block and inconsistent volume rejected
+ok 249 - unknown density cannot seed shaped block and inconsistent volume rejected
+  ---
+  duration_ms: 1.602505
+  type: 'test'
+  ...
+# Subtest: composite fractions cannot be rounded and material identity is preserved
+ok 250 - composite fractions cannot be rounded and material identity is preserved
+  ---
+  duration_ms: 1.041279
+  type: 'test'
+  ...
+# Subtest: cut refuses fractional gram even with valid geometry
+ok 251 - cut refuses fractional gram even with valid geometry
+  ---
+  duration_ms: 0.818159
+  type: 'test'
+  ...
+# Subtest: group and ungroup preserve part geometry, material, waste and order
+ok 252 - group and ungroup preserve part geometry, material, waste and order
+  ---
+  duration_ms: 2.269851
+  type: 'test'
+  ...
+# Subtest: waste cannot be silently reclassified
+ok 253 - waste cannot be silently reclassified
+  ---
+  duration_ms: 5.775435
+  type: 'test'
+  ...
+# Subtest: mass mismatch, duplicate inputs and new owner rejected atomically
+ok 254 - mass mismatch, duplicate inputs and new owner rejected atomically
+  ---
+  duration_ms: 1.745333
+  type: 'test'
+  ...
+# Subtest: snapshot replay matches full state, preserves idempotence; tampering rejected
+ok 255 - snapshot replay matches full state, preserves idempotence; tampering rejected
+  ---
+  duration_ms: 5.988826
+  type: 'test'
+  ...
+# Subtest: replay rejects duplicate journal entries
+ok 256 - replay rejects duplicate journal entries
+  ---
+  duration_ms: 1.285287
+  type: 'test'
+  ...
+# Subtest: energy totals larger than safe integer are exact decimal strings
+ok 257 - energy totals larger than safe integer are exact decimal strings
+  ---
+  duration_ms: 1.702071
+  type: 'test'
+  ...
+# Subtest: unknown properties retained in bulk, no inferred fabrication
+ok 258 - unknown properties retained in bulk, no inferred fabrication
+  ---
+  duration_ms: 0.660713
+  type: 'test'
+  ...
+# Subtest: protocol restores atomically and refuses wrong version
+ok 259 - protocol restores atomically and refuses wrong version
+  ---
+  duration_ms: 1.002095
+  type: 'test'
+  ...
+# Subtest: worker real inter-thread transaction
+ok 260 - worker real inter-thread transaction
+  ---
+  duration_ms: 141.3251
+  type: 'test'
+  ...
+# Subtest: all 99 planar cuts of a homogeneous cube conserve mass and volume
+ok 261 - all 99 planar cuts of a homogeneous cube conserve mass and volume
+  ---
+  duration_ms: 146.115339
+  type: 'test'
+  ...
+# Subtest: transfer preserves item identity and original receipt on retry after subsequent consumption
+ok 262 - transfer preserves item identity and original receipt on retry after subsequent consumption
+  ---
+  duration_ms: 0.78147
+  type: 'test'
+  ...
+# Subtest: pinned revisions remain distinct through grouping and separation
+ok 263 - pinned revisions remain distinct through grouping and separation
+  ---
+  duration_ms: 0.837656
+  type: 'test'
+  ...
+# Subtest: raw recomputation of mixed vortex, mechanical and thermal energy
+ok 264 - raw recomputation of mixed vortex, mechanical and thermal energy
+  ---
+  duration_ms: 112.000946
+  type: 'test'
+  ...
+# Subtest: independent audit of hinge, sphere and plane potentials
+ok 265 - independent audit of hinge, sphere and plane potentials
+  ---
+  duration_ms: 7.280927
+  type: 'test'
+  ...
+# Subtest: audit detects residual beyond explicit tolerance even if snapshot shape valid
+ok 266 - audit detects residual beyond explicit tolerance even if snapshot shape valid
+  ---
+  duration_ms: 3.204789
+  type: 'test'
+  ...
+# Subtest: closed interval raw momentum and mass checks
+ok 267 - closed interval raw momentum and mass checks
+  ---
+  duration_ms: 65.417532
+  type: 'test'
+  ...
+# Subtest: fixed support not a closed momentum experiment
+ok 268 - fixed support not a closed momentum experiment
+  ---
+  duration_ms: 15.032289
+  type: 'test'
+  ...
+# Subtest: external heat not a closed experiment
+ok 269 - external heat not a closed experiment
+  ---
+  duration_ms: 6.306975
+  type: 'test'
+  ...
+# Subtest: independent inventory replay and exact totals
+ok 270 - independent inventory replay and exact totals
+  ---
+  duration_ms: 19.231168
+  type: 'test'
+  ...
+# Subtest: inventory corruption rejected
+ok 271 - inventory corruption rejected
+  ---
+  duration_ms: 1.917708
+  type: 'test'
+  ...
+# Subtest: long-clock desynchronization formerly tolerated is rejected
+ok 272 - long-clock desynchronization formerly tolerated is rejected
+  ---
+  duration_ms: 8.63302
+  type: 'test'
+  ...
+# Subtest: aligned long-clock state remains admissible
+ok 273 - aligned long-clock state remains admissible
+  ---
+  duration_ms: 24.013493
+  type: 'test'
+  ...
+# Subtest: analytic uniform drag: position, momentum and heat against exact solution
+ok 274 - analytic uniform drag: position, momentum and heat against exact solution
+  ---
+  duration_ms: 2.294146
+  type: 'test'
+  ...
+# Subtest: zero drag gives ballistic translation without heat
+ok 275 - zero drag gives ballistic translation without heat
+  ---
+  duration_ms: 4.891221
+  type: 'test'
+  ...
+# Subtest: tiny drag stable drift and large drag equilibrium
+ok 276 - tiny drag stable drift and large drag equilibrium
+  ---
+  duration_ms: 3.130269
+  type: 'test'
+  ...
+# Subtest: nonzero uniform flow exact drag
+ok 277 - nonzero uniform flow exact drag
+  ---
+  duration_ms: 2.155976
+  type: 'test'
+  ...
+# Subtest: analytic checkpoint, random access and detached state
+ok 278 - analytic checkpoint, random access and detached state
+  ---
+  duration_ms: 4.021225
+  type: 'test'
+  ...
+# Subtest: analytic refuses nonuniform fields, elastic bars, heat exchange, feedback, and external work
+ok 279 - analytic refuses nonuniform fields, elastic bars, heat exchange, feedback, and external work
+  ---
+  duration_ms: 14.605275
+  type: 'test'
+  ...
+# Subtest: split integrator converges to exact continuous position, not just endpoint velocity
+ok 280 - split integrator converges to exact continuous position, not just endpoint velocity
+  ---
+  duration_ms: 77.698295
+  type: 'test'
+  ...
+# Subtest: legacy MATTER independent exact mass and heat audit
+ok 281 - legacy MATTER independent exact mass and heat audit
+  ---
+  duration_ms: 10.468343
+  type: 'test'
+  ...
+# Subtest: linear MECHANICS independent energy check
+ok 282 - linear MECHANICS independent energy check
+  ---
+  duration_ms: 3.991168
+  type: 'test'
+  ...
+# Subtest: historical thermal pair rejects long clock mismatch too
+ok 283 - historical thermal pair rejects long clock mismatch too
+  ---
+  duration_ms: 5.728306
+  type: 'test'
+  ...
+# Subtest: closed audit rejects separately initialized epochs
+ok 284 - closed audit rejects separately initialized epochs
+  ---
+  duration_ms: 7.235943
+  type: 'test'
+  ...
+1..284
+# tests 284
+# suites 0
+# pass 284
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5743.111211
+=== m/MORPHOS ===
+
+> @arkhe/morphos@1.1.2 test
+> node --test
+
+TAP version 13
+# Subtest: animal posing is independent of renderer and body simulation; wings rest on land
+ok 1 - animal posing is independent of renderer and body simulation; wings rest on land
+  ---
+  duration_ms: 1.685831
+  type: 'test'
+  ...
+# Subtest: arbitrary rig: bipeds and quadrupeds share evaluator
+ok 2 - arbitrary rig: bipeds and quadrupeds share evaluator
+  ---
+  duration_ms: 176.112632
+  type: 'test'
+  ...
+# Subtest: hierarchical FK with world rotation and translation, exact rigid sockets
+ok 3 - hierarchical FK with world rotation and translation, exact rigid sockets
+  ---
+  duration_ms: 86.936695
+  type: 'test'
+  ...
+# Subtest: 101 phases keep artifact grip coincident through motion
+ok 4 - 101 phases keep artifact grip coincident through motion
+  ---
+  duration_ms: 3442.788769
+  type: 'test'
+  ...
+# Subtest: rebind both hands and back, detach without modifying source or design
+ok 5 - rebind both hands and back, detach without modifying source or design
+  ---
+  duration_ms: 212.92447
+  type: 'test'
+  ...
+# Subtest: segmented garment has unique object identity and independent rigid pieces
+ok 6 - segmented garment has unique object identity and independent rigid pieces
+  ---
+  duration_ms: 133.354157
+  type: 'test'
+  ...
+# Subtest: secondary grip mismatch reported without moving primary; compatible grip passes
+ok 7 - secondary grip mismatch reported without moving primary; compatible grip passes
+  ---
+  duration_ms: 145.561067
+  type: 'test'
+  ...
+# Subtest: unknown action fallback explicit, never changes requested action
+ok 8 - unknown action fallback explicit, never changes requested action
+  ---
+  duration_ms: 27.907085
+  type: 'test'
+  ...
+# Subtest: limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+ok 9 - limits and overrides: fixed, hinge, ball, invalid phase, unknown joint
+  ---
+  duration_ms: 43.875578
+  type: 'test'
+  ...
+# Subtest: ball interpolation stays inside cone even for opposite axes
+ok 10 - ball interpolation stays inside cone even for opposite axes
+  ---
+  duration_ms: 187.881244
+  type: 'test'
+  ...
+# Subtest: profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+ok 11 - profile rejects cycles, missing parent, duplicate joints, nonrigid rest, invalid tracks
+  ---
+  duration_ms: 8.572108
+  type: 'test'
+  ...
+# Subtest: invalid references, duplicate ownership, bindings and sockets rejected
+ok 12 - invalid references, duplicate ownership, bindings and sockets rejected
+  ---
+  duration_ms: 101.201122
+  type: 'test'
+  ...
+# Subtest: bounds recomputed from posed vertices and overlap candidates are conservative
+ok 13 - bounds recomputed from posed vertices and overlap candidates are conservative
+  ---
+  duration_ms: 39.020604
+  type: 'test'
+  ...
+# Subtest: prepared profile and output detached; identity independent appearance hash
+ok 14 - prepared profile and output detached; identity independent appearance hash
+  ---
+  duration_ms: 88.679143
+  type: 'test'
+  ...
+# Subtest: pose repeatability, input order independence, valid render keys
+ok 15 - pose repeatability, input order independence, valid render keys
+  ---
+  duration_ms: 106.140505
+  type: 'test'
+  ...
+# Subtest: invalid world extent and aggregate triangle budget are rejected
+ok 16 - invalid world extent and aggregate triangle budget are rejected
+  ---
+  duration_ms: 243.362198
+  type: 'test'
+  ...
+# Subtest: no authority: candidate, no physical approval
+ok 17 - no authority: candidate, no physical approval
+  ---
+  duration_ms: 15.737735
+  type: 'test'
+  ...
+# Subtest: unknown physical ref never sent to authority
+ok 18 - unknown physical ref never sent to authority
+  ---
+  duration_ms: 31.100947
+  type: 'test'
+  ...
+# Subtest: exact cut accounting and energy debit, laboratory remains candidate
+ok 19 - exact cut accounting and energy debit, laboratory remains candidate
+  ---
+  duration_ms: 24.584799
+  type: 'test'
+  ...
+# Subtest: same id same content is idempotent, altered request conflicts
+ok 20 - same id same content is idempotent, altered request conflicts
+  ---
+  duration_ms: 33.508015
+  type: 'test'
+  ...
+# Subtest: two simultaneous reservations cannot lock same input
+ok 21 - two simultaneous reservations cannot lock same input
+  ---
+  duration_ms: 39.483316
+  type: 'test'
+  ...
+# Subtest: reservation holds budget; cancellation releases without debit
+ok 22 - reservation holds budget; cancellation releases without debit
+  ---
+  duration_ms: 22.158785
+  type: 'test'
+  ...
+# Subtest: owner revision and initial geometry validated by domain
+ok 23 - owner revision and initial geometry validated by domain
+  ---
+  duration_ms: 24.964353
+  type: 'test'
+  ...
+# Subtest: unsupported transform releases lock; no material or energy changes
+ok 24 - unsupported transform releases lock; no material or energy changes
+  ---
+  duration_ms: 14.685926
+  type: 'test'
+  ...
+# Subtest: commit before evaluation rejected atomically; insufficient budget releases
+ok 25 - commit before evaluation rejected atomically; insufficient budget releases
+  ---
+  duration_ms: 15.306194
+  type: 'test'
+  ...
+# Subtest: tampered candidate or balance rejected before reservation
+ok 26 - tampered candidate or balance rejected before reservation
+  ---
+  duration_ms: 44.600862
+  type: 'test'
+  ...
+# Subtest: exact per-material balances reject duplicate and overflow
+ok 27 - exact per-material balances reject duplicate and overflow
+  ---
+  duration_ms: 0.992937
+  type: 'test'
+  ...
+# Subtest: restore replays reservation and committed transactions, rejects forged snapshot
+ok 28 - restore replays reservation and committed transactions, rejects forged snapshot
+  ---
+  duration_ms: 87.603346
+  type: 'test'
+  ...
+# Subtest: lost commit response recovered by status without double debit
+ok 29 - lost commit response recovered by status without double debit
+  ---
+  duration_ms: 13.402573
+  type: 'test'
+  ...
+# Subtest: production client refuses laboratory scope even if receipt committed
+ok 30 - production client refuses laboratory scope even if receipt committed
+  ---
+  duration_ms: 32.014224
+  type: 'test'
+  ...
+# Subtest: receipt must bind full proposal and conserve mass
+ok 31 - receipt must bind full proposal and conserve mass
+  ---
+  duration_ms: 50.199544
+  type: 'test'
+  ...
+# Subtest: 64 generated cuts conserve integer mass, repeated commit does not change domain
+ok 32 - 64 generated cuts conserve integer mass, repeated commit does not change domain
+  ---
+  duration_ms: 2026.823464
+  type: 'test'
+  ...
+# Subtest: drill and mixed materials conserve each revision separately
+ok 33 - drill and mixed materials conserve each revision separately
+  ---
+  duration_ms: 80.452775
+  type: 'test'
+  ...
+# Subtest: successive transactions consume the actual prior output exactly once
+ok 34 - successive transactions consume the actual prior output exactly once
+  ---
+  duration_ms: 29.341266
+  type: 'test'
+  ...
+# Subtest: rendering candidate and repeated inspection never mutate inventory
+ok 35 - rendering candidate and repeated inspection never mutate inventory
+  ---
+  duration_ms: 120.146232
+  type: 'test'
+  ...
+# Subtest: cut preserves both pieces, reports kerf and increments revision without mutation
+ok 36 - cut preserves both pieces, reports kerf and increments revision without mutation
+  ---
+  duration_ms: 28.870892
+  type: 'test'
+  ...
+# Subtest: 64 generated cuts conserve analytic part sums under nonuniform parent scales
+ok 37 - 64 generated cuts conserve analytic part sums under nonuniform parent scales
+  ---
+  duration_ms: 184.751913
+  type: 'test'
+  ...
+# Subtest: convex oblique contour clipped by plane; zero kerf retains area
+ok 38 - convex oblique contour clipped by plane; zero kerf retains area
+  ---
+  duration_ms: 3.905828
+  type: 'test'
+  ...
+# Subtest: perforation sectors cover rectangle minus actual polygonal aperture
+ok 39 - perforation sectors cover rectangle minus actual polygonal aperture
+  ---
+  duration_ms: 92.453732
+  type: 'test'
+  ...
+# Subtest: 24 off-center perforations preserve volume and center is transparent in top view
+ok 40 - 24 off-center perforations preserve volume and center is transparent in top view
+  ---
+  duration_ms: 211.297636
+  type: 'test'
+  ...
+# Subtest: fold preserves analytic sums and hinge line for 31 angles
+ok 41 - fold preserves analytic sums and hinge line for 31 angles
+  ---
+  duration_ms: 75.312017
+  type: 'test'
+  ...
+# Subtest: wind preserves discrete local centerline length, not tube volume
+ok 42 - wind preserves discrete local centerline length, not tube volume
+  ---
+  duration_ms: 22.869983
+  type: 'test'
+  ...
+# Subtest: braid accepts two to four equal strands, preserves each material identity
+ok 43 - braid accepts two to four equal strands, preserves each material identity
+  ---
+  duration_ms: 205.796489
+  type: 'test'
+  ...
+# Subtest: group and detach keep all geometry and sockets at same world coordinates
+ok 44 - group and detach keep all geometry and sockets at same world coordinates
+  ---
+  duration_ms: 6.165383
+  type: 'test'
+  ...
+# Subtest: stack aligns layers with chosen gap and preserves volumes
+ok 45 - stack aligns layers with chosen gap and preserves volumes
+  ---
+  duration_ms: 1.896399
+  type: 'test'
+  ...
+# Subtest: place preserves scale and changes only local placement
+ok 46 - place preserves scale and changes only local placement
+  ---
+  duration_ms: 0.980665
+  type: 'test'
+  ...
+# Subtest: unknown runtime material inherited by generated parts; source registry unchanged
+ok 47 - unknown runtime material inherited by generated parts; source registry unchanged
+  ---
+  duration_ms: 5.887109
+  type: 'test'
+  ...
+# Subtest: strict rejects degenerate geometry, unsupported case, nonfinite and extra fields
+ok 48 - strict rejects degenerate geometry, unsupported case, nonfinite and extra fields
+  ---
+  duration_ms: 8.288638
+  type: 'test'
+  ...
+# Subtest: reject topology changes with unmapped sockets, ID conflicts and nonleaf nodes
+ok 49 - reject topology changes with unmapped sockets, ID conflicts and nonleaf nodes
+  ---
+  duration_ms: 5.222368
+  type: 'test'
+  ...
+# Subtest: reject insufficient length, mismatched strand frames and unequal lengths
+ok 50 - reject insufficient length, mismatched strand frames and unequal lengths
+  ---
+  duration_ms: 2.567331
+  type: 'test'
+  ...
+# Subtest: atomic multi-step journal replay and tamper rejection
+ok 51 - atomic multi-step journal replay and tamper rejection
+  ---
+  duration_ms: 8.404716
+  type: 'test'
+  ...
+# Subtest: canonical source node and key order has no effect; no prior result mutation
+ok 52 - canonical source node and key order has no effect; no prior result mutation
+  ---
+  duration_ms: 22.779266
+  type: 'test'
+  ...
+# Subtest: three-strand over-under plait preserves each length and has alternating crossing heights
+ok 53 - three-strand over-under plait preserves each length and has alternating crossing heights
+  ---
+  duration_ms: 23.652519
+  type: 'test'
+  ...
+# Subtest: MOR-001 canonical key, node order, object field order and detached output
+ok 54 - MOR-001 canonical key, node order, object field order and detached output
+  ---
+  duration_ms: 51.823861
+  type: 'test'
+  ...
+# Subtest: MOR-002 runtime material arbitrary id and immutable revision
+ok 55 - MOR-002 runtime material arbitrary id and immutable revision
+  ---
+  duration_ms: 5.921253
+  type: 'test'
+  ...
+# Subtest: unknown visual and unfamiliar structure fallback
+ok 56 - unknown visual and unfamiliar structure fallback
+  ---
+  duration_ms: 1.674461
+  type: 'test'
+  ...
+# Subtest: MOR-003 rejects invalid and unsafe material
+ok 57 - MOR-003 rejects invalid and unsafe material
+  ---
+  duration_ms: 0.5738
+  type: 'test'
+  ...
+# Subtest: reject missing material, dimensions, transforms, references, joints
+ok 58 - reject missing material, dimensions, transforms, references, joints
+  ---
+  duration_ms: 9.207417
+  type: 'test'
+  ...
+# Subtest: reject cycles, duplicate nodes, root parent and depth
+ok 59 - reject cycles, duplicate nodes, root parent and depth
+  ---
+  duration_ms: 6.783866
+  type: 'test'
+  ...
+# Subtest: reject node, triangle, extent and request budgets
+ok 60 - reject node, triangle, extent and request budgets
+  ---
+  duration_ms: 76.45366
+  type: 'test'
+  ...
+# Subtest: MOR-004 six primitives, analytic volumes and valid oriented mesh
+ok 61 - MOR-004 six primitives, analytic volumes and valid oriented mesh
+  ---
+  duration_ms: 22.407958
+  type: 'test'
+  ...
+# Subtest: sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+ok 62 - sheet rejects crossing or degenerate; tube rejects folded/self-crossing
+  ---
+  duration_ms: 5.85621
+  type: 'test'
+  ...
+# Subtest: scaling volume determinant; overlap not summed
+ok 63 - scaling volume determinant; overlap not summed
+  ---
+  duration_ms: 1.608587
+  type: 'test'
+  ...
+# Subtest: MOR-005 attachment equation matches position and orientation through poses
+ok 64 - MOR-005 attachment equation matches position and orientation through poses
+  ---
+  duration_ms: 314.202988
+  type: 'test'
+  ...
+# Subtest: reject nonrigid or absent socket
+ok 65 - reject nonrigid or absent socket
+  ---
+  duration_ms: 2.700291
+  type: 'test'
+  ...
+# Subtest: MOR-006 appearance leaves source objects unchanged
+ok 66 - MOR-006 appearance leaves source objects unchanged
+  ---
+  duration_ms: 40.39714
+  type: 'test'
+  ...
+# Subtest: MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+ok 67 - MOR-010 candidate status not promoted; missing physical ref blocks confirmed
+  ---
+  duration_ms: 2.624819
+  type: 'test'
+  ...
+# Subtest: MOR-008 cache exact-content collision isolation, LRU and byte bound
+ok 68 - MOR-008 cache exact-content collision isolation, LRU and byte bound
+  ---
+  duration_ms: 0.365208
+  type: 'test'
+  ...
+# Subtest: render key deterministic and view/revision sensitive
+ok 69 - render key deterministic and view/revision sensitive
+  ---
+  duration_ms: 0.305414
+  type: 'test'
+  ...
+# Subtest: bounded generative regression 64 arbitrary graphs
+ok 70 - bounded generative regression 64 arbitrary graphs
+  ---
+  duration_ms: 130.102627
+  type: 'test'
+  ...
+# Subtest: opaque depth independent of triangle submission order for distinct depths
+ok 71 - opaque depth independent of triangle submission order for distinct depths
+  ---
+  duration_ms: 72.115681
+  type: 'test'
+  ...
+# Subtest: crossing surfaces use interpolated pixel depth rather than triangle centroid
+ok 72 - crossing surfaces use interpolated pixel depth rather than triangle centroid
+  ---
+  duration_ms: 8.791033
+  type: 'test'
+  ...
+# Subtest: translucent layers sorted by pixel depth, opaque occludes rear layers
+ok 73 - translucent layers sorted by pixel depth, opaque occludes rear layers
+  ---
+  duration_ms: 288.606621
+  type: 'test'
+  ...
+# Subtest: single translucent quad has no double alpha seam; empty background is zero
+ok 74 - single translucent quad has no double alpha seam; empty background is zero
+  ---
+  duration_ms: 84.95849
+  type: 'test'
+  ...
+# Subtest: zero opacity yields truly transparent RGBA; empty scene supported
+ok 75 - zero opacity yields truly transparent RGBA; empty scene supported
+  ---
+  duration_ms: 2.477031
+  type: 'test'
+  ...
+# Subtest: frame includes long object and origin; pivot preserves metric projection
+ok 76 - frame includes long object and origin; pivot preserves metric projection
+  ---
+  duration_ms: 5.359366
+  type: 'test'
+  ...
+# Subtest: quantization handles wrap, extremes, and phase endpoints
+ok 77 - quantization handles wrap, extremes, and phase endpoints
+  ---
+  duration_ms: 1.224735
+  type: 'test'
+  ...
+# Subtest: all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+ok 78 - all 24 directions/elevations on both anatomical profiles yield RGBA sprites with transparent margins
+  ---
+  duration_ms: 3317.491264
+  type: 'test'
+  ...
+# Subtest: identical equipped appearances share cache without recomposition; detached output
+ok 79 - identical equipped appearances share cache without recomposition; detached output
+  ---
+  duration_ms: 239.316494
+  type: 'test'
+  ...
+# Subtest: different equipment, materials, phase and view invalidate exact keys
+ok 80 - different equipment, materials, phase and view invalidate exact keys
+  ---
+  duration_ms: 198.456681
+  type: 'test'
+  ...
+# Subtest: prepared input is immutable, cache does not mutate profile or pose
+ok 81 - prepared input is immutable, cache does not mutate profile or pose
+  ---
+  duration_ms: 146.152496
+  type: 'test'
+  ...
+# Subtest: LRU bounded by payload plus key, oversized bypass and eviction
+ok 82 - LRU bounded by payload plus key, oversized bypass and eviction
+  ---
+  duration_ms: 330.317017
+  type: 'test'
+  ...
+# Subtest: scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+ok 83 - scheduler shares jobs, serves priority, rejects stale revision and frees consumers
+  ---
+  duration_ms: 197.679209
+  type: 'test'
+  ...
+# Subtest: late active result cannot replace newer revision; queue capacity and cancellation
+ok 84 - late active result cannot replace newer revision; queue capacity and cancellation
+  ---
+  duration_ms: 118.646163
+  type: 'test'
+  ...
+# Subtest: reset cancels active work and allows regeneration without stale cache insert
+ok 85 - reset cancels active work and allows regeneration without stale cache insert
+  ---
+  duration_ms: 112.270545
+  type: 'test'
+  ...
+# Subtest: invalid mesh, invalid view and excessive transparency reject explicitly
+ok 86 - invalid mesh, invalid view and excessive transparency reject explicitly
+  ---
+  duration_ms: 262.888114
+  type: 'test'
+  ...
+# Subtest: new runtime material changes sprite without a new recipe or material branch
+ok 87 - new runtime material changes sprite without a new recipe or material branch
+  ---
+  duration_ms: 192.957064
+  type: 'test'
+  ...
+# Subtest: 512px frame has correct pixel size, metric extent and alpha margins
+ok 88 - 512px frame has correct pixel size, metric extent and alpha margins
+  ---
+  duration_ms: 84.342735
+  type: 'test'
+  ...
+# Subtest: procedural morphology is portable, deterministic and parent ordered
+ok 89 - procedural morphology is portable, deterministic and parent ordered
+  ---
+  duration_ms: 3.766078
+  type: 'test'
+  ...
+# Subtest: sex, childhood proportions and elder hair have explicit visual variants
+ok 90 - sex, childhood proportions and elder hair have explicit visual variants
+  ---
+  duration_ms: 0.695198
+  type: 'test'
+  ...
+# Subtest: covered thighs use one cloth surface, lower leg is articulated separately
+ok 91 - covered thighs use one cloth surface, lower leg is articulated separately
+  ---
+  duration_ms: 0.231465
+  type: 'test'
+  ...
+# Subtest: stance foot is fixed in world coordinates during straight motion
+ok 92 - stance foot is fixed in world coordinates during straight motion
+  ---
+  duration_ms: 3.086789
+  type: 'test'
+  ...
+# Subtest: IK endpoints agree with requested ground contacts for full cycle
+ok 93 - IK endpoints agree with requested ground contacts for full cycle
+  ---
+  duration_ms: 2.872766
+  type: 'test'
+  ...
+# Subtest: stationary pose and held grip independent of wall clock
+ok 94 - stationary pose and held grip independent of wall clock
+  ---
+  duration_ms: 0.301979
+  type: 'test'
+  ...
+# Subtest: CPU projection command stream deterministic, cleared and framed
+ok 95 - CPU projection command stream deterministic, cleared and framed
+  ---
+  duration_ms: 41.375731
+  type: 'test'
+  ...
+# Subtest: CPU projection reacts to pose and view without mutation
+ok 96 - CPU projection reacts to pose and view without mutation
+  ---
+  duration_ms: 270.337782
+  type: 'test'
+  ...
+# Subtest: CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+ok 97 - CORPUS Canvas command stream for biped and quadruped, pose and view coherent
+  ---
+  duration_ms: 1015.828817
+  type: 'test'
+  ...
+# Subtest: capabilities separates SDK, compiler and physical authority
+ok 98 - capabilities separates SDK, compiler and physical authority
+  ---
+  duration_ms: 36.176101
+  type: 'test'
+  ...
+# Subtest: strict envelope and invalid command leave session unchanged
+ok 99 - strict envelope and invalid command leave session unchanged
+  ---
+  duration_ms: 0.998078
+  type: 'test'
+  ...
+# Subtest: runtime materials immutable, idempotent and detached
+ok 100 - runtime materials immutable, idempotent and detached
+  ---
+  duration_ms: 8.89699
+  type: 'test'
+  ...
+# Subtest: snapshot restoration is atomic, portable and resets cache
+ok 101 - snapshot restoration is atomic, portable and resets cache
+  ---
+  duration_ms: 51.859689
+  type: 'test'
+  ...
+# Subtest: 64 generated designs match legacy compiler exactly
+ok 102 - 64 generated designs match legacy compiler exactly
+  ---
+  duration_ms: 111.295936
+  type: 'test'
+  ...
+# Subtest: FORM journals remain exactly compatible and tampering rejects
+ok 103 - FORM journals remain exactly compatible and tampering rejects
+  ---
+  duration_ms: 44.757007
+  type: 'test'
+  ...
+# Subtest: CORPUS scene matches direct API for multiple poses
+ok 104 - CORPUS scene matches direct API for multiple poses
+  ---
+  duration_ms: 1204.797487
+  type: 'test'
+  ...
+# Subtest: RGBA cache matches original and returned pixels are detached
+ok 105 - RGBA cache matches original and returned pixels are detached
+  ---
+  duration_ms: 724.304574
+  type: 'test'
+  ...
+# Subtest: fabrication preparation is candidate only and registry does not mutate
+ok 106 - fabrication preparation is candidate only and registry does not mutate
+  ---
+  duration_ms: 8.022334
+  type: 'test'
+  ...
+# Subtest: client rejects concurrent calls and invalid transport response
+ok 107 - client rejects concurrent calls and invalid transport response
+  ---
+  duration_ms: 0.731146
+  type: 'test'
+  ...
+# Subtest: real worker transfers RGBA8 and restores portable session
+ok 108 - real worker transfers RGBA8 and restores portable session
+  ---
+  duration_ms: 363.361421
+  type: 'test'
+  ...
+# Subtest: worker cache remains valid after transfer of returned buffers
+ok 109 - worker cache remains valid after transfer of returned buffers
+  ---
+  duration_ms: 331.394203
+  type: 'test'
+  ...
+1..109
+# tests 109
+# suites 0
+# pass 109
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8290.437386

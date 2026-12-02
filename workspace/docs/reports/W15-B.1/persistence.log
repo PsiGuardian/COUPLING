@@ -1,0 +1,106 @@
+
+> arkhe-w9-persistence@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# (node:11685) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: restart deterministic and idempotent
+ok 1 - restart deterministic and idempotent
+  ---
+  duration_ms: 913.995652
+  type: 'test'
+  ...
+# Subtest: failure recovery after-intent
+ok 2 - failure recovery after-intent
+  ---
+  duration_ms: 101.336885
+  type: 'test'
+  ...
+# Subtest: failure recovery after-apply
+ok 3 - failure recovery after-apply
+  ---
+  duration_ms: 108.838948
+  type: 'test'
+  ...
+# Subtest: failure recovery before-commit
+ok 4 - failure recovery before-commit
+  ---
+  duration_ms: 78.657475
+  type: 'test'
+  ...
+# Subtest: failure recovery after-commit
+ok 5 - failure recovery after-commit
+  ---
+  duration_ms: 106.796976
+  type: 'test'
+  ...
+# Subtest: portable export import and tampering
+ok 6 - portable export import and tampering
+  ---
+  duration_ms: 146.074367
+  type: 'test'
+  ...
+# Subtest: journal tampering detected
+ok 7 - journal tampering detected
+  ---
+  duration_ms: 32.215532
+  type: 'test'
+  ...
+# Subtest: two handles stale revisions and duplicate requests
+ok 8 - two handles stale revisions and duplicate requests
+  ---
+  duration_ms: 110.814865
+  type: 'test'
+  ...
+# Subtest: invalid commands leave no pending intent
+ok 9 - invalid commands leave no pending intent
+  ---
+  duration_ms: 30.97809
+  type: 'test'
+  ...
+# Subtest: W8 legacy checkpoint exact migration
+ok 10 - W8 legacy checkpoint exact migration
+  ---
+  duration_ms: 5490.477417
+  type: 'test'
+  ...
+# Subtest: equipment and camera survive restart
+ok 11 - equipment and camera survive restart
+  ---
+  duration_ms: 129.118134
+  type: 'test'
+  ...
+# Subtest: SIGKILL recovery after-intent
+ok 12 - SIGKILL recovery after-intent
+  ---
+  duration_ms: 191.735612
+  type: 'test'
+  ...
+# Subtest: SIGKILL recovery before-commit
+ok 13 - SIGKILL recovery before-commit
+  ---
+  duration_ms: 357.199843
+  type: 'test'
+  ...
+# Subtest: SIGKILL recovery after-commit
+ok 14 - SIGKILL recovery after-commit
+  ---
+  duration_ms: 270.94517
+  type: 'test'
+  ...
+# Subtest: real W10 portable v1 migration verifies full legacy hash chain and publishes v2
+ok 15 - real W10 portable v1 migration verifies full legacy hash chain and publishes v2
+  ---
+  duration_ms: 122.141946
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8589.106297

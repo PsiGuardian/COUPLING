@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+ok 1 - prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+  ---
+  duration_ms: 901.029321
+  type: 'test'
+  ...
+# Subtest: delayed directional front uses current native positions, not emission target snapshot
+ok 2 - delayed directional front uses current native positions, not emission target snapshot
+  ---
+  duration_ms: 0.676293
+  type: 'test'
+  ...
+# Subtest: intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+ok 3 - intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+  ---
+  duration_ms: 124.470573
+  type: 'test'
+  ...
+# Subtest: invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+ok 4 - invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+  ---
+  duration_ms: 156.536929
+  type: 'test'
+  ...
+# Subtest: distinct fixed origins overlap at actual recipient and compose across families
+ok 5 - distinct fixed origins overlap at actual recipient and compose across families
+  ---
+  duration_ms: 139.90361
+  type: 'test'
+  ...
+# Subtest: radial band: moving annulus, sector, distance and attenuation
+ok 6 - radial band: moving annulus, sector, distance and attenuation
+  ---
+  duration_ms: 1.643023
+  type: 'test'
+  ...
+# Subtest: radial band rejects malformed geometry
+ok 7 - radial band rejects malformed geometry
+  ---
+  duration_ms: 1.082077
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1486.277259

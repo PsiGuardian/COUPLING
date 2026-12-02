@@ -1,0 +1,27 @@
+// W9 host-only state. No mutation of the four independent engines.
+import {createHash} from 'node:crypto';
+import {NativeEmergence} from '../../emergence/src/host.js';
+import {MAX_TICKS} from '../../emergence/src/policy.js';
+import {visualRegistry} from '../../adapters/fabrication/src/fixture.js';
+import {project} from '../../src/projection.js';
+export const VERSION=2, MAX_REVISIONS=2048, MAX_SNAPSHOT_BYTES=32*1024*1024;
+export const requireThat=(v,m)=>{if(!v)throw Error('W9: '+m)};
+const nat=(n,min,max)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
+const strId=s=>typeof s==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(s);
+const obj=x=>x!==null&&typeof x==='object'&&Object.getPrototypeOf(x)===Object.prototype;
+const fields=(x,allowed)=>requireThat(obj(x)&&Object.keys(x).every(k=>allowed.includes(k)),'invalid fields');
+// Hash canonical JSON, with explicit versioning. This is integrity, not authentication.
+export function canonical(v){if(v===null||typeof v==='string'||typeof v==='boolean'||typeof v==='number'&&Number.isFinite(v))return JSON.stringify(v);if(Array.isArray(v))return '['+v.map(canonical).join(',')+']';requireThat(obj(v),'non-JSON state');return '{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}';}
+export const hash=v=>createHash('sha256').update(canonical(v)).digest('hex');
+export function configOf(x={}){fields(x,['seed','mode','policy','population','energyUJ']);const c={seed:27,mode:'theta',policy:'adaptive',population:12,energyUJ:20000000,...x};requireThat(nat(c.seed,0,0xffffffff)&&['random','grh','theta'].includes(c.mode)&&['random','adaptive'].includes(c.policy)&&nat(c.population,1,80)&&nat(c.energyUJ,0,1000000000),'invalid config');return c;}
+export function commandOf(x){fields(x,['id','expectedRevision','kind','args']);requireThat(strId(x.id)&&nat(x.expectedRevision,0,MAX_REVISIONS-1),'invalid request identity/revision');const a=x.args;switch(x.kind){case 'step':fields(a,[]);break;case 'select':fields(a,['agentId']);requireThat(a.agentId===null||nat(a.agentId,1,Number.MAX_SAFE_INTEGER),'invalid selection');break;case 'camera':fields(a,['yaw','pitch','distance']);requireThat(Number.isFinite(a.yaw)&&a.yaw>=-180&&a.yaw<=180&&Number.isFinite(a.pitch)&&a.pitch>=-85&&a.pitch<=85&&Number.isFinite(a.distance)&&a.distance>=1&&a.distance<=200,'invalid camera');break;case 'equip':fields(a,['agentId','itemId','socket']);requireThat(nat(a.agentId,1,Number.MAX_SAFE_INTEGER)&&strId(a.itemId)&&['hand.L','hand.R','back'].includes(a.socket),'invalid binding');break;case 'unequip':fields(a,['agentId']);requireThat(nat(a.agentId,1,Number.MAX_SAFE_INTEGER),'invalid agent');break;default:throw Error('W9: unsupported command');}return structuredClone(x);}
+export class WorldState {
+ #world;#bindings=[];#selected=null;#camera={yaw:0,pitch:35,distance:25};#registry;
+ constructor(world){this.#world=world;this.#registry=visualRegistry().snapshot();}
+ static async create(config){return new WorldState(await NativeEmergence.create(config));}
+ async validate(c){if(c.kind==='step'){requireThat(this.#world.report().tick<MAX_TICKS,'tick budget');return;}const a=c.args;if(c.kind==='select'&&a.agentId!==null||c.kind==='equip'||c.kind==='unequip'){requireThat((await this.#world.observe()).agents.some(v=>v.id===a.agentId),'agent not alive');}if(c.kind==='equip'){await this.#world.appearance(a.agentId,a.itemId,a.socket);} }
+ async apply(c){await this.validate(c);const a=c.args;switch(c.kind){case 'step':{await this.#world.step();const live=new Set((await this.#world.observe()).agents.map(v=>v.id)),stock=new Map((await this.#world.inventory()).map(v=>[v.id,v]));this.#bindings=this.#bindings.filter(b=>live.has(b.agentId)&&stock.get(b.itemId)?.owner==='agent:'+b.agentId);if(!live.has(this.#selected))this.#selected=null;break;}case 'select':this.#selected=a.agentId;break;case 'camera':this.#camera=structuredClone(a);break;case 'equip':this.#bindings=this.#bindings.filter(b=>b.agentId!==a.agentId);this.#bindings.push(structuredClone(a));this.#bindings.sort((a,b)=>a.agentId-b.agentId);break;case 'unequip':this.#bindings=this.#bindings.filter(b=>b.agentId!==a.agentId);break;}}
+ async snapshot(){const w=await this.#world.checkpoint();if(w.zeta.engineVersion==='1.7.2'){requireThat(!w.zeta.journal.some(m=>m.command==='motorStep'),'motor commands not supported in historical persistence');w.zeta.engineVersion='1.7.1';w.zeta.checkpoint.engine.version='1.7.1';}const observation=await this.#world.observe();const stock=await this.#world.inventory(),byId=new Map(stock.map(i=>[i.id,i]));const bindings=[];for(const b of this.#bindings){const a=await this.#world.appearance(b.agentId,b.itemId,b.socket);bindings.push({...b,operationId:a.operationId,itemHash:hash(byId.get(b.itemId))});}const state={version:VERSION,engines:{zeta:'1.7.1',hydros:'1.0.0',morphos:'1.0.0',arkhe:'0.0.8',host:'W11-A:0.2.0'},tick:w.policy.tick,zeta:w.zeta,hydros:w.hydros,emergence:w.policy,morphos:{visualRegistry:this.#registry,bindings},arkhe:{scope:'W4-projection-only',selection:this.#selected,camera:this.#camera,projection:project(observation)}};const raw=canonical(state);requireThat(Buffer.byteLength(raw)<=MAX_SNAPSHOT_BYTES,'snapshot budget');return JSON.parse(raw);}
+ async appearance(agentId){const b=this.#bindings.find(b=>b.agentId===agentId);requireThat(b,'no equipment binding');return this.#world.appearance(b.agentId,b.itemId,b.socket);}
+ async inventory(){return this.#world.inventory();}
+}

@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+ok 1 - prepaid front has no instantaneous target; native receipts, quota, attenuation and exact replay
+  ---
+  duration_ms: 890.746051
+  type: 'test'
+  ...
+# Subtest: delayed directional front uses current native positions, not emission target snapshot
+ok 2 - delayed directional front uses current native positions, not emission target snapshot
+  ---
+  duration_ms: 0.949403
+  type: 'test'
+  ...
+# Subtest: intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+ok 3 - intersecting fronts deliver opposite signs to native HARMONIA and cancel only future reception
+  ---
+  duration_ms: 109.453306
+  type: 'test'
+  ...
+# Subtest: invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+ok 4 - invalid grammar, budget, horizon and linked targets handled without unauthorized spending
+  ---
+  duration_ms: 153.723097
+  type: 'test'
+  ...
+# Subtest: distinct fixed origins overlap at actual recipient and compose across families
+ok 5 - distinct fixed origins overlap at actual recipient and compose across families
+  ---
+  duration_ms: 107.296501
+  type: 'test'
+  ...
+# Subtest: native trajectory crossing is detected at sub-tick time and fictional medium only attenuates
+ok 6 - native trajectory crossing is detected at sub-tick time and fictional medium only attenuates
+  ---
+  duration_ms: 0.423679
+  type: 'test'
+  ...
+# Subtest: several fronts commit one native batch per tick and retain exact replay
+ok 7 - several fronts commit one native batch per tick and retain exact replay
+  ---
+  duration_ms: 212.636329
+  type: 'test'
+  ...
+# Subtest: radial band: moving annulus, sector, distance and attenuation
+ok 8 - radial band: moving annulus, sector, distance and attenuation
+  ---
+  duration_ms: 1.463969
+  type: 'test'
+  ...
+# Subtest: radial band rejects malformed geometry
+ok 9 - radial band rejects malformed geometry
+  ---
+  duration_ms: 0.600507
+  type: 'test'
+  ...
+# Subtest: swept contact detects a complete crossing missed by endpoint sampling
+ok 10 - swept contact detects a complete crossing missed by endpoint sampling
+  ---
+  duration_ms: 0.501867
+  type: 'test'
+  ...
+# Subtest: sweep handles sector rejection, stationary point, co-moving point and truncated last tick
+ok 11 - sweep handles sector rejection, stationary point, co-moving point and truncated last tick
+  ---
+  duration_ms: 0.325331
+  type: 'test'
+  ...
+# Subtest: segment medium length handles traversal, clipping, grazing and rejection
+ok 12 - segment medium length handles traversal, clipping, grazing and rejection
+  ---
+  duration_ms: 0.296417
+  type: 'test'
+  ...
+# Subtest: native multichannel bias alters actual decision scores independently and respects impossible choices
+ok 13 - native multichannel bias alters actual decision scores independently and respects impossible choices
+  ---
+  duration_ms: 9.488299
+  type: 'test'
+  ...
+# Subtest: integer composition independent of order with signed cancellation before clamping
+ok 14 - integer composition independent of order with signed cancellation before clamping
+  ---
+  duration_ms: 0.466584
+  type: 'test'
+  ...
+# Subtest: delay, pulse and alternation follow simulated tick, not wall time
+ok 15 - delay, pulse and alternation follow simulated tick, not wall time
+  ---
+  duration_ms: 8.165843
+  type: 'test'
+  ...
+# Subtest: atomic invalid batch, slots, exclusive legacy channel, no reproduction
+ok 16 - atomic invalid batch, slots, exclusive legacy channel, no reproduction
+  ---
+  duration_ms: 6.240849
+  type: 'test'
+  ...
+# Subtest: cancellation removes only one slot, restore validates exact ledger, continuation equal
+ok 17 - cancellation removes only one slot, restore validates exact ledger, continuation equal
+  ---
+  duration_ms: 13.115193
+  type: 'test'
+  ...
+# Subtest: expanded native batch admits more than 96 schedules atomically and still rejects overflow
+ok 18 - expanded native batch admits more than 96 schedules atomically and still rejects overflow
+  ---
+  duration_ms: 6.350054
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1654.583434

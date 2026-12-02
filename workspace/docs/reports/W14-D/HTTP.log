@@ -1,0 +1,15 @@
+9980 release.json OK {'ARKHE': '0.0.28', 'ZETA': '1.9.5', 'HYDROS': '1.0.7', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.19', 'THREE': '0.180.0'}
+9981 release.json OK {'ARKHE': '0.0.28', 'ZETA': '1.9.5', 'HYDROS': '1.0.7', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.19', 'THREE': '0.180.0'}
+9982 release.json OK {'ARKHE': '0.0.28', 'ZETA': '1.9.5', 'HYDROS': '1.0.7', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.19', 'THREE': '0.180.0'}
+9983 release.json OK {'ARKHE': '0.0.28', 'ZETA': '1.9.5', 'HYDROS': '1.0.7', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.19', 'THREE': '0.180.0'}
+9984 release.json OK {'ARKHE': '0.0.28', 'ZETA': '1.9.5', 'HYDROS': '1.0.7', 'MORPHOS': '1.1.4', 'COUPLING': '0.2.19', 'THREE': '0.180.0'}
+/Coupling/src/confluentia.js HTTP 200 3321 bytes SHA-256 OK
+/Coupling/src/psyche-session.js HTTP 200 10011 bytes SHA-256 OK
+/Coupling/adapters/hydros/front-geometry.js HTTP 200 60 bytes SHA-256 OK
+/HYDROS/radial-front.js HTTP 200 773 bytes SHA-256 OK
+/game/index.html HTTP 200 12927 bytes SHA-256 OK
+/game/js/main.js HTTP 200 30408 bytes SHA-256 OK
+/game/js/scene/oculus.js HTTP 200 15508 bytes SHA-256 OK
+/game/locales/fr.json HTTP 200 12508 bytes SHA-256 OK
+/game/locales/en.json HTTP 200 11635 bytes SHA-256 OK
+/game/assets/models/HUM-005.glb HTTP 200 1251708 bytes SHA-256 OK

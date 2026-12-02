@@ -1,0 +1,10 @@
+import {dependencies} from './adapters/zeta/bootstrap.js';
+import assert from 'node:assert/strict';
+import {ZetaClient,createSessionProtocol} from '../ZETA/src/sdk.js';
+import {CoupledObservation} from './src/session.js';
+const host=new CoupledObservation(new ZetaClient(createSessionProtocol(dependencies),{prefix:'arkhe-w3-demo'}));
+const start=await host.init();const id=start.view.actors[0].agentId;
+await host.psi({eventId:'psi-demo-1',agentId:id,intensity:.65,duration:40});
+const next=await host.step(64),report=await host.archive(),save=await host.save();
+const restored=await host.restore(save);assert.deepEqual(restored.view,next.view);
+console.log(JSON.stringify({version:'W3',tick:next.view.tick,initial:start.view.actors.length,population:next.view.actors.length,created:next.delta.created.length,removed:next.delta.removed.length,knowledge:report.retention,verifiedReplay:true},null,2));

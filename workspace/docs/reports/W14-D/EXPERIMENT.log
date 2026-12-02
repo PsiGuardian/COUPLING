@@ -1,0 +1,35 @@
+{
+  "emission": {
+    "version": 3,
+    "cost": 173,
+    "components": [
+      "Φ12"
+    ],
+    "origin": {
+      "x": -17.552273011,
+      "z": 1
+    },
+    "launchTick": 1,
+    "endTick": 6,
+    "startTick": 2,
+    "range": 20,
+    "speed": 4,
+    "direction": 0,
+    "aperture": 360,
+    "quota": 12,
+    "unitCost": 14,
+    "targetIds": [],
+    "events": [],
+    "id": "front-0-0"
+  },
+  "energy": 827
+}
+{"tick":1,"radius":0,"status":"active","delivered":0,"newHits":[],"active":0,"energy":843}
+{"tick":2,"radius":4,"status":"active","delivered":4,"newHits":[{"agentId":21,"distance":2.22378139175813,"attenuation":0.9444054652060467,"status":"delivered"},{"agentId":9,"distance":3.564922645734927,"attenuation":0.9108769338566268,"status":"delivered"},{"agentId":2,"distance":3.6000000008939694,"attenuation":0.9099999999776508,"status":"delivered"},{"agentId":14,"distance":3.96252922205362,"attenuation":0.9009367694486595,"status":"delivered"}],"active":4,"energy":859}
+{"tick":3,"radius":8,"status":"active","delivered":4,"newHits":[],"active":4,"energy":875}
+{"tick":4,"radius":12,"status":"complete","delivered":12,"newHits":[{"agentId":5,"distance":8.403863641910062,"attenuation":0.7899034089522484,"status":"delivered"},{"agentId":16,"distance":8.403863641910062,"attenuation":0.7899034089522484,"status":"delivered"},{"agentId":22,"distance":9.730470673271897,"attenuation":0.7567382331682025,"status":"delivered"},{"agentId":3,"distance":11.10555074921176,"attenuation":0.722361231269706,"status":"delivered"},{"agentId":15,"distance":11.10555074921176,"attenuation":0.722361231269706,"status":"delivered"},{"agentId":19,"distance":11.322400051227474,"attenuation":0.7169399987193131,"status":"delivered"},{"agentId":7,"distance":11.565810099063158,"attenuation":0.710854747523421,"status":"delivered"},{"agentId":13,"distance":11.583769592414203,"attenuation":0.710405760189645,"status":"delivered"},{"agentId":11,"distance":11.692929714590202,"attenuation":0.7076767571352449,"status":"quota"},{"agentId":1,"distance":11.804640158047835,"attenuation":0.7048839960488041,"status":"quota"},{"agentId":20,"distance":11.95939759690336,"attenuation":0.701015060077416,"status":"quota"},{"agentId":24,"distance":11.95939759690336,"attenuation":0.701015060077416,"status":"quota"}],"active":12,"energy":891}
+{"tick":5,"radius":12,"status":"complete","delivered":12,"newHits":[],"active":8,"energy":907}
+{"tick":6,"radius":12,"status":"complete","delivered":12,"newHits":[],"active":8,"energy":923}
+{"tick":7,"radius":12,"status":"complete","delivered":12,"newHits":[],"active":0,"energy":939}
+{"tick":8,"radius":12,"status":"complete","delivered":12,"newHits":[],"active":0,"energy":955}
+{"tick":9,"radius":12,"status":"complete","delivered":12,"newHits":[],"active":0,"energy":971}

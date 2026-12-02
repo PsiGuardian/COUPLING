@@ -1,0 +1,80 @@
+
+> arkhe-w5-integration-lab@0.2.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: native preview leaves HYDROS untouched and FORM conserves volume
+ok 1 - native preview leaves HYDROS untouched and FORM conserves volume
+  ---
+  duration_ms: 92.69304
+  type: 'test'
+  ...
+# Subtest: native cut binds two distinct items, exact grams and native energy
+ok 2 - native cut binds two distinct items, exact grams and native energy
+  ---
+  duration_ms: 52.77251
+  type: 'test'
+  ...
+# Subtest: idempotent retry after consumption and conflict
+ok 3 - idempotent retry after consumption and conflict
+  ---
+  duration_ms: 49.154371
+  type: 'test'
+  ...
+# Subtest: wrong owner, unsupported kerf, drill and bounds do not debit
+ok 4 - wrong owner, unsupported kerf, drill and bounds do not debit
+  ---
+  duration_ms: 34.461637
+  type: 'test'
+  ...
+# Subtest: energy shortage rejects atomically
+ok 5 - energy shortage rejects atomically
+  ---
+  duration_ms: 13.805327
+  type: 'test'
+  ...
+# Subtest: granularity refusal and native receipt query
+ok 6 - granularity refusal and native receipt query
+  ---
+  duration_ms: 25.573313
+  type: 'test'
+  ...
+# Subtest: concurrent attempts cannot consume the same block twice
+ok 7 - concurrent attempts cannot consume the same block twice
+  ---
+  duration_ms: 19.247304
+  type: 'test'
+  ...
+# Subtest: fresh client recovery after lost response using same authority
+ok 8 - fresh client recovery after lost response using same authority
+  ---
+  duration_ms: 38.103544
+  type: 'test'
+  ...
+# Subtest: native checkpoint restores and output sprite has alpha without mutation
+ok 9 - native checkpoint restores and output sprite has alpha without mutation
+  ---
+  duration_ms: 66.797921
+  type: 'test'
+  ...
+# Subtest: native experiment follows real ZETA action, never changes ZETA trajectory
+ok 10 - native experiment follows real ZETA action, never changes ZETA trajectory
+  ---
+  duration_ms: 960.12619
+  type: 'test'
+  ...
+# Subtest: actual W4 atlas contract and sprite crop across all actions
+ok 11 - actual W4 atlas contract and sprite crop across all actions
+  ---
+  duration_ms: 11.586055
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1767.763297

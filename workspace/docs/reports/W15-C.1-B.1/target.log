@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: ANATOMIA source assets match compiled anchor provenance
+ok 1 - ANATOMIA source assets match compiled anchor provenance
+  ---
+  duration_ms: 2.927671
+  type: 'test'
+  ...
+# Subtest: ANATOMIA active world uses named regions; rejects old profile and forged region identity
+ok 2 - ANATOMIA active world uses named regions; rejects old profile and forged region identity
+  ---
+  duration_ms: 551.56883
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+ok 3 - CIRCULATIO all living bodies have conservative stock; replay and tampered checkpoint rejection
+  ---
+  duration_ms: 1863.625968
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO actual game SDK projection and exact save replay
+ok 4 - CIRCULATIO actual game SDK projection and exact save replay
+  ---
+  duration_ms: 304.574242
+  type: 'test'
+  ...
+# Subtest: ANATOMIA transport preserves named identity during geometry changes and reserve flows
+ok 5 - ANATOMIA transport preserves named identity during geometry changes and reserve flows
+  ---
+  duration_ms: 9.451378
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO exact integer stock through 1000 transfers and changing totals
+ok 6 - CIRCULATIO exact integer stock through 1000 transfers and changing totals
+  ---
+  duration_ms: 27.989403
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO local starvation with abundant global reserve, and resistance limits redistribution
+ok 7 - CIRCULATIO local starvation with abundant global reserve, and resistance limits redistribution
+  ---
+  duration_ms: 2.357895
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO fan-out never overdrafts and rejects invalid checkpoints
+ok 8 - CIRCULATIO fan-out never overdrafts and rejects invalid checkpoints
+  ---
+  duration_ms: 0.736036
+  type: 'test'
+  ...
+# Subtest: ANATOMIA human regions bind existing morphogenesis parts and joints; no separate coordinates
+ok 9 - ANATOMIA human regions bind existing morphogenesis parts and joints; no separate coordinates
+  ---
+  duration_ms: 3.164927
+  type: 'test'
+  ...
+# Subtest: ANATOMIA human posture and growth affect geometry, not stock identity or partition weights
+ok 10 - ANATOMIA human posture and growth affect geometry, not stock identity or partition weights
+  ---
+  duration_ms: 1.159152
+  type: 'test'
+  ...
+# Subtest: ANATOMIA animal species retain distinct articulated graphs; feeding moves trunk; fish tail and bird wing use native pose
+ok 11 - ANATOMIA animal species retain distinct articulated graphs; feeding moves trunk; fish tail and bird wing use native pose
+  ---
+  duration_ms: 1.786405
+  type: 'test'
+  ...
+# Subtest: ANATOMIA coarse views are exact partitions, reject duplicate, missing and unknown regions
+ok 12 - ANATOMIA coarse views are exact partitions, reject duplicate, missing and unknown regions
+  ---
+  duration_ms: 1.00438
+  type: 'test'
+  ...
+# Subtest: CIRCULATIO species graphs have finite 3D geometry, positive radii and independent instances
+ok 13 - CIRCULATIO species graphs have finite 3D geometry, positive radii and independent instances
+  ---
+  duration_ms: 1.205663
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2313.597868

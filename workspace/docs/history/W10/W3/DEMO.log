@@ -1,0 +1,23 @@
+
+> arkhe-coupling-lab@0.1.0 demo
+> node demo.js
+
+{
+  "version": "W3",
+  "tick": 64,
+  "initial": 24,
+  "population": 43,
+  "created": 19,
+  "removed": 0,
+  "knowledge": {
+    "tokens": 296,
+    "roots": 205,
+    "knownRoots": 205,
+    "posthumousRoots": 0,
+    "novelRoots": 0,
+    "posthumousNovelRoots": 0,
+    "retainedModels": 0,
+    "modelsFromDeadSpeakers": 0
+  },
+  "verifiedReplay": true
+}

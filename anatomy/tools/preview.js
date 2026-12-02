@@ -1,0 +1,1 @@
+import {diagnostic} from '../src/diagnostic.js';import {writeFileSync} from 'node:fs';const rows=[['idle',0,0,0],['walk',3,1,1],['chicken',3,2,0],['gait',2,1,0],['attack',3,7,0],['deliverWood',2,0,1],['fish',1,3,1],['down',0,0,0]].map(x=>diagnostic(...x));writeFileSync(new URL('../results/preview-data.json',import.meta.url),JSON.stringify(rows));

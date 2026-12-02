@@ -1,0 +1,7 @@
+{"tick":20,"humans":24,"animals":23}
+{"tick":40,"humans":29,"animals":22}
+{"tick":60,"humans":21,"animals":21}
+{"tick":80,"humans":12,"animals":20}
+{"tick":100,"humans":10,"animals":18}
+{"initialAnimals":21,"aquaticSites":6,"movement":{"mammoth":128,"bird":175,"fish":422,"wolf":129},"receipts":{"bird:food":6096,"fish:food":39892,"mammoth:food":6924,"wolf:meat":2436,"wolf:water":4000,"mammoth:water":6800,"bird:water":6400},"carriedMoves":160,"shadeTicks":0,"flightTicks":57,"collectedG":8072,"consumedG":7552,"carriedG":410,"abandonedG":110,"remainingBySpecies":{"mammoth":3,"bird":0,"fish":13,"wolf":2}}
+replay exact; physical ledgers valid

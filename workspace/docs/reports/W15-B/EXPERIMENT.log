@@ -1,0 +1,15 @@
+{"seed":27,"cost":28}
+{"seed":27,"tick":4,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":27,"tick":8,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":27,"tick":16,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":27,"tick":24,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":42,"cost":28}
+{"seed":42,"tick":4,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":42,"tick":8,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":42,"tick":16,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":42,"tick":24,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":103,"cost":28}
+{"seed":103,"tick":4,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":103,"tick":8,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":103,"tick":16,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":0,"comparisons":0,"population":24,"energy":1000}
+{"seed":103,"tick":24,"active":0,"self":4,"testimony":0,"witness":0,"nonRecurrence":0,"trials":1,"comparisons":0,"population":24,"energy":1000}

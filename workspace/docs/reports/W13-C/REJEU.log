@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: real Chromium save 23: replay, then exact local roundtrip
+ok 1 - real Chromium save 23: replay, then exact local roundtrip
+  ---
+  duration_ms: 174.843125
+  type: 'test'
+  ...
+# Subtest: real Chromium save 38: replay, then exact local roundtrip
+ok 2 - real Chromium save 38: replay, then exact local roundtrip
+  ---
+  duration_ms: 212.828969
+  type: 'test'
+  ...
+# Subtest: real Chromium save 45: replay, then exact local roundtrip
+ok 3 - real Chromium save 45: replay, then exact local roundtrip
+  ---
+  duration_ms: 332.916848
+  type: 'test'
+  ...
+# Subtest: standalone PSYCHE checkpoint allows same derived-score tolerance
+ok 4 - standalone PSYCHE checkpoint allows same derived-score tolerance
+  ---
+  duration_ms: 65.570049
+  type: 'test'
+  ...
+# Subtest: tolerance confined to named scores, 4 ULP, no integer, zero or nonfinite relaxation
+ok 5 - tolerance confined to named scores, 4 ULP, no integer, zero or nonfinite relaxation
+  ---
+  duration_ms: 20.830933
+  type: 'test'
+  ...
+# Subtest: actual replay refuses a tampered derived score and a tampered position
+ok 6 - actual replay refuses a tampered derived score and a tampered position
+  ---
+  duration_ms: 308.777917
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1229.014848

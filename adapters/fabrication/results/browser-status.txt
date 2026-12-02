@@ -1,0 +1,1 @@
+Chromium headless timeout/no DOM; browser interaction not validated. HTTP checks in http-check.log.

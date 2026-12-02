@@ -1,0 +1,2 @@
+// Historical RIG-001 body envelope; these are prototype game dimensions, not physiology.
+export function corpusBody(agentId,vita=null){if(!Number.isSafeInteger(agentId)||agentId<1)throw Error('Invalid body identity');const growth=vita?.growth??1;if(!Number.isFinite(growth)||growth<.38||growth>1)throw Error('Invalid biological scale');const scale=(.93+(agentId%7)*.024)*growth;return {scale,radiusM:.29*scale,heightM:1.75*scale,eyeHeightM:1.68*scale,legReachM:.795*scale,maxCarryMassG:Math.floor(12000*scale**3)};}

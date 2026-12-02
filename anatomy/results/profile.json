@@ -1,0 +1,867 @@
+{
+  "schemaVersion": 1,
+  "id": "HUM-001:RIG-001",
+  "revision": 1,
+  "joints": [
+    {
+      "id": "pelvis",
+      "parentId": null,
+      "rest": {
+        "position": [
+          0,
+          0.91,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "spine",
+      "parentId": "pelvis",
+      "rest": {
+        "position": [
+          0,
+          0.19,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "chest",
+      "parentId": "spine",
+      "rest": {
+        "position": [
+          0,
+          0.26,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "head",
+      "parentId": "chest",
+      "rest": {
+        "position": [
+          0,
+          0.25,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "upperArmL",
+      "parentId": "chest",
+      "rest": {
+        "position": [
+          -0.235,
+          0.07,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "forearmL",
+      "parentId": "upperArmL",
+      "rest": {
+        "position": [
+          0,
+          -0.28,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "handL",
+      "parentId": "forearmL",
+      "rest": {
+        "position": [
+          0,
+          -0.255,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "thighL",
+      "parentId": "pelvis",
+      "rest": {
+        "position": [
+          -0.12,
+          -0.025,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "shinL",
+      "parentId": "thighL",
+      "rest": {
+        "position": [
+          0,
+          -0.395,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "footL",
+      "parentId": "shinL",
+      "rest": {
+        "position": [
+          0,
+          -0.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "upperArmR",
+      "parentId": "chest",
+      "rest": {
+        "position": [
+          0.235,
+          0.07,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "forearmR",
+      "parentId": "upperArmR",
+      "rest": {
+        "position": [
+          0,
+          -0.28,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "handR",
+      "parentId": "forearmR",
+      "rest": {
+        "position": [
+          0,
+          -0.255,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "thighR",
+      "parentId": "pelvis",
+      "rest": {
+        "position": [
+          0.12,
+          -0.025,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "shinR",
+      "parentId": "thighR",
+      "rest": {
+        "position": [
+          0,
+          -0.395,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    },
+    {
+      "id": "footR",
+      "parentId": "shinR",
+      "rest": {
+        "position": [
+          0,
+          -0.4,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      "motion": {
+        "kind": "ball",
+        "maxAngle": 3.141592653589793
+      }
+    }
+  ],
+  "parts": [],
+  "sockets": [
+    {
+      "id": "head",
+      "joint": "head",
+      "transform": {
+        "position": [
+          0,
+          0.046,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "neck",
+      "joint": "head",
+      "transform": {
+        "position": [
+          0,
+          -0.1,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "chest",
+      "joint": "chest",
+      "transform": {
+        "position": [
+          0,
+          -0.06,
+          0.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "back",
+      "joint": "chest",
+      "transform": {
+        "position": [
+          0,
+          -0.06,
+          -0.15
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "pelvis",
+      "joint": "pelvis",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shoulder.L",
+      "joint": "upperArmL",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "forearm.L",
+      "joint": "forearmL",
+      "transform": {
+        "position": [
+          0,
+          -0.1275,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hand.L",
+      "joint": "handL",
+      "transform": {
+        "position": [
+          0,
+          -0.065,
+          0.004
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "thigh.L",
+      "joint": "thighL",
+      "transform": {
+        "position": [
+          0,
+          -0.1975,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shin.L",
+      "joint": "shinL",
+      "transform": {
+        "position": [
+          0,
+          -0.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "foot.L",
+      "joint": "footL",
+      "transform": {
+        "position": [
+          0,
+          -0.019,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shoulder.R",
+      "joint": "upperArmR",
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "forearm.R",
+      "joint": "forearmR",
+      "transform": {
+        "position": [
+          0,
+          -0.1275,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "hand.R",
+      "joint": "handR",
+      "transform": {
+        "position": [
+          0,
+          -0.065,
+          0.004
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "thigh.R",
+      "joint": "thighR",
+      "transform": {
+        "position": [
+          0,
+          -0.1975,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "shin.R",
+      "joint": "shinR",
+      "transform": {
+        "position": [
+          0,
+          -0.2,
+          0
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "id": "foot.R",
+      "joint": "footR",
+      "transform": {
+        "position": [
+          0,
+          -0.019,
+          0.05
+        ],
+        "rotation": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "tracks": []
+    },
+    {
+      "id": "walk",
+      "tracks": []
+    },
+    {
+      "id": "chicken",
+      "tracks": []
+    },
+    {
+      "id": "laugh",
+      "tracks": []
+    },
+    {
+      "id": "watch",
+      "tracks": []
+    },
+    {
+      "id": "concern",
+      "tracks": []
+    },
+    {
+      "id": "gait",
+      "tracks": []
+    },
+    {
+      "id": "attack",
+      "tracks": []
+    },
+    {
+      "id": "talk",
+      "tracks": []
+    },
+    {
+      "id": "gatherWood",
+      "tracks": []
+    },
+    {
+      "id": "build",
+      "tracks": []
+    },
+    {
+      "id": "forage",
+      "tracks": []
+    },
+    {
+      "id": "fish",
+      "tracks": []
+    },
+    {
+      "id": "rest",
+      "tracks": []
+    },
+    {
+      "id": "down",
+      "tracks": []
+    },
+    {
+      "id": "deliverWood",
+      "tracks": []
+    }
+  ],
+  "fallback": null
+}

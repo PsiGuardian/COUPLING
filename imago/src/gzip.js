@@ -1,0 +1,2 @@
+const check=(v,s)=>{if(!v)throw Error('Historical IMAGO: '+s);};
+export async function inflateGzip(bytes,expected){const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));const reader=stream.getReader(),out=new Uint8Array(expected);let p=0;try{for(;;){const {done,value}=await reader.read();if(done)break;check(p+value.length<=expected,'decompression budget');out.set(value,p);p+=value.length;}check(p===expected,'decompressed byte count');return out;}finally{await reader.cancel();reader.releaseLock();}}
