@@ -88,9 +88,9 @@ test('CONTINUITAS materialization and cut across barriers; stale mass denied, pr
  const ports={hydros,authority,bindActor:()=> 'agent',authorize:()=>true,pin:'3e682337d4d053f28d19c18a6d0ebedceab33036'};
  const runtime=await UniversalRuntime.open({scope:'w',readBarrier:()=>s.publicView().tick,journalStore:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}},providers:[{id:'zeta',version:'1.28.0',offers:[],resolve:r=>r}]});
  const tx=new NativeFabricationTransactions(ports),driver=new FabricatioDriver(runtime,s,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,nativeFabrication:tx});
- const plan={version:1,id:'stage1',expectedRevision:0,maxDurationS:0,budgets:[{actorId:'agent',maxWorkUJ:0}],stages:[{command:{id:'s1-stock',kind:'materialize-solid-stock',actor:'agent',slotId:'blank',shape:{kind:'box',halfM:[.05,.05,.05]}}}]};
+ const plan={version:1,id:'stage1',expectedRevision:0,maxDurationS:0,budgets:[{actorId:'agent',maxWorkUJ:20000}],stages:[{command:{id:'s1-stock',kind:'materialize-solid-stock',actor:'agent',slotId:'blank',shape:{kind:'box',halfM:[.05,.05,.05]}}}]};
  const q={id:plan.id,scope:'w',observer:A,tick:s.publicView().tick,expectedRevision:0,sourceProvenance:null,resources:[{slotId:'blank',massG:2000}],plan};
- const first=await driver.commitNativeFabrication(q);assert.equal(first.status,'committed');assert.equal(v.restore(stored.checkpoint).revision,1);
+ const first=await driver.commitNativeFabrication(q);assert.equal(first.status,'committed',first.reason);assert.equal(first.receipt.workUJ,20000);assert.equal(v.restore(stored.checkpoint).revision,1);
  s.step();s.capture();
  const next={...q,id:'stage2',tick:s.publicView().tick,expectedRevision:1,continuationOf:first.provenance,resources:[{slotId:'b',massG:2000},{slotId:'blank',massG:2000}],plan:{version:1,id:'stage2',expectedRevision:1,maxDurationS:0,budgets:[{actorId:'agent',maxWorkUJ:60000}],stages:[
  {command:{id:'s2-hold',kind:'funded-constrain',actor:'agent',body:'b',group:'s2-tool',constraintKind:'grip',contactIndices:[0,1,2,3],preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02}},
@@ -98,6 +98,6 @@ test('CONTINUITAS materialization and cut across barriers; stale mass denied, pr
  const bad=structuredClone(next);bad.resources[1].massG=1999;
  assert.equal((await driver.commitNativeFabrication(bad)).status,'refused-admission');assert.equal(stored.records.length,1);assert.equal(v.restore(stored.checkpoint).revision,1);
  assert.equal((await driver.commitNativeFabrication({...next,continuationOf:'0'.repeat(64)})).status,'refused-admission');
- const out=await driver.commitNativeFabrication(next);assert.equal(out.status,'committed');assert.equal(v.restore(stored.checkpoint).revision,3);assert.equal(stored.records.length,2);
+ const out=await driver.commitNativeFabrication(next);assert.equal(out.status,'committed',out.reason);assert.equal(out.receipt.workUJ,40000);assert.equal(v.restore(stored.checkpoint).revision,3);assert.equal(stored.records.length,2);
  assert.deepEqual(await driver.commitNativeFabrication(next),out);assert.deepEqual(await new NativeFabricationTransactions(ports).history(),stored.records);
 });
