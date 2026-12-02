@@ -2,7 +2,6 @@
 import {dispatchAgency,recoverAgency} from './material-agency.mjs';
 const check=b=>{if(!b)throw Error('SAPIENTIA host cycle');};
 const copy=structuredClone;
-class MissingObservation extends Error{}
 function checkedMeasure(measure,objective,input){
  const signals=measure(copy({...input,objective}));if(signals===null)return null;
  check(Array.isArray(signals)&&signals.length<=16);
@@ -37,14 +36,12 @@ export class SapientiaDriver{
    const round=await r.advance(()=>s.sapientRound(this.#read));report.decisions=copy(round.decisions);
    for(const d of round.decisions){
     const p=d.intent;if(!d.objective||!p||p.kind!=='material'||p.dispatch!=='proposed'||p.tick!==round.tick||d.vitalPriority)continue;
-    try{
-     const result=await dispatchAgency(r,s,d.objective,d.observer,i=>{
+    const result=await dispatchAgency(r,s,d.objective,d.observer,i=>{
       const first=s.captureMaterialObservation(d.observer,d.objective,i.sequence,'action',x=>checkedMeasure(this.#measure,d.objective,x));
-      if(!first)throw new MissingObservation();
+      if(!first)return null;
       return this.#bind(copy(i),copy(d.objective));
      });
-     report.dispatches.push({observer:d.observer,subject:p.subject,status:result.status});
-    }catch(e){if(!(e instanceof MissingObservation))throw e;report.dispatches.push({observer:d.observer,subject:p.subject,status:'deferred-unobserved'});}
+     report.dispatches.push({observer:d.observer,subject:p.subject,status:result.status==='not-dispatched'?'deferred-unobserved':result.status});
    }
    const after=await r.advance(()=>s.advanceSapience());check(after.tick===round.tick+1);return {...report,nextTick:after.tick};
   }finally{this.#busy=false;}

@@ -36,7 +36,7 @@ export class UniversalRuntime{
  negotiate(request){return copy(this.#composition.registry.negotiate(request));}
  submit(raw){const i=canonicalIntent(raw);return this.#gate.run(()=>this.#ledger.submit(i));}
  // Trusted prepared callbacks run inside the same host gate as the durable transaction.
- submitPrepared(prepare,accept){check(typeof prepare==='function'&&typeof accept==='function');return this.#gate.run(async()=>{const i=canonicalIntent(await prepare()),r=await this.#ledger.submit(i);await accept(copy(r),copy(i));return r;});}
+ submitPrepared(prepare,accept){check(typeof prepare==='function'&&typeof accept==='function');return this.#gate.run(async()=>{const prepared=await prepare();if(prepared===null)return {status:'not-dispatched'};const i=canonicalIntent(prepared),r=await this.#ledger.submit(i);await accept(copy(r),copy(i));return r;});}
  recoverPrepared(prepare,accept,onAbsent=()=>{}){check(typeof prepare==='function'&&typeof accept==='function'&&typeof onAbsent==='function');return this.#gate.run(async()=>{
   const transactionId=await prepare();check(id(transactionId));const entry=await this.#ledger.inspect(transactionId);
   if(!entry){await onAbsent(transactionId);return {status:'not-dispatched'};}

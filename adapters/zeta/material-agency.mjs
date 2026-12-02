@@ -11,7 +11,7 @@ export function dispatchAgency(runtime,session,objective,observer,bind){
  check(typeof bind==='function');
  return runtime.submitPrepared(()=>{
   const p=current(session,objective,observer);check(p.dispatch==='proposed'&&session.publicView().tick===p.tick);
-  const i=canonicalIntent({...bind(structuredClone(p)),id:agencyTransactionId(p)});correlation(i,p);return i;
+  const bound=bind(structuredClone(p));if(bound===null)return null;const i=canonicalIntent({...bound,id:agencyTransactionId(p)});correlation(i,p);return i;
  },(r,i)=>{const p=current(session,objective,observer);correlation(i,p);session.materialDispatch(observer,objective,p.sequence,r.status);});
 }
 export function recoverAgency(runtime,session,objective,observer,{onAbsent=()=>{}}={}){check(typeof onAbsent==='function');
