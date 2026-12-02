@@ -3,6 +3,7 @@ import {connectMechanicalAnatomy} from '../../adapters/hydros/mechanical-anatomy
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {materialLocomotionBatch} from '../../adapters/zeta/motus.mjs';
+import {directionalRequest,directionalFeedback} from '../../adapters/zeta/gubernatio.mjs';
 const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
 test('MOTUS native v5 controller receipt, work ledger and projected anatomy',async()=>{
  const root=process.env.HC_HYDROS_ROOT,h=await load(root,'index.js'),m=await load(process.env.HC_MORPHOS_ROOT,'src/index.js'),{createArticulatioFixture}=await load(root,'examples/articulatio-fixture.js');
@@ -19,6 +20,11 @@ test('MOTUS native v5 controller receipt, work ledger and projected anatomy',asy
  const previous=world.observe().observation;
  const id='w:human:1',representation={schema:1,worldId:'w',tick:1,organisms:[{id,kind:'human'}]},locomotion={version:1,worldId:'w',scope:'hc',tick:0,revision:previous.revision,intents:[{id:id+':locomotion:1',organismId:id}]},bindings=[{organismId:id,actorId:'agent',bodyId:'pelvis'}];
  const expected=pw.step(before,cmd),out=world.step(cmd),after=world.nativeState();
+ const root=previous.bodies.find(b=>b.id==='pelvis'),from={x:root.positionM[0],z:root.positionM[2]};
+ const intent={...locomotion.intents[0],kind:'human',tick:1,frame:'natura-world',from,target:{x:from.x+.5,z:from.z}};
+ const request=directionalRequest({intent,binding:bindings[0],observation:previous,scope:'hc',offsetM:z,calibrated:true,tick:1});
+ const feedback=directionalFeedback(request,previous,out,cmd);assert.equal(feedback.nativeAdmission,'unobserved');assert.equal(feedback.physicalStopConfirmed,false);assert.ok(Number.isFinite(feedback.progressM));
+ console.log('GUBERNATIO_NATIVE '+JSON.stringify(feedback));
  const data=materialLocomotionBatch({representation,locomotion,observation:out.observation,previous,transition:out,command:cmd,bindings,scope:'hc',offsetM:z,calibrated:true,barrier:1});
  assert.equal(data.batch.rows[0].command.status,'unobserved');assert.equal(data.mechanical[0].controllerSample.tick,1);assert.equal(data.mechanical[0].controllerSample.workUJ,out.receipt.result.locomotion[0].workUJ);
  assert.equal(data.mechanical[0].actorDebitUJ,previous.actors[0].workRemainingUJ-out.observation.actors[0].workRemainingUJ);

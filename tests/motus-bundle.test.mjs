@@ -32,7 +32,7 @@ test('SQLite durable MOTUS head: CAS, idempotent retry, rollback and reopen',()=
   assert.throws(()=>b.advance({requestId:'stale',expectedDigest:start.digest}));assert.throws(()=>b.advance({...boot,expectedDigest:r.afterDigest}));
   const saved=b.inspect();assert.throws(()=>b.advance({requestId:'bad',expectedDigest:saved.digest,command:{id:'bad',kind:'advance',expectedRevision:9}}));assert.deepEqual(a.inspect(),saved);
   const request={requestId:'go',expectedDigest:saved.digest,command:{id:'go',kind:'advance',expectedRevision:0}},next=b.advance(request);
-  assert.equal(next.tick,2);assert.equal(next.revision,1);assert.equal(next.nativeReceiptId,'go');
+  assert.equal(next.tick,2);assert.equal(next.revision,1);assert.equal(next.nativeReceiptId,'go');assert.equal(next.mechanical[0].displacementM,.01);assert.deepEqual(next.navigation,{requests:[],feedback:[]});
   a.close();a=null;b.close();b=null;
   a=DurableMotusStore.open(path,deps);assert.deepEqual(a.advance(request),next);assert.equal(a.inspect().digest,next.afterDigest);
   assert.deepEqual(a.inspect().checkpoint,prepareMotusTick(saved.checkpoint,deps,request.command).checkpoint);

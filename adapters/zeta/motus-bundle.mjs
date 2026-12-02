@@ -2,6 +2,7 @@
 // Publication/persistence is a separate host compare-and-swap operation.
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {materialLocomotionBatch} from './motus.mjs';
+import {directionalRequest,directionalFeedback} from './gubernatio.mjs';
 const check=b=>{if(!b)throw RangeError('MOTUS common checkpoint');};
 const copy=structuredClone,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const nat=x=>Number.isSafeInteger(x)&&x>=0;
@@ -33,6 +34,8 @@ export function prepareMotusTick(bundle,deps,command=null){
  const {z,world,bio,v,l}=restore(bundle,deps);
  check(bundle.lifecyclePending.length===0);
  const previous=world.observe().observation;
+ const byId=new Map(bundle.bindings.map(b=>[b.organismId,b]));
+ const requests=l.intents.map(intent=>directionalRequest({intent,binding:byId.get(intent.organismId),observation:previous,scope:bundle.scope,offsetM:bundle.offsetM,calibrated:true,tick:v.tick}));
  let observation=previous,transition=null;
  if(v.tick===0)check(command===null);
  else{
@@ -45,5 +48,6 @@ export function prepareMotusTick(bundle,deps,command=null){
  const lifecycle=z.biologicalEvents(v.tick),changes=z.biologicalChanges(v);
  const biological=bio.apply({view:next,lifecycle,changes});
  const checkpoint=captureMotus({zeta:z,world,biological:bio,physicalPort:deps.physicalPort,scope:bundle.scope,offsetM:bundle.offsetM,bindings:bundle.bindings});
- return copy({expected:{tick:bundle.tick,revision:bundle.revision},checkpoint,biological,mechanical:data.mechanical,receipt:transition?.receipt??null});
+ const navigation={requests,feedback:transition?requests.map(r=>directionalFeedback(r,previous,transition,command)):[]};
+ return copy({expected:{tick:bundle.tick,revision:bundle.revision},checkpoint,biological,mechanical:data.mechanical,navigation,receipt:transition?.receipt??null});
 }
