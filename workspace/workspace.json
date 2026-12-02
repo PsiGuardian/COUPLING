@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-RESONANCE",
-  "milestone": "RESONANCE — Console opérationnelle (candidat partiel)",
+  "workspace": "ARKHE-Workspace-OCULUS",
+  "milestone": "OCULUS — Atlas et cadrage (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.42",
+      "version": "0.0.43",
       "path": "ARKHE"
     },
     "ZETA": {
