@@ -307,3 +307,26 @@ jobs:
           path: HYDROS
           persist-credentials: false
       - run: node --test Coupling/tests/synchronia.test.mjs Coupling/tests/integration/synchronia-native.test.mjs
+  concordia-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 7640cd077fef5b7695cb5231ccf231a0e148c275
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 3deb8235cb14e76b70f43e6afe8139f48fb2088a
+          path: HYDROS
+          persist-credentials: false
+      - run: node --test Coupling/tests/concordia.test.mjs Coupling/tests/integration/concordia-native.test.mjs
