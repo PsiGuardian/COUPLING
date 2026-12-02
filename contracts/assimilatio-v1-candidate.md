@@ -3,3 +3,6 @@ Requires ZETA opt-in externalSubsistence acquisition-only-v1 (78f8ef789a75b85d47
 
 ## Qualification A
 Functional HM, acquisition and ledger tests passed on mock observation/receipt providers with adapted JavaScript assertions. Native resource fixture now stages the ledger, restores the actual physical journal, validates the reservations and refuses a replay. CI pending. No claim of physical ingestion or autonomous resource selection.
+
+## Qualification B
+Common-bundle fixture exercises the final physical revision including a resource acquisition, exact isolated replay, and rejection of an invalid transfer or a corrupted reservation. A separate actual Node SQLite test exercises commit, failed preparation, reopen, exact idempotent retry and changed-request refusal. The isolated fixture passed in the adapted JavaScript runner; SQLite test is queued for native Node CI. Resource requests remain trusted host inputs scoped to the post-advance physical revision. No autonomous planning or crash-injection result claimed.
