@@ -1,4 +1,4 @@
-import {RepresentationFeed} from './representation-feed.mjs';
+import {RepresentationFeed,readConvergenceFrame} from './representation-feed.mjs';
 import {WORKSPACE_RELEASES,simulationVersion} from './release.js';
 import {project,projectionDelta} from './projection.js';
 // Commands use only the public SDK. This host has no independent population, knowledge or physics.
@@ -17,6 +17,7 @@ export class CoupledObservation {
   await this.#client.call('enableDivergence');await this.#client.call('enableConfluence');this.#ready=true;
   return await this.#publish(await this.#client.call('observe'));}catch(e){this.#broken=true;throw e;}
  });}
+ convergence(options){return this.#serial(async()=>{this.#require();return readConvergenceFrame(this.#client,options);});}
  representation(){return this.#serial(async()=>{this.#require();return this.#representation.observe();});}
  observe(){return this.#serial(async()=>{this.#require();return this.#publish(await this.#client.call('observe'));});}
  step(n=1){return this.#serial(async()=>{this.#require();if(!Number.isSafeInteger(n)||n<1||n>256)throw Error('Invalid tick batch');return this.#publish(await this.#client.call('step',{n}));});}

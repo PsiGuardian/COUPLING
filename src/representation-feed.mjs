@@ -22,3 +22,16 @@ export class RepresentationFeed{
  observe(){return this.#serial(async()=>{const view=await this.#client.call('representation');const delta=representationDelta(this.#previous,view);const packet={view:structuredClone(view),delta};const next=structuredClone(view);const geometry=this.#projection===null?null:this.#projection.apply(structuredClone(packet));this.#previous=next;return this.#projection===null?packet:{...packet,geometry};});}
  reset(){return this.#serial(()=>{this.#projection?.reset();this.#previous=null;});}
 }
+
+// Read-only observatory sampling; deliberately does not consume the differential feed.
+export async function readConvergenceFrame(client,{readPhysicalSnapshot,projectFrame,options}={}){
+ check(typeof client?.call==='function'&&typeof readPhysicalSnapshot==='function'&&typeof projectFrame==='function');
+ const first=structuredClone(await client.call('representation'));validate(first);
+ const stamp={worldId:first.worldId,tick:first.tick},snapshot=structuredClone(await readPhysicalSnapshot(structuredClone(stamp)));
+ check(snapshot&&snapshot.worldId===stamp.worldId&&snapshot.tick===stamp.tick);
+ const physical=snapshot.physical??null,physiology=snapshot.physiology??[];
+ check(Array.isArray(physiology)&&(physical===null||physical.worldId===stamp.worldId&&physical.tick===stamp.tick)&&physiology.every(x=>x.worldId===stamp.worldId&&x.tick===stamp.tick));
+ const last=await client.call('representation');validate(last);
+ if(JSON.stringify(first)!==JSON.stringify(last))throw Error('CONVERGENCE biological observation changed during sampling');
+ return projectFrame({view:first,physical,physiology},structuredClone(options??{}));
+}
