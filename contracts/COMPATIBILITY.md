@@ -7,3 +7,7 @@ The workspace verifies an exact reproducible composition (pins.json and SHA-256 
 Baseline candidate CI: https://github.com/PsiGuardian/COUPLING/actions/runs/46834191825 . The new metadata composition must pass its own CI before being declared validated. The limits in contractus-validation.md and ZETA docs/PERCEPTIO-validation.md remain applicable. No AETAS activation, fabrication, or distributed transaction guarantee.
 
 Promotion verified: [post-promotion CI](https://github.com/PsiGuardian/COUPLING/actions/runs/46834820439), integration 1246/1246 and provider-recipe 1/1, 490 runtime files verified. Runtime release commit: 58e0daf27678e7c6c33126b6a7c65872c5ee5e22.
+
+## ASSOCIATIO 1.20.0 / TEMPORIS 0.4.0
+
+New reference composition: ARKHE 0.0.48, ZETA 1.20.0, HYDROS 1.0.14, MORPHOS 1.1.7, COUPLING 0.4.0. Native profile versions and existing ports remain unchanged. The new ASSOCIATIO and TEMPORIS paths are opt-in. The game has not activated them. Native candidates verified: [ZETA 155 tests](https://github.com/PsiGuardian/ZETA/actions/runs/46836651337), [COUPLING pinned recipe](https://github.com/PsiGuardian/COUPLING/actions/runs/46836522690). Post-promotion composition CI must be checked separately. No AETAS changes.
