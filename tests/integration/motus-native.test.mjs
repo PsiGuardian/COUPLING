@@ -20,7 +20,7 @@ test('MOTUS native v5 controller receipt, work ledger and projected anatomy',asy
  const previous=world.observe().observation;
  const id='w:human:1',representation={schema:1,worldId:'w',tick:1,organisms:[{id,kind:'human'}]},locomotion={version:1,worldId:'w',scope:'hc',tick:0,revision:previous.revision,intents:[{id:id+':locomotion:1',organismId:id}]},bindings=[{organismId:id,actorId:'agent',bodyId:'pelvis'}];
  const expected=pw.step(before,cmd),out=world.step(cmd),after=world.nativeState();
- const root=previous.bodies.find(b=>b.id==='pelvis'),from={x:root.positionM[0],z:root.positionM[2]};
+ const pelvis=previous.bodies.find(b=>b.id==='pelvis'),from={x:pelvis.positionM[0],z:pelvis.positionM[2]};
  const intent={...locomotion.intents[0],kind:'human',tick:1,frame:'natura-world',from,target:{x:from.x+.5,z:from.z}};
  const request=directionalRequest({intent,binding:bindings[0],observation:previous,scope:'hc',offsetM:z,calibrated:true,tick:1});
  const feedback=directionalFeedback(request,previous,out,cmd);assert.equal(feedback.nativeAdmission,'unobserved');assert.equal(feedback.physicalStopConfirmed,false);assert.ok(Number.isFinite(feedback.progressM));
