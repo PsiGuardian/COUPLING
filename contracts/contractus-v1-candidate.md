@@ -1,0 +1,3 @@
+# CONTRACTUS — incrément candidat 1
+Négociation pure : demande {capability, contractVersion, unit, frame}, offres avec provider. Correspondance exacte ; aucune conversion ni sélection arbitraire. Refus explicites en absence de fournisseur compatible ou en cas d'ambiguïté ; descripteurs malformés rejetés par exception. Acceptation = sélection contractuelle, jamais réussite physique. Identifiants et unités sont des chaînes déclaratives, non une vérification d'autorité ou de dimensions. Pas de registre persistant, négociation de plages, transaction ni adaptation native à ce stade. Version moteur inchangée.
+Validation ciblée : node --test tests/contractus.test.js (3 tests sous Node 22.16.0). Suite globale non exécutée. Aucun changement AETAS.
