@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-TEMPUS",
-  "milestone": "TEMPUS — Orchestration client (candidat partiel)",
+  "workspace": "ARKHE-Workspace-RESONANCE",
+  "milestone": "RESONANCE — Console opérationnelle (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.41",
+      "version": "0.0.42",
       "path": "ARKHE"
     },
     "ZETA": {
