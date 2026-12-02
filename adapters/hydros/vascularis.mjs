@@ -61,13 +61,14 @@ export function connectVascularis(hydros){
  }
  function prepareRepair({state,networkId,actorId,from,to,constituent,grams,proposal,expectedRevision,transactionId}={}){
   req(id(transactionId)&&Number.isSafeInteger(expectedRevision)&&expectedRevision===state?.revision&&id(actorId)&&id(from)&&id(to)&&from!==to&&Number.isSafeInteger(constituent)&&constituent>=0&&Number.isSafeInteger(grams)&&grams>0,'repair declaration');
-  req(proposal&&Object.keys(proposal).every(k=>['sourceShape','targetShape'].includes(k))&&proposal.sourceShape&&proposal.targetShape,'repair geometry proposal');
+  req(proposal&&Object.keys(proposal).every(k=>['sourceShape','targetShape','jointAnchors'].includes(k))&&proposal.sourceShape&&proposal.targetShape,'repair geometry proposal');
   const old=observeRepair(state,networkId),energyBefore=observeRegional(state,networkId),region=old.regions.find(r=>r.bodyId===to);
   req(old.actorId===actorId&&region&&region.repairConstituentIndex===constituent,'repair region identity');
   const command={id:transactionId,kind:'repair-tissue',expectedRevision,actor:actorId,networkId,from,to,constituent,grams,...copy(proposal)};
   const r=p.step(copy(state),copy(command)),receipt=r.receipt?.result,next=observeRepair(r.state,networkId),energyAfter=observeRegional(r.state,networkId),target=next.regions.find(x=>x.bodyId===to);
   req(!r.retry&&r.state.revision===expectedRevision+1&&r.receipt.id===transactionId&&r.receipt.kind===command.kind&&receipt?.actorId===actorId&&receipt.networkId===networkId&&receipt.bodyId===to&&receipt.repairMaterialG===grams&&receipt.transfer?.from===from&&receipt.transfer.to===to&&receipt.transfer.grams===grams&&receipt.transfer.phase==='solid','native repair receipt');
   req(receipt.damageBefore===region.damage&&receipt.damageAfter===target.damage&&region.damage-target.damage===receipt.pointsRestored&&target.repairMaterialG-region.repairMaterialG===grams&&target.repairSpentUJ-region.repairSpentUJ===receipt.repairWorkUJ&&target.remainingWorkUJ===region.remainingWorkUJ-receipt.repairWorkUJ,'native integrity and local funding');
+  if(proposal.jointAnchors!==undefined){req(Array.isArray(proposal.jointAnchors)&&proposal.jointAnchors.every(p=>receipt.transfer.jointChanges?.some(j=>j.jointId===p.jointId&&j.migration&&equal(j.anchorALocalM,p.anchorALocalM)&&equal(j.anchorBLocalM,p.anchorBLocalM))),'native anchor migration receipt');}
   req(energyBefore.actorRemainingUJ-energyAfter.actorRemainingUJ===receipt.repairWorkUJ+receipt.handlingWorkUJ&&energyBefore.regionalRemainingUJ-energyAfter.regionalRemainingUJ===receipt.repairWorkUJ&&next.physicalTimeS===old.physicalTimeS,'native repair conservation');
   for(const a of old.regions)if(a.bodyId!==to)req(equal(a,next.regions.find(b=>b.bodyId===a.bodyId)),'repair region scope');
   return copy({version:1,status:'prepared-not-published',expectedRevision,command,state:r.state,receipt:r.receipt,observation:next});
@@ -84,5 +85,17 @@ export function connectVascularis(hydros){
   for(const a of before.regions)if(a.bodyId!==input.to){const b=after.regions.find(b=>b.bodyId===a.bodyId);req(b&&b.integrityPPM===a.integrityPPM&&b.motorPPM===a.motorPPM&&b.vascularPPM===a.vascularPPM,'native restoration scope');}
   return copy({...r,capacityBefore:before,capacityAfter:after});
  }
- return Object.freeze({version:1,observe,plan,prepare,observeRegional,prepareAllocation,observeRepair,prepareRepair,observeIntegrity,prepareRestoration});
+ function prepareReconfiguration({state,networkId,actorId,edges,expectedRevision,transactionId}={}){
+  req(id(transactionId)&&Number.isSafeInteger(expectedRevision)&&expectedRevision===state?.revision&&id(actorId)&&Array.isArray(edges)&&edges.length>0&&edges.every(e=>e&&Object.keys(e).length===3&&id(e.edgeId)&&id(e.a)&&id(e.b)),'topology declaration');
+  const before=observe(state,networkId);req(before.actorId===actorId,'network authority');
+  const command={id:transactionId,kind:'reconfigure-vascular-network',expectedRevision,actor:actorId,networkId,edges:copy(edges)};
+  const r=p.step(copy(state),copy(command)),receipt=r.receipt?.result,after=observe(r.state,networkId);
+  const nominal=es=>es.map(e=>({id:e.id,a:e.a,b:e.b,conductanceGPerPaS:e.conductanceGPerPaS,maxRateGps:e.maxRateGps}));
+  const ledger=x=>{const {fractions,...rest}=x.ledger;return rest;};
+  req(!r.retry&&r.state.revision===expectedRevision+1&&r.receipt.id===transactionId&&r.receipt.kind===command.kind&&receipt?.actorId===actorId&&receipt.networkId===networkId&&receipt.topologyRevision===(before.topologyRevision??0)+1&&receipt.topologyRevision===after.topologyRevision,'native topology receipt');
+  req(equal(receipt.edgesBefore,nominal(before.edges))&&equal(receipt.edgesAfter,nominal(after.edges))&&equal(receipt.edgesAfter.map(e=>({edgeId:e.id,a:e.a,b:e.b})),edges),'native topology correlation');
+  req(equal(before.compartments,after.compartments)&&equal(before.perfusion,after.perfusion)&&equal(ledger(before),ledger(after))&&after.physicalTimeS===before.physicalTimeS&&equal(r.state.matter,state.matter)&&equal(r.state.mechanics.bodies,state.mechanics.bodies)&&receipt.mechanicalEnergyChangeJ===0,'native topology conservation');
+  return copy({version:1,status:'prepared-not-published',expectedRevision,command,state:r.state,receipt:r.receipt,observation:after});
+ }
+ return Object.freeze({version:1,observe,plan,prepare,observeRegional,prepareAllocation,observeRepair,prepareRepair,observeIntegrity,prepareRestoration,prepareReconfiguration});
 }

@@ -81,3 +81,21 @@ test('AETERNITAS native integrity and restoration projection',{skip:!process.env
  assert.equal(zeta.observeMetabolica(packet).workRemainingUJ,packet.workRemainingUJ);
  assert.deepEqual(pw.restore(pw.checkpoint(a.state)),a.state);
 });
+
+test('ARKHE physical PSI client through authorized COUPLING host, native projection and replay',{skip:!process.env.VAS_HYDROS_ROOT||!process.env.VAS_MORPHOS_ROOT||!process.env.VAS_ARKHE_ROOT},async()=>{
+ const h=await load(process.env.VAS_HYDROS_ROOT,'index.js'),m=await load(process.env.VAS_MORPHOS_ROOT,'src/index.js'),client=await load(process.env.VAS_ARKHE_ROOT,'web/js/physical-psi-client.js');
+ const {bindPhysicalPsiWorld}=await import('../../adapters/hydros/perturbatio.mjs');
+ const pw=h.cinematicaPhysicalWorldPort,cfg=structuredClone(createPulsatioFixture(h).genesis);
+ cfg.perturbatioPolicy={initialWorkUJ:100000,costUJPerMs:100,maxRadiusM:1,propagationMps:1,maxDurationMs:1000,maxPhaseDelaySamples:2};
+ const state=pw.create(cfg),world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m,{observationVersion:5}),{scope:'psi',state});
+ let permitted=false;const host=bindPhysicalPsiWorld(h,world,{authorize:()=>permitted}),api=client.createPhysicalPsiClient(host);
+ const input={transactionId:'psi-pulse',expectedRevision:0,originM:[0,.5,0],radiusM:.2,amplitudePPM:1000000,durationMs:500};
+ await assert.rejects(api.emit(input),/host denied/);assert.deepEqual(world.nativeState(),state);
+ permitted=true;const r=await api.emit(input);assert.equal(r.status,'committed');assert.equal(r.receipt.result.pulse.workUJ,50000);assert.equal(r.observation.externalRemainingUJ,50000);
+ assert.equal(world.observe().observation.actors[0].metabolism.vascularNetworks[0].perturbation.regions[0].exposurePPM,1000000);
+ assert.equal((await api.emit(input)).status,'retry');assert.equal((await api.observe()).externalRemainingUJ,50000);
+ const bridge=connectVascularis(h),s=world.nativeState(),o=bridge.observe(s,'ring');
+ const topology=bridge.prepareReconfiguration({state:s,networkId:'ring',actorId:'agent',edges:o.edges.map(e=>({edgeId:e.id,a:e.b,b:e.a})),expectedRevision:s.revision,transactionId:'reconfigure'});
+ assert.equal(topology.observation.topologyRevision,1);assert.deepEqual(world.nativeState(),s);world.step(topology.command);assert.deepEqual(world.nativeState(),topology.state);
+ assert.deepEqual(pw.restore(pw.checkpoint(world.nativeState())),world.nativeState());
+});
