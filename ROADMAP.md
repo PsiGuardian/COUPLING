@@ -3,3 +3,20 @@
 CIRCULATIO v4 et RESILIENTIA ; liaison Ψ explicite sans modifier arbitrairement les 120 ondes ; AETAS, OECONOMIA et intégration des états persistants.
 
 Les étapes ne constituent pas une certification de fonctionnalités non testées.
+
+## Cycle autonome — Orchestration générique (2 décembre 2026)
+
+Voir [MISSION.md](MISSION.md). Base constatée : 0.2.30. Les versions sont des cibles indépendantes de ZETA, HYDROS, MORPHOS et ARKHÉ.
+
+| Version | Jalon | Livrable et critère de sortie |
+|---|---|---|
+| 0.3.0 | CONTRACTUS | Registre de capacités, identité, versions, références, unités et repères ; négociation et refus explicites |
+| 0.4.0 | TEMPORIS | Horloges, fréquences et synchronisation des observations |
+| 0.5.0 | TRANSACTIO | Intentions, commandes, résultats autoritatifs, idempotence et atomicité selon garanties des fournisseurs |
+| 0.6.0 | CAUSALITAS | Événements observables, provenance d'audit séparée et ordre causal |
+| 0.7.0 | PERSISTENTIA | Checkpoints cohérents, sauvegarde/restauration et rejeu |
+| 0.8.0 | SCALABILITAS | Budgets, parallélisation et mesures reproductibles |
+| 0.9.0 | VERIFICATIO | Projections clientes, invariants et recette multi-fournisseurs |
+| 1.0.0 | UNIVERSALIS | Noyau indépendant du jeu, adaptateurs isolés et contrats stables |
+
+Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer demande, admission, exécution, résultat, projection sensorielle et apprentissage ; vérifier refus, duplication, référence périmée, unités incompatibles, confidentialité, restauration et échecs. Tester chaque étape avec fournisseurs fictifs puis avec versions natives épinglées par SHA. Ne pas imposer une version commune aux moteurs. Aucun succès physique ou cognitif déduit d'une commande.
