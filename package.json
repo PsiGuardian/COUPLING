@@ -1,6 +1,6 @@
 {
   "name": "arkhe-coupling-lab",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -12,7 +12,8 @@
     "serve": "node server.js",
     "test:contracts": "node --test tests/contractus.test.js tests/registry.test.mjs tests/reference.test.mjs tests/intent-ledger.test.mjs tests/inspection-provider.test.mjs",
     "test:providers": "node --test tests/integration/contractus-native.test.mjs tests/integration/temporis-native.test.mjs tests/integration/representation-native.test.mjs",
-    "test:temporal": "node --test tests/temporis.test.mjs"
+    "test:temporal": "node --test tests/temporis.test.mjs",
+    "test:transactio": "node --test tests/transactio.test.mjs"
   },
   "license": "MIT"
 }

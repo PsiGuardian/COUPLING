@@ -11,3 +11,7 @@ Promotion verified: [post-promotion CI](https://github.com/PsiGuardian/COUPLING/
 ## ASSOCIATIO 1.20.0 / TEMPORIS 0.4.0
 
 New reference composition: ARKHE 0.0.48, ZETA 1.20.0, HYDROS 1.0.14, MORPHOS 1.1.7, COUPLING 0.4.0. Native profile versions and existing ports remain unchanged. The new ASSOCIATIO and TEMPORIS paths are opt-in. The game has not activated them. Native candidates verified: [ZETA 155 tests](https://github.com/PsiGuardian/ZETA/actions/runs/46836651337), [COUPLING pinned recipe](https://github.com/PsiGuardian/COUPLING/actions/runs/46836522690). Post-promotion composition CI must be checked separately. No AETAS changes.
+
+## EXPERIMENTUM 1.21.0 / TRANSACTIO 0.5.0
+
+Reference composition ARKHE 0.0.48, ZETA 1.21.0, HYDROS 1.0.14, MORPHOS 1.1.7, COUPLING 0.5.0. Existing profiles unchanged. The native experimental and durable transaction paths are opt-in. The cross-repository recipes use separately pinned newer HYDROS/MORPHOS revisions; they do not upgrade the historical workspace pins. Candidate CI [ZETA 171/171](https://github.com/PsiGuardian/ZETA/actions/runs/46840588692) and [workspace 1298/1298, cross jobs green](https://github.com/PsiGuardian/COUPLING/actions/runs/46840786942). Post-promotion CI must be checked separately. No global distributed atomicity or automatic compensation, no autonomous material invention and no game activation. AETAS unchanged.

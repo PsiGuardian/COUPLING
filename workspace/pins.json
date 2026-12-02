@@ -4,7 +4,7 @@
     "ZETA": {
       "repository": "PsiGuardian/ZETA",
       "url": "https://github.com/PsiGuardian/ZETA.git",
-      "sha": "f13db2bf8f2f31aa350c4bc6f4b7af56883c9320"
+      "sha": "e6d6ffe4af3707a2b83b4a80e8f46e90db9b59b6"
     },
     "HYDROS": {
       "repository": "PsiGuardian/HYDROS",
@@ -19,7 +19,7 @@
     "ARKHE": {
       "repository": "PsiGuardian/ARKHE",
       "url": "https://github.com/PsiGuardian/ARKHE.git",
-      "sha": "66a93e401227e1c5df439fb06646a766d12b51a0"
+      "sha": "6f60d16b2c1a7f1f38e50cc3e7264f2e0800fbba"
     }
   }
 }
