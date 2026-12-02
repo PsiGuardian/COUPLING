@@ -41,3 +41,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État du candidat VERIFICATIO
 0.9.0 candidat sur main : [commit 12f7fa6](https://github.com/PsiGuardian/COUPLING/commit/12f7fa6844aa10e441d058e6bcb118f8e7456986), [CI 1347/1347](https://github.com/PsiGuardian/COUPLING/actions/runs/46849992983), [rapport](contracts/verificatio-v1-candidate.md). Six jobs réussis, 23 tests ciblés, 511 empreintes runtime. Promotion après PERSISTENTIA et SCALABILITAS et synchronisation de la composition de référence. Prochain jalon autonome après promotion : 1.0.0 UNIVERSALIS.
+
+### État du candidat UNIVERSALIS
+SDK v1 candidat à COUPLING 1.0.0 : [commit e40b711](https://github.com/PsiGuardian/COUPLING/commit/e40b711cd5eb977453abcbaac7c8fa736c14360c), [FABER 6c1eed8](https://github.com/PsiGuardian/COUPLING/commit/6c1eed8dc33450d69ad90b67704ec8eaaa48c506), [CI 1472/1472](https://github.com/PsiGuardian/COUPLING/actions/runs/46852598907), [rapport](contracts/universalis-v1-candidate.md). Huit jobs réussis, 25 tests ciblés, 548 empreintes. Promotion des versions 0.7.0 à 1.0.0 après synchronisation de la composition de référence. Finalisation de la recette FABER complète et intégration des intentions matérielles autonomes à coordonner avec ZETA INTELLIGENTIA/SAPIENTIA et les autorités natives.
