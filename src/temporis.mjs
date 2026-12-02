@@ -5,7 +5,7 @@ const token=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x)
 const check=b=>{if(!b)throw new RangeError('TEMPORIS invalid schedule');};
 const compare=(a,b)=>a<b?-1:a>b?1:0;
 function spec(x){check(token(x?.id)&&pos(x.period)&&nat(x.phase)&&x.phase<x.period&&nat(x.order));return {id:x.id,period:x.period,phase:x.phase,order:x.order};}
-function nextAfter(t,p){const offset=(p.phase-t%p.period+p.period)%p.period;const next=t+(offset||p.period);check(pos(next));return next;}
+function nextAfter(t,p){const delta=p.phase-t%p.period;const offset=delta>0?delta:delta+p.period;return offset>Number.MAX_SAFE_INTEGER-t?Infinity:t+offset;}
 export class Temporis {
  #now=0;#ports;#counts=new Map();#failed=false;#busy=false;#quantum;#budget;
  constructor({quantumNs,ports,budget=100000}){
@@ -25,7 +25,7 @@ export class Temporis {
    while(this.#now<target){
     const due=this.#ports.map(p=>({p,t:nextAfter(this.#now,p)}));const t=Math.min(...due.map(x=>x.t));if(t>target)break;
     for(const {p,t:at} of due){if(at!==t)continue;const count=this.#counts.get(p.id)+1;
-     const command={provider:p.id,tick:count,timeQuanta:t,elapsedNs:p.period*this.#quantum,timeNs:t*this.#quantum};
+     const command={provider:p.id,tick:count,timeQuanta:t,elapsedNs:(count===1?t:p.period)*this.#quantum,timeNs:t*this.#quantum};
      const r=await p.step({...command});
      if(r?.status!=='confirmed'||r.provider!==p.id||r.tick!==count||r.timeQuanta!==t)throw Error('TEMPORIS unconfirmed provider step: '+p.id);
      this.#counts.set(p.id,count);
@@ -46,4 +46,15 @@ export function acceleratedTarget(now,wallQuanta,numerator,denominator,remainder
  check(nat(now)&&nat(wallQuanta)&&pos(numerator)&&pos(denominator)&&nat(remainder)&&remainder<denominator);
  const n=BigInt(wallQuanta)*BigInt(numerator)+BigInt(remainder),d=BigInt(denominator),t=BigInt(now)+n/d;check(t<=BigInt(Number.MAX_SAFE_INTEGER));
  return {target:Number(t),remainder:Number(n%d)};
+}
+
+// Check the source timestamp against an already confirmed scheduler snapshot.
+export function temporalObservation(snapshot,stamp,maxAgeQuanta){
+ check(snapshot?.version===1&&nat(snapshot.now)&&Array.isArray(snapshot.ports)&&token(stamp?.provider)&&pos(stamp.tick)&&nat(stamp.timeQuanta)&&nat(maxAgeQuanta));
+ const p=snapshot.ports.find(x=>x.id===stamp.provider);if(!p)return {status:'refused',reason:'unknown-provider'};
+ if(stamp.timeQuanta>snapshot.now||stamp.tick>p.ticks)return {status:'refused',reason:'future'};
+ const expected=BigInt(nextAfter(0,spec(p)))+BigInt(stamp.tick-1)*BigInt(p.period);
+ if(expected!==BigInt(stamp.timeQuanta))return {status:'refused',reason:'misaligned'};
+ if(snapshot.now-stamp.timeQuanta>maxAgeQuanta)return {status:'refused',reason:'stale'};
+ return {status:'accepted',provider:stamp.provider,tick:stamp.tick,timeQuanta:stamp.timeQuanta};
 }
