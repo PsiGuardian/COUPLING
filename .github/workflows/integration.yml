@@ -418,7 +418,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/ZETA
-          ref: 3c5048a88d8a3c362f1430feab0c521b0ce4059a
+          ref: 7c9c0dc11c05f95dedc7be7bcf68731fc59cfcd3
           path: ZETA
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -433,4 +433,4 @@ jobs:
           ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
           path: MORPHOS
           persist-credentials: false
-      - run: node --test Coupling/tests/integration/structura-actio-native.test.mjs
+      - run: node --test Coupling/tests/structural-observation.test.mjs Coupling/tests/integration/structura-actio-native.test.mjs

@@ -13,6 +13,7 @@ import {connectPhysicalObservation} from '../../adapters/hydros/physical-observa
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {bondProvider} from '../../adapters/transactio/bond-provider.mjs';
 import {closedMatterBalance} from '../../src/verificatio.mjs';
+import {structuralTransition,structuralLossEvent} from '../../adapters/zeta/structural-observation.mjs';
 const A='w:human:1',B='w:human:2',goal={metric:'active-links',unit:'link'},law={dryFactor:.1,peakFactor:.5,wetFactor:.2,peakSaturation:.5};
 const first={operation:'bond',from:'a',to:'b',amount:1,unit:'link'},second={operation:'bond',from:'b',to:'c',amount:1,unit:'link'};
 const sig=(name,unit,value)=>({name,unit,value,sigma:0});
@@ -87,5 +88,15 @@ test('STRUCTURA: two native voluntary bond contributions, local witness, conserv
  const physical=world.nativeState(),cp=s.checkpoint();assert.deepEqual(h.physicalWorldPort.restore(h.physicalWorldPort.checkpoint(physical)),physical);
  assert.deepEqual(PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),transport.sensor(base)).checkpoint(),cp);
  assert.deepEqual(new m.StructureScene('w',obs.observation).snapshot(),new m.StructureScene('w',h.physicalObservationPort.world(h.physicalWorldPort.restore(h.physicalWorldPort.checkpoint(physical)))).snapshot());
+ // Controlled physical loss after the assembly, not an inferred fracture.
+ const before=world.observe().observation;
+ const detached=world.step({id:'qualification-detach',kind:'detach',expectedRevision:before.revision,actor:'demo',linkId:'collective-a'});
+ const change=structuralTransition(before,detached);
+ assert.equal(change.rows.find(x=>x.id==='collective-a').status,'lost');
+ assert.equal(change.nativeFractureLossJ,null);
+ assert.equal(detached.projection.assemblies.some(x=>x.bodyIds.length===3),false);
+ const event=structuralLossEvent(change,{offer,linkId:'collective-a',observer:B,tick:tick(),admitted:true});
+ assert.equal(event.kind,'structural-link-lost');
+ assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
  console.log('STRUCTURA_NATIVE '+JSON.stringify({bodies:assembly.bodyIds,activeLinks:obs.observation.links.filter(l=>!l.broken).map(l=>({id:l.id,stiffnessNpm:l.stiffnessNpm,breakForceN:l.breakForceN})),revision:physical.revision,journalEntries:journal.entries.length}));
 });
