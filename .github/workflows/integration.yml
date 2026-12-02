@@ -119,3 +119,28 @@ jobs:
         env:
           HYDROS_STRUCTURA_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_STRUCTURA_ROOT: ${{ github.workspace }}/MORPHOS
+  convergence-constraints-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 52979b4db8e89591e5b36d067cd5eab3183a617d
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 048cfcab55a9782b23570e483f838f6088f3b6e0
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/convergence-constraints-native.test.mjs
+        env:
+          HYDROS_CONSTRAINT_ROOT: ${{ github.workspace }}/HYDROS
+          MORPHOS_CONSTRAINT_ROOT: ${{ github.workspace }}/MORPHOS
