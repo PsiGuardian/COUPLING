@@ -1,3 +1,7 @@
+import {mkdtempSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {openFileJournal} from '../../adapters/transactio/file-journal.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
@@ -5,13 +9,13 @@ import {DurablePhysicalWorld} from '../../src/durable-physical-world.mjs';
 import {materialProvider} from '../../adapters/transactio/material-provider.mjs';
 import {canonicalIntent} from '../../src/intent-ledger.mjs';
 import {DurableIntentLedger} from '../../src/transactio.mjs';import {ProviderRegistry,persistentRef} from '../../src/contractus-registry.mjs';
-test('durable intent dispatch uses native material transfer and preserves mass on retry',async()=>{
+test('durable intent dispatch uses native material transfer and preserves mass on retry',async t=>{
  const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
  const h=await load(process.env.HYDROS_OBSERVATION_ROOT,'index.js'),m=await load(process.env.MORPHOS_OBSERVATION_ROOT,'src/index.js');
  const reg=new h.HydrosMaterials();reg.registerSubstance({id:'soil',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
  const slot=(id,kind,positionM,grams)=>({id,kind,positionM,grams:[[grams,0,0]],porosity:.3,areaM2:1,capacityM3:1});
  const initial=h.physicalWorldPort.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'soil',revision:1},latentUJPerG:null}],slots:[slot('soil','bed',[-1,0,0],10000),slot('mix','bulk',[0,0,0],0)],actors:[{id:'agent',positionM:[0,0,0],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[],supports:[]});
- const bridge=connectPhysicalObservation(h,m);let physicalSnapshot={version:1,entries:[]};const physicalStore={load:()=>structuredClone(physicalSnapshot),commit:s=>{physicalSnapshot=structuredClone(s);}};
+ const bridge=connectPhysicalObservation(h,m);const directory=mkdtempSync(join(tmpdir(),'transactio-native-')),path=join(directory,'world.json');let physicalStore=openFileJournal(path);t.after(()=>{physicalStore.close();rmSync(directory,{recursive:true,force:true});});
  let world=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio',initialState:initial});
  const actor=persistentRef('zeta','human','world:human:1'),target=persistentRef('hydros','slot','soil');
  const p=materialProvider({provider:'hydros',world,currentTick:()=>1,actorBinding:r=>r.key===actor.key?'agent':null});
@@ -31,6 +35,7 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  const second={...intent,id:'excavate2',parameters:{expectedRevision:1,operation}};
  let saves=0;const failing={load:store.load,commit:s=>{if(++saves===2)throw Error('lost acknowledgement');store.commit(s);}};
  const interrupted=await DurableIntentLedger.open(failing,deps);await assert.rejects(interrupted.submit(second));assert.equal(world.nativeState().revision,2);
+ physicalStore.close();physicalStore=openFileJournal(path);
  const recoveredWorld=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio'});
  const recoveredProvider=materialProvider({provider:'hydros',world:recoveredWorld,currentTick:()=>2,actorBinding:r=>r.key===actor.key?'agent':null});
  const recovery=await DurableIntentLedger.open(store,deps);
@@ -39,4 +44,11 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  assert.deepEqual(await recovery.submit(second),confirmed);assert.equal(calls,3);
  assert.equal(recoveredWorld.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  assert.throws(()=>new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'foreign'}));
+ assert.throws(()=>recoveredProvider.reconcile({...second,parameters:{...second.parameters,operation:{...operation,grams:2000}}}));
+ assert.equal(recoveredProvider.reconcile({...second,id:'absent'}),null);
+ const persisted=physicalStore.load(),failureStore={load:()=>structuredClone(persisted),commit:()=>{throw Error('injected disk failure');}};
+ const failedWorld=new DurablePhysicalWorld(bridge,h.physicalWorldPort,failureStore,{scope:'world:transactio'});
+ assert.throws(()=>failedWorld.step({id:'failed',kind:'matter',expectedRevision:2,operation:canonicalOperation}),/injected disk failure/);
+ assert.throws(()=>failedWorld.nativeState());
+ assert.deepEqual(physicalStore.load(),persisted);
 });

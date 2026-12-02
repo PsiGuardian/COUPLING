@@ -2,6 +2,7 @@
 // Single owner; independent from the intent journal, which can reconcile a lost acknowledgement.
 import {CoupledPhysicalObservationWorld} from './physical-observation.mjs';
 const check=b=>{if(!b)throw Error('TRANSACTIO physical checkpoint');};
+function commitSync(store,value){const result=store.commit(value);check(!result||typeof result.then!=='function');}
 export class DurablePhysicalWorld{
  #world;#store;#bridge;#port;#scope;#broken=false;#busy=false;
  constructor(bridge,port,store,{scope,initialState}){
@@ -10,7 +11,7 @@ export class DurablePhysicalWorld{
   const saved=store.load();let state;
   if(saved?.version===1&&Array.isArray(saved.entries)&&saved.entries.length===0){
    check(initialState!==undefined);state=port.restore(port.checkpoint(initialState));
-   store.commit({version:1,scope,checkpoint:port.checkpoint(state)});
+   commitSync(store,{version:1,scope,checkpoint:port.checkpoint(state)});
   }else{check(saved?.version===1&&saved.scope===scope&&saved.checkpoint);state=port.restore(saved.checkpoint);}
   this.#world=new CoupledPhysicalObservationWorld(bridge,{scope,state});
  }
@@ -24,7 +25,7 @@ export class DurablePhysicalWorld{
    const result=next.step(command,options);
    if(result.status==='committed'){
     const checkpoint=this.#port.checkpoint(next.nativeState());
-    try{this.#store.commit({version:1,scope:this.#scope,checkpoint});}catch(e){this.#broken=true;throw e;}
+    try{commitSync(this.#store,{version:1,scope:this.#scope,checkpoint});}catch(e){this.#broken=true;throw e;}
    }else check(result.status==='retry');
    this.#world=next;return result;
   }finally{this.#busy=false;}
