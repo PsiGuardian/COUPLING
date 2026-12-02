@@ -104,3 +104,49 @@ test('SAPIENTIA routes locally perceived targets using native HYDROS NATURA, wit
  }
  assert.ok(moved>0);console.log('SAPIENTIA_NATIVE_ROUTES '+JSON.stringify({seeds:[27,91],moved}));
 });
+
+import {SapientiaDriver} from '../../adapters/zeta/sapientia-driver.mjs';
+import {materialProvider} from '../../adapters/transactio/material-provider.mjs';
+test('SAPIENTIA driver: raw soil and water, observed mixture deposition and resumed learning',async()=>{
+ const h=await load(process.env.HYDROS_OBSERVATION_ROOT,'index.js'),m=await load(process.env.MORPHOS_OBSERVATION_ROOT,'src/index.js'),bridge=connectPhysicalObservation(h,m),reg=new h.HydrosMaterials();
+ for(const [id,density] of [['soil',2000],['water',1000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const v=[0,0,0],slot=(id,kind,positionM,grams)=>({id,kind,positionM,grams,porosity:.3,areaM2:1,capacityM3:1});
+ const initial=h.physicalWorldPort.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'soil',revision:1},latentUJPerG:null},{ref:{id:'water',revision:1},latentUJPerG:2000000000}],slots:[slot('soil','bed',[-1,0,0],[[400,0,0],v]),slot('water','vessel',[-1,0,0],[v,[0,400,0]]),slot('mix','bulk',[0,0,0],[v,v]),slot('deposit','bulk',[.5,0,0],[v,v])],actors:[{id:'learner',positionM:v,reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[],supports:[]});
+ const scope='world:raw-materials';let world=new CoupledPhysicalObservationWorld(bridge,{scope,state:initial});
+ const b=new ZetaGameBridge({worldId:'raw',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:40,maxPopulation:80,maxTicks:256}});
+ const p=b.privateMaterialPolicies().find(x=>x.explore),observer=p.id;
+ const goals={soil:{metric:'soil-g',unit:'g'},water:{metric:'water-g',unit:'g'},mixture:{metric:'mixture-g',unit:'g'}};
+ const grams=(id,i)=>world.nativeState().matter.slots.find(s=>s.id===id).grams[i].reduce((x,y)=>x+y,0),total=id=>grams(id,0)+grams(id,1);
+ function frames(){const f=(objective,from,to,operation,value,capacity,stock)=>({objective,context:{operations:[operation],sites:[{id:from,value:stock,sigma:0,reachable:true,destination:false},{id:to,value,sigma:0,reachable:true,destination:true,capacity}]}});
+  const rows=[f(goals.soil,'soil','mix','excavate',grams('mix',0),100,grams('soil',0)),f(goals.water,'water','mix','mix',grams('mix',1),100,grams('water',1))];
+  if(grams('mix',0)>0&&grams('mix',1)>0)rows.push(f(goals.mixture,'mix','deposit','transfer-mixture',total('deposit'),50,total('mix')));
+  // Measurements reflect the current stocks, not a phase counter or a prescribed order.
+  return rows.filter(x=>x.context.sites[1].value<=x.context.sites[1].capacity);
+ }
+ const policy=x=>x;let feeds=new Map();
+ function sensor(fs){return ({observer:id,tick})=>{if(!fs.has(id))fs.set(id,new SubjectiveFeed(id,policy,{version:2}));const rows=id===observer?frames().flatMap(f=>{const [source,dest]=f.context.sites;return dest.value<dest.capacity&&source.value>=4?[{subject:source.id,kind:'affordance:'+f.context.operations[0],signals:[{name:'available-amount',unit:'g',value:source.value,sigma:0}]}]:[];}):[];return fs.get(id).sample(tick,rows);};}
+ let z=new PerceptioSession(b,sensor(feeds)),runtime;
+ const tick=()=>z.publicView().tick,exists=r=>z.publicView().individuals.some(x=>x.id===r.key),cap={capability:'material.transfer',contractVersion:'1.0.0',unit:'g',frame:'world'};
+ async function open(journalStore,fs){
+  const physical=materialProvider({provider:'hydros',world,currentTick:tick,actorBinding:r=>r.key===observer&&exists(r)?'learner':null});
+  return UniversalRuntime.open({scope,readBarrier:tick,journalStore,providers:[{id:'zeta',version:'1.27.0',offers:[],resolve:r=>r.kind==='human'&&r.generation===0&&exists(r)?r:null},{id:'hydros',version:'1.0.0',offers:[physical.offer],resolve:physical.resolve,execute:physical.execute,reconcile:physical.reconcile}],checkpointPorts:[
+   {id:'feeds',version:'2.0.0',capture:()=>[...fs.values()].map(f=>f.snapshot()),validate:(s,b)=>Array.isArray(s)&&s.every(f=>f.version===2&&f.tick<=b),restore:s=>new Map(s.map(f=>[f.observer,SubjectiveFeed.restore(f,policy)]))},
+   {id:'zeta',version:'1.27.0',capture:()=>z.checkpoint(),validate:(s,b)=>s.tick===b,restore:(s,prior)=>PerceptioSession.restore(s,x=>ZetaGameBridge.restore(x),sensor(prior.get('feeds')))},
+   {id:'hydros',version:'1.0.0',capture:()=>h.physicalWorldPort.checkpoint(world.nativeState()),validate:s=>!!h.physicalWorldPort.restore(s),restore:s=>new CoupledPhysicalObservationWorld(bridge,{scope,state:h.physicalWorldPort.restore(s)})}]});
+ }
+ const ports={readLocal:({observer:id})=>id===observer?frames():null,
+  bind:({action:a,tick,observer})=>({tick,actor:persistentRef('zeta','human',observer),target:persistentRef('hydros','slot',a.from),capability:cap,parameters:{expectedRevision:world.nativeState().revision,operation:{kind:a.operation,actor:'learner',from:a.from,to:a.to,grams:a.amount,...(a.operation==='transfer-mixture'?{}:a.operation==='excavate'?{constituent:0,phase:'solid'}:{constituent:1,phase:'liquid'})}}}),
+  measure:({observer,subject,action:a,phase,objective})=>{const value=objective.metric==='soil-g'?grams(a.to,0):objective.metric==='water-g'?grams(a.to,1):total(a.to);const first=phase==='outcome'?z.privateHistory(observer)?.rows.find(r=>r.id===subject+':action')?.signals.find(s=>s.name===objective.metric)?.value:null;return [{name:objective.metric,unit:'g',value,sigma:0},{name:'amount',unit:'g',value:phase==='action'?a.amount:value-first,sigma:0}];}};
+ runtime=await open(store(),feeds);let driver=new SapientiaDriver(runtime,z,ports),restored=false,complete=false;
+ for(let n=0;n<40&&!complete;n++){
+  const r=await driver.cycle();assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
+  if(!restored&&r.dispatches.some(d=>d.status==='confirmed')){
+   const archive=await runtime.capture(),staged=runtime.stageArchive(archive).instances,old=world.nativeState(),cognitive=z.checkpoint();
+   z=staged.get('zeta');world=staged.get('hydros');feeds=staged.get('feeds');assertExact(world.nativeState(),old);assertExact(z.checkpoint(),cognitive);runtime=await open(store(staged.get('universal-journal')),feeds);driver=new SapientiaDriver(runtime,z,ports);restored=true;
+  }
+  complete=z.inventionKnowledge(observer,goals.mixture).some(k=>k.self>0);
+ }
+ assert.equal(restored,true);assert.equal(complete,true);assert.ok(total('deposit')>=50);assert.ok(grams('deposit',0)>0&&grams('deposit',1)>0);assert.ok(z.inventionKnowledge(observer,goals.soil).some(k=>k.self>0));assert.ok(z.inventionKnowledge(observer,goals.water).some(k=>k.self>0));
+ const commands=world.nativeState().journal.map(r=>JSON.parse(r.command).operation.kind);for(const op of ['excavate','mix','transfer-mixture'])assert.ok(commands.includes(op));
+ console.log('SAPIENTIA_RAW_CHAIN '+JSON.stringify({tick:tick(),depositG:total('deposit'),revision:world.nativeState().revision,commands}));
+});

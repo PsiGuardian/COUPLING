@@ -4,7 +4,7 @@ const check=b=>{if(!b)throw Error('SAPIENTIA host cycle');};
 const copy=structuredClone;
 class MissingObservation extends Error{}
 function checkedMeasure(measure,objective,input){
- const signals=measure(copy(input));if(signals===null)return null;
+ const signals=measure(copy({...input,objective}));if(signals===null)return null;
  check(Array.isArray(signals)&&signals.length<=16);
  const amount=signals.find(s=>s?.name==='amount'&&s.unit===input.action.unit),metric=signals.find(s=>s?.name===objective.metric&&s.unit===objective.unit);
  return amount&&amount.sigma===0&&amount.value===input.action.amount&&metric&&Number.isFinite(metric.value)&&Number.isFinite(metric.sigma)&&metric.sigma>=0?signals:null;
