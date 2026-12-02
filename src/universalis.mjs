@@ -35,6 +35,14 @@ export class UniversalRuntime{
  manifest(){return copy({sdkVersion:1,providers:this.#composition.manifest});}
  negotiate(request){return copy(this.#composition.registry.negotiate(request));}
  submit(raw){const i=canonicalIntent(raw);return this.#gate.run(()=>this.#ledger.submit(i));}
+ // Trusted prepared callbacks run inside the same host gate as the durable transaction.
+ submitPrepared(prepare,accept){check(typeof prepare==='function'&&typeof accept==='function');return this.#gate.run(async()=>{const i=canonicalIntent(await prepare()),r=await this.#ledger.submit(i);await accept(copy(r),copy(i));return r;});}
+ recoverPrepared(prepare,accept){check(typeof prepare==='function'&&typeof accept==='function');return this.#gate.run(async()=>{
+  const transactionId=await prepare();check(id(transactionId));const entry=await this.#ledger.inspect(transactionId);
+  if(!entry)return {status:'not-dispatched'};
+  const r=entry.state==='terminal'&&entry.result.status!=='uncertain'?entry.result:await this.#ledger.reconcile(transactionId,this.#composition.recovery.get(entry.intent.target.provider)??(()=>null));
+  await accept(copy(r),copy(entry.intent));return r;
+ });}
  reconcile(transactionId){check(id(transactionId));return this.#gate.run(async()=>{
   const entry=await this.#ledger.inspect(transactionId);check(entry);
   return this.#ledger.reconcile(transactionId,this.#composition.recovery.get(entry.intent.target.provider)??(()=>null));
