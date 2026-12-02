@@ -137,7 +137,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/MORPHOS
-          ref: 048cfcab55a9782b23570e483f838f6088f3b6e0
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
           path: MORPHOS
           persist-credentials: false
       - uses: actions/checkout@v4

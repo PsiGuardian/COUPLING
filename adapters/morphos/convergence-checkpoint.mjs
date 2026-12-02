@@ -16,6 +16,7 @@ export function createConvergenceVisualPort({morphos:m,worldId,readLive,readRest
   const population=new m.RepresentationPopulation(s.visual);
   population.apply({view,delta:{schema:1,worldId,tick:view.tick,fromTick:null,created:view.organisms,updated:[],removed:[]}});
   const frame=m.projectConvergenceFrame({view,physical,physiology},{...s.visual,...(s.mechanicsBindings===null?{}:{mechanicsBindings:s.mechanicsBindings})});
+  if(s.mechanicsBindings!==null)check(Array.isArray(frame.mechanics)&&frame.mechanics.length===s.mechanicsBindings.length);
   const structure=new m.StructureScene(worldId,physical.observation);
   return {population,frame,structure,visual:copy(s.visual),mechanicsBindings:copy(s.mechanicsBindings)};
  }
