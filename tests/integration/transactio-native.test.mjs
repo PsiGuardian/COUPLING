@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {res
 import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {materialProvider} from '../../adapters/transactio/material-provider.mjs';
+import {canonicalIntent} from '../../src/intent-ledger.mjs';
 import {DurableIntentLedger} from '../../src/transactio.mjs';import {ProviderRegistry,persistentRef} from '../../src/contractus-registry.mjs';
 test('durable intent dispatch uses native material transfer and preserves mass on retry',async()=>{
  const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
@@ -17,7 +18,10 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  let snapshot={version:1,entries:[]};const store={load:()=>structuredClone(snapshot),commit:s=>{snapshot=structuredClone(s);}};
  const operation={kind:'excavate',actor:'agent',from:'soil',to:'mix',constituent:0,phase:'solid',grams:1000},intent={id:'excavate1',tick:1,actor,target,capability:p.offer,parameters:{expectedRevision:0,operation}};
  const l=await DurableIntentLedger.open(store,deps),result=await l.submit(intent);assert.equal(result.status,'confirmed');assert.equal(result.data.nativeReceipt.result.grams,1000);
- assert.deepEqual(world.nativeState(),h.physicalWorldPort.step(initial,{id:intent.id,kind:'matter',expectedRevision:0,operation}).state);
+ const canonicalOperation=canonicalIntent(intent).parameters.operation;
+ const command={id:intent.id,kind:'matter',expectedRevision:0,operation:canonicalOperation};
+ const expected=h.physicalWorldPort.step(initial,command);assert.deepEqual(world.nativeState(),expected.state);assert.deepEqual(result.data.nativeReceipt,expected.receipt);
+ const restored=h.physicalWorldPort.restore(h.physicalWorldPort.checkpoint(world.nativeState()));assert.deepEqual(restored,expected.state);const nativeRetry=h.physicalWorldPort.step(restored,command);assert.equal(nativeRetry.retry,true);assert.deepEqual(nativeRetry.state,expected.state);
  assert.equal(world.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  const reopened=await DurableIntentLedger.open(store,deps);assert.deepEqual(await reopened.submit(intent),result);assert.equal(calls,1);
  assert.equal((await reopened.submit({...intent,id:'stale'})).reason,'revision-conflict');assert.equal(world.nativeState().revision,1);
