@@ -1,0 +1,83 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {resolve,join} from 'node:path';import {pathToFileURL} from 'node:url';import {mkdtempSync,rmSync} from 'node:fs';import {tmpdir} from 'node:os';
+import {ZetaGameBridge} from '../../../ZETA/src/game-bridge.js';import {PerceptioSession} from '../../../ZETA/src/perceptio-session.mjs';
+import {SubjectiveFeed} from '../../src/causalitas.mjs';
+import {UniversalRuntime} from '../../src/universalis.mjs';
+import {persistentRef} from '../../src/contractus-registry.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+import {bondProvider} from '../../adapters/transactio/bond-provider.mjs';
+import {dispatchAgency,recoverAgency} from '../../adapters/zeta/material-agency.mjs';
+import {openFileJournal} from '../../adapters/transactio/file-journal.mjs';
+import {closedMatterBalance,assertExact} from '../../src/verificatio.mjs';
+const store=(s={version:1,entries:[]})=>({load:()=>structuredClone(s),commit:n=>{s=structuredClone(n);}});
+const goal={metric:'active-links',unit:'link'},law={dryFactor:.1,peakFactor:.5,wetFactor:.2,peakSaturation:.5};
+const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
+const sensorPolicy=m=>m;
+function makeSensor(feeds,visible){return ({observer,tick})=>{
+ if(!feeds.has(observer))feeds.set(observer,new SubjectiveFeed(observer,sensorPolicy));
+ return feeds.get(observer).sample(tick,visible.get(observer)??[]);
+};}
+test('FABER construction: native mixture bonds, autonomous local destination and recovery before learning',async t=>{
+ const h=await load(process.env.HYDROS_OBSERVATION_ROOT,'index.js'),m=await load(process.env.MORPHOS_OBSERVATION_ROOT,'src/index.js'),bridge=connectPhysicalObservation(h,m);
+ const reg=new h.HydrosMaterials();for(const [id,density] of [['soil',2000],['water',1000],['rock',2000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const registry=reg.snapshot();registry.entries=registry.entries.map(e=>e.id==='soil'?{...e,properties:{...e.properties,young:{value:2000,lower:2000,upper:2000,status:'estimated',source:'test'},ruptureStress:{value:1000,lower:1000,upper:1000,status:'estimated',source:'test'}}}:e);
+ const v=[0,0,0],slot=(id,kind,positionM,grams,porosity=0)=>({id,kind,positionM,grams,porosity,areaM2:1,capacityM3:1}),body=id=>({id,velocityMps:v,angularMomentum:v,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0}),actor=id=>({id,positionM:v,reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10});
+ const initial=h.physicalWorldPort.create({matter:{registry,materials:['soil','water','rock'].map(id=>({ref:{id,revision:1},latentUJPerG:id==='water'?2000000000:null})),slots:[
+ slot('soil','bed',[-1,0,0],[[10000,0,0],v,v],.5),slot('water','vessel',[-1,0,0],[v,[0,10000,0],v]),slot('mix','bulk',[0,0,0],[v,v,v],.3),
+ slot('joint-ab','bulk',[0,.1,0],[v,v,v],.3),slot('joint-ac','bulk',[0,.2,0],[v,v,v],.3),
+ slot('a','bulk',[0,.15-1e-10,0],[v,v,[2000,0,0]]),slot('b','bulk',[0,.05,0],[v,v,[2000,0,0]]),slot('c','bulk',[0,.25-2e-10,0],[v,v,[2000,0,0]])],
+ actors:[actor('demo'),actor('learner')],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:['a','b','c'].map(body),supports:[]});
+ const scope='world:construction',observer='construction:human:2',demonstrator='construction:human:1',unexposed='construction:human:3';
+ let world=new CoupledPhysicalObservationWorld(bridge,{scope,state:initial});
+ const prepare=(id,operation)=>world.step({id,kind:'matter',expectedRevision:world.nativeState().revision,operation:{actor:'demo',...operation}});
+ // Native physical preparation is an explicit scenario setup, not an invented ZETA recipe.
+ prepare('soil-transfer',{kind:'excavate',from:'soil',to:'mix',constituent:0,phase:'solid',grams:1000});
+ prepare('water-transfer',{kind:'mix',from:'water',to:'mix',constituent:1,phase:'liquid',grams:500});
+ for(const to of ['joint-ab','joint-ac'])prepare('prepare-'+to,{kind:'transfer-mixture',from:'mix',to,grams:600});
+ assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
+ const visible=new Map(),feeds=new Map();
+ let z=new PerceptioSession(new ZetaGameBridge({worldId:'construction',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),makeSensor(feeds,visible));
+ const tick=()=>z.publicView().tick,exists=r=>z.publicView().individuals.some(x=>x.id===r.key);
+ const cap={capability:'material.bond',contractVersion:'1.0.0',unit:'link',frame:'world'};
+ async function open(journalStore,fs=feeds){
+  const p=bondProvider({provider:'hydros',world,currentTick:tick,actorBinding:r=>exists(r)?r.key===observer?'learner':r.key===demonstrator?'demo':null:null,law});
+  return UniversalRuntime.open({scope,readBarrier:tick,journalStore,providers:[
+   {id:'zeta',version:'1.27.0',offers:[],resolve:r=>r.kind==='human'&&r.generation===0&&exists(r)?r:null},
+   {id:'hydros',version:'1.0.0',offers:[p.offer],resolve:p.resolve,execute:p.execute,reconcile:p.reconcile}],
+   checkpointPorts:[
+    {id:'feeds',version:'1.0.0',capture:()=>[...fs.values()].map(f=>f.snapshot()),validate:(s,b)=>Array.isArray(s)&&s.every(f=>f.tick<=b),restore:s=>new Map(s.map(f=>[f.observer,SubjectiveFeed.restore(f,sensorPolicy)]))},
+    {id:'zeta',version:'1.27.0',capture:()=>z.checkpoint(),validate:(s,b)=>s.tick===b,restore:(s,prior)=>PerceptioSession.restore(s,x=>ZetaGameBridge.restore(x),makeSensor(prior.get('feeds'),visible))},
+    {id:'hydros',version:'1.0.0',capture:()=>h.physicalWorldPort.checkpoint(world.nativeState()),validate:s=>!!h.physicalWorldPort.restore(s),restore:s=>new CoupledPhysicalObservationWorld(bridge,{scope,state:h.physicalWorldPort.restore(s)})}
+   ]});
+ }
+ let runtime=await open(store());
+ const action={operation:'bond',from:'a',to:'b',amount:1,unit:'link'};
+ const count=id=>world.observe().observation.links.filter(l=>!l.broken&&(l.a===id||l.b===id)).length;
+ const signals=a=>[{name:'active-links',unit:'link',value:count(a.to),sigma:0},{name:'amount',unit:'link',value:1,sigma:0}];
+ const bind=(a,who,linkId)=>({tick:tick(),actor:persistentRef('zeta','human',who),target:persistentRef('hydros','body',a.from),capability:cap,parameters:{expectedRevision:world.nativeState().revision,otherBody:a.to,materialSlot:'joint-'+a.from+a.to,linkId,areaM2:.005,thicknessM:.001}});
+ const observeWitness=phase=>({subject:'local:bond-demo',kind:'witness-'+phase+':bond',signals:signals(action)});
+ visible.set(observer,[observeWitness('action')]);await runtime.advance(()=>{z.capture();visible.clear();});
+ const first=await runtime.submit({...bind(action,demonstrator,'bond-ab'),id:'native-demo'});assert.equal(first.status,'confirmed');assert.ok(first.data.nativeReceipt.result.breakForceN>0);
+ await runtime.advance(()=>z.step(1));visible.set(observer,[observeWitness('outcome')]);
+ const context=()=>({operations:['bond'],sites:['a','b','c'].map(id=>({id,reachable:true,value:count(id),sigma:0,destination:id!=='a'}))});
+ const round=await runtime.advance(()=>{const r=z.intelligentRound(({observer:id})=>id===observer?{objective:goal,context:context(),demonstrations:[{action,actionId:'sense:1',outcomeId:'sense:2'}]}:id===unexposed?{objective:goal,context:context()}:null);visible.clear();return r;});
+ const d=round.decisions.find(x=>x.observer===observer);assert.equal(d.status,'proposed');assert.equal(d.goal.target,'c');assert.equal(d.intent.action.to,'c');assert.equal(round.decisions.find(x=>x.observer===unexposed).status,'explore');
+ const p=d.intent,measurement=({action})=>signals(action);
+ const beforeEvent=await runtime.advance(()=>z.captureMaterialObservation(observer,goal,p.sequence,'action',measurement));
+ const result=await dispatchAgency(runtime,z,goal,observer,i=>bind(i.action,observer,'bond-ac'));assert.equal(result.status,'confirmed');assert.ok(result.data.nativeReceipt.result.breakForceN>0);
+ assert.equal(world.observe().projection.assemblies[0].bodyIds.length,3);assert.equal(world.observe().projection.assemblies[0].rigidAssembly,false);assert.equal(count('c'),1);
+ assert.equal(z.inventionKnowledge(observer,goal).some(k=>k.action.to==='c'),false);
+ const physical=world.nativeState(),cognitive=z.checkpoint(),projection=world.observe(),archive=await runtime.capture();
+ const dir=mkdtempSync(join(tmpdir(),'construction-')),path=join(dir,'archive.json');let disk=openFileJournal(path);t.after(()=>{disk.close();rmSync(dir,{recursive:true,force:true});});
+ await runtime.save(disk);disk.close();disk=openFileJournal(path);assertExact(disk.load(),archive);
+ const staged=runtime.stageArchive(disk.load()).instances;z=staged.get('zeta');world=staged.get('hydros');
+ assertExact(z.checkpoint(),cognitive);assertExact(world.nativeState(),physical);assertExact(world.observe(),projection);
+ runtime=await open(store(staged.get('universal-journal')),staged.get('feeds'));
+ assert.equal((await recoverAgency(runtime,z,goal,observer)).status,'confirmed');assertExact(world.nativeState(),physical);
+ await runtime.advance(()=>{z.advanceIntelligence();z.capture();});
+ const afterEvent=await runtime.advance(()=>z.captureMaterialObservation(observer,goal,p.sequence,'outcome',measurement));
+ const settled=await runtime.advance(()=>z.materialOutcome(observer,goal,{action:p.action,actionId:beforeEvent.id,outcomeId:afterEvent.id}));
+ assert.equal(settled.status,'observed-complete');assert.equal(z.inventionKnowledge(observer,goal).find(k=>k.action.to==='c').status,'observed-benefit');assert.deepEqual(z.inventionKnowledge(unexposed,goal),[]);
+ assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);assertExact(world.nativeState(),physical);
+});
