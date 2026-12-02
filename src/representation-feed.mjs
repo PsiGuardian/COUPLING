@@ -16,9 +16,9 @@ export function representationDelta(previous,next){
  return structuredClone({schema:1,worldId:next.worldId,fromTick:previous?.tick??null,tick:next.tick,created,updated,removed});
 }
 export class RepresentationFeed{
- #client;#previous=null;#queue=Promise.resolve();
- constructor(client){check(typeof client?.call==='function');this.#client=client;}
+ #client;#previous=null;#queue=Promise.resolve();#projection;
+ constructor(client,{projection=null}={}){check(typeof client?.call==='function'&&(projection===null||typeof projection.apply==='function'&&typeof projection.reset==='function'));this.#client=client;this.#projection=projection;}
  #serial(fn){const p=this.#queue.then(fn);this.#queue=p.catch(()=>{});return p;}
- observe(){return this.#serial(async()=>{const view=await this.#client.call('representation');const delta=representationDelta(this.#previous,view);this.#previous=structuredClone(view);return {view:structuredClone(view),delta};});}
- reset(){return this.#serial(()=>{this.#previous=null;});}
+ observe(){return this.#serial(async()=>{const view=await this.#client.call('representation');const delta=representationDelta(this.#previous,view);const packet={view:structuredClone(view),delta};const next=structuredClone(view);const geometry=this.#projection===null?null:this.#projection.apply(structuredClone(packet));this.#previous=next;return this.#projection===null?packet:{...packet,geometry};});}
+ reset(){return this.#serial(()=>{this.#projection?.reset();this.#previous=null;});}
 }

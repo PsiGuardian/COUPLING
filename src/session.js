@@ -4,7 +4,7 @@ import {project,projectionDelta} from './projection.js';
 // Commands use only the public SDK. This host has no independent population, knowledge or physics.
 export class CoupledObservation {
  #client; #representation; #movement; #previous=null; #queue=Promise.resolve(); #ready=false; #broken=false;
- constructor(client,{movement=null}={}){if(typeof client?.call!=='function'||movement!==null&&typeof movement!=='function')throw Error('ZETA SDK client and optional movement port required');this.#client=client;this.#representation=new RepresentationFeed(client);this.#movement=movement;}
+ constructor(client,{movement=null,representationProjection=null}={}){if(typeof client?.call!=='function'||movement!==null&&typeof movement!=='function')throw Error('ZETA SDK client and optional movement port required');this.#client=client;this.#representation=new RepresentationFeed(client,{projection:representationProjection});this.#movement=movement;}
  #serial(fn){const p=this.#queue.then(fn);this.#queue=p.catch(()=>{});return p;}
  #require(){if(!this.#ready||this.#broken)throw Error('Initialize a healthy session first');}
  async #publish(o){const view=project(o),delta=projectionDelta(this.#previous,view);this.#previous=structuredClone(view);return {view,delta};}

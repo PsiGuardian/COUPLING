@@ -53,3 +53,29 @@ jobs:
         env:
           HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_OBSERVATION_ROOT: ${{ github.workspace }}/MORPHOS
+  representation-morphos-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 621ccb912ba87e17b759c340e9822f8040d3f56e
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: a06ba0ea3637c232d70fc99f94eb361e3d9d331d
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/representation-projection.test.mjs Coupling/tests/integration/representation-morphos-native.test.mjs
+        env:
+          ZETA_REPRESENTATION_ROOT: ${{ github.workspace }}/ZETA
+          MORPHOS_REPRESENTATION_ROOT: ${{ github.workspace }}/MORPHOS
