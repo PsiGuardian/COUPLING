@@ -21,3 +21,8 @@ test('vascular no-flow sample rejects geometry and preserves native null transfe
  assert.throws(()=>api.prepare({...input,proposal:{sourceShape:{},targetShape:{}}}),/no-flow/);
  assert.equal(api.prepare(input).receipt.result.transfer,null);
 });
+
+test('PERFUSIO allocation bridge refuses provider without native regional observation',()=>{
+ const {s,h}=fixture();const api=connectVascularis(h);
+ assert.throws(()=>api.observeRegional(s,'n'),/native PERFUSIO/);
+});

@@ -24,16 +24,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/HYDROS
-          ref: 31e89889afcda5f1ae4a76154f29c8615870370e
+          ref: 2d501934064db7a85966e492ed6641373e6cce40
           path: HYDROS
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/MORPHOS
-          ref: 5b17b787eb09c7ed9a5e486a06d4bb4a5c404b7a
+          ref: 4b9001de762589313ecef373dfedcb5c5fbb236a
           path: MORPHOS
           persist-credentials: false
-      - run: node --test COUPLING/tests/vascularis.test.mjs COUPLING/tests/integration/vascularis-native.test.mjs HYDROS/tests/pulsatio.test.js
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 07a7041c1d4a40387aa1f3ca8f36728a7d4b5285
+          path: ZETA
+          persist-credentials: false
+      - run: node --test COUPLING/tests/vascularis.test.mjs COUPLING/tests/integration/vascularis-native.test.mjs HYDROS/tests/pulsatio.test.js HYDROS/tests/perfusio.test.js
         env:
           VAS_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           VAS_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+          VAS_ZETA_ROOT: ${{ github.workspace }}/ZETA

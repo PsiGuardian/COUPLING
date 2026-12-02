@@ -28,7 +28,30 @@ export function connectVascularis(hydros){
   req(q?receipt.transfer?.grams===q.grams&&receipt.transfer.from===q.from&&receipt.transfer.to===q.to:receipt.transfer===null,'native transfer correlation');
   const after=observe(r.state,networkId);
   req(after.ledger.samples===before.observation.ledger.samples+1&&after.ledger.transportedG-before.observation.ledger.transportedG===(q?.grams??0)&&after.physicalTimeS===before.observation.physicalTimeS,'native sample ledger');
+  if(before.observation.perfusion){
+   const old=before.observation.perfusion,next=after.perfusion,p=receipt.perfusion,pump=q?.pumpWorkUJ??0,work=q?.transportedWorkUJ??0;
+   req(next&&p?.networkId===networkId&&p.pumpWorkUJ===pump&&p.transportedWorkUJ===work&&old.regionalRemainingUJ-next.regionalRemainingUJ===pump&&old.actorRemainingUJ-next.actorRemainingUJ===pump+(receipt.transfer?.workUJ??0),'native regional ledger');
+   for(const a of old.regions){
+    const b=next.regions.find(x=>x.bodyId===a.bodyId),delta=(q?.to===a.bodyId?work:0)-(q?.from===a.bodyId?work+pump:0);
+    req(b&&b.remainingUJ-a.remainingUJ===delta,'native regional transfer');
+   }
+  }
   return copy({version:1,status:'prepared-not-published',expectedRevision,command,plan:before.native,state:r.state,receipt:r.receipt,observation:after});
  }
- return Object.freeze({version:1,observe,plan,prepare});
+ function observeRegional(state,networkId){
+  req(hydros.perfusioPort?.version===1&&typeof hydros.perfusioPort.observe==='function','native PERFUSIO port required');
+  const native=hydros.perfusioPort.observe(copy(state),networkId),network=observe(state,networkId);
+  req(equal(native,network.perfusion),'native regional observation correlation');return copy(native);
+ }
+ function prepareAllocation({state,networkId,actorId,bodyId,direction,workUJ,expectedRevision,transactionId}={}){
+  req(id(transactionId)&&Number.isSafeInteger(expectedRevision)&&expectedRevision===state?.revision&&id(actorId)&&id(bodyId)&&['allocate','release'].includes(direction)&&Number.isSafeInteger(workUJ)&&workUJ>0,'allocation declaration');
+  const old=observeRegional(state,networkId);req(old.actorId===actorId&&old.regions.some(r=>r.bodyId===bodyId),'regional allocation identity');
+  const command={id:transactionId,kind:'allocate-regional-work',expectedRevision,actor:actorId,networkId,bodyId,direction,workUJ};
+  const r=p.step(copy(state),copy(command)),receipt=r.receipt?.result,next=observeRegional(r.state,networkId),delta=direction==='allocate'?workUJ:-workUJ;
+  req(!r.retry&&r.state.revision===expectedRevision+1&&r.receipt.id===transactionId&&r.receipt.kind===command.kind&&receipt?.actorId===actorId&&receipt.networkId===networkId&&receipt.bodyId===bodyId&&receipt.direction===direction&&receipt.workUJ===workUJ,'allocation receipt');
+  req(next.actorRemainingUJ===old.actorRemainingUJ&&next.physicalTimeS===old.physicalTimeS&&next.regionalRemainingUJ-old.regionalRemainingUJ===delta&&next.actorUnallocatedUJ-old.actorUnallocatedUJ===-delta,'allocation conservation');
+  for(const a of old.regions)req(next.regions.find(b=>b.bodyId===a.bodyId)?.remainingUJ-a.remainingUJ===(a.bodyId===bodyId?delta:0),'allocation scope');
+  return copy({version:1,status:'prepared-not-published',expectedRevision,command,state:r.state,receipt:r.receipt,observation:next});
+ }
+ return Object.freeze({version:1,observe,plan,prepare,observeRegional,prepareAllocation});
 }
