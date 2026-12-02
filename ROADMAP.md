@@ -26,3 +26,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État de publication TEMPORIS
 0.4.0 publié : [commit 049c0cc](https://github.com/PsiGuardian/COUPLING/commit/049c0cc87729b7857d8b76542e264b38ac0d3f69), [CI post-promotion](https://github.com/PsiGuardian/COUPLING/actions/runs/46836890071), [rapport](contracts/temporis-validation.md). Prochain jalon autonome : 0.5.0 TRANSACTIO. Le port de représentation MORPHOS est un chantier transversal et ne change pas cette timeline.
+
+### État de publication TRANSACTIO
+0.5.0 publié : [commit 5b9f606](https://github.com/PsiGuardian/COUPLING/commit/5b9f60694b5d123808b6d1244d9f2478d1d093aa), [CI](https://github.com/PsiGuardian/COUPLING/actions/runs/46841175451), [rapport](contracts/transactio-v1-candidate.md). CI post-promotion : trois jobs ciblés réussis (5/5 physique, 5/5 représentation, 4/4 providers), 502 empreintes vérifiées ; le job global n'était pas terminé lors de cette consignation. La CI complète du candidat précédent est verte. Prochain jalon autonome : 0.6.0 CAUSALITAS. Les compensations doivent rester de nouvelles transactions natives autorisées ; la persistance globale et l'activation en jeu ne sont pas déclarées achevées.
