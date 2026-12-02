@@ -24,7 +24,7 @@ export function connectSharedMechanics(h,{mode}={}){
   const mechanical=cin.observe(copy(world)),controller=mode==='autonomia'?null:soc.observe(copy(state));
   if(controller!==null)check(nat(controller.tick)&&controller.tick===state.tick&&controller.timeS===world.timeS&&equal(controller.members.map(m=>m.id),roster.map(g=>g.id))&&state.members.every(m=>!Object.hasOwn(m.controller.event,'mechanics')),'controller clock/scope');
   if(mode==='multitudo')check(world.populationProfile===provider.profile,'population profile required');
-  return {timeS:world.timeS,controllerTick:controller?.tick??null,roster,mechanical,controller};
+  return {timeS:world.timeS,controllerTick:controller?.tick??null,roster,bodies:copy(world.bodies),mechanical,controller,coordinateFrame:'native-cinematica-world',materialObservation:null};
  }
  return Object.freeze({version:1,mode,inspect(state,groups){return copy(inspect(state,groups));},
   prepare(state,{groups,execution={}}={}){
@@ -96,4 +96,41 @@ export function bindSharedAnatomy({representation,observation,projection,binding
   for(const x of b.regions){const region=graph.regions.find(a=>a.id===x.regionId);check(region&&region.attachment===x.attachmentId&&g.bodyIds.includes(x.bodyId)&&!seenRegions.has(x.regionId)&&!seenBodies.has(x.bodyId),'region/body association');seenRegions.add(x.regionId);seenBodies.add(x.bodyId);}
   return {organismId:r.id,groupId:g.id,regions:graph.regions.map(r=>({regionId:r.id,attachmentId:r.attachment,bodyId:b.regions.find(x=>x.regionId===r.id)?.bodyId??null})),unboundBodies:g.bodyIds.filter(x=>!seenBodies.has(x)),frameTransform:null,authority:'host-declared-not-native-anatomical-proof'};
  })});
+}
+
+// Lifecycle registry for host-declared associations, not an organism factory.
+// Retiring a binding does not delete a physical body, and a dead organism's group
+// cannot be reused without a separately designed lifecycle migration.
+export class SharedAnatomyRegistry{
+ #world;#active=[];#retired=[];#last=null;
+ constructor(worldId){check(token(worldId),'registry world');this.#world=worldId;}
+ sample(input,{add=[],retire=[]}={}){
+  const view=input?.representation,obs=input?.observation;
+  check(view?.worldId===this.#world&&nat(view.tick)&&nat(obs?.revision)&&nat(input.barrier)&&Array.isArray(add)&&Array.isArray(retire)&&new Set(retire).size===retire.length,'registry sample');
+  if(this.#last)check(view.tick>=this.#last.biologicalTick&&obs.revision>=this.#last.mechanicalRevision&&input.barrier>=this.#last.barrier,'registry clock regression');
+  const live=new Set(view.organisms.map(r=>r.id)),groups=new Map(obs.roster.map(g=>[g.id,g]));
+  const active=this.#active.filter(b=>!retire.includes(b.organismId)),retired=copy(this.#retired);
+  for(const id of retire){const b=this.#active.find(b=>b.organismId===id);check(b&&!live.has(id),'explicit retirement requires absent biological identity');retired.push(copy(b));}
+  const used=()=>[...active,...retired];
+  for(const b of add){
+   const g=groups.get(b.groupId);check(live.has(b.organismId)&&g&&!used().some(x=>x.organismId===b.organismId||x.groupId===b.groupId||x.bodyIds.some(id=>g.bodyIds.includes(id))),'identity reuse');
+   active.push({...copy(b),bodyIds:[...g.bodyIds]});
+  }
+  for(const b of active)check(groups.has(b.groupId)&&equal(groups.get(b.groupId).bodyIds,b.bodyIds),'group topology changed');
+  const out=bindSharedAnatomy({...input,bindings:active});
+  this.#active=copy(active);this.#retired=retired;this.#last={biologicalTick:out.biologicalTick,mechanicalRevision:out.mechanicalRevision,barrier:out.barrier};
+  return out;
+ }
+ checkpoint(){return copy({version:1,worldId:this.#world,active:this.#active,retired:this.#retired,last:this.#last});}
+ static restore(s){
+  check(s?.version===1&&Array.isArray(s.active)&&Array.isArray(s.retired)&&(s.last===null||nat(s.last.biologicalTick)&&nat(s.last.mechanicalRevision)&&nat(s.last.barrier)),'registry checkpoint');
+  const r=new SharedAnatomyRegistry(s.worldId),all=[...s.active,...s.retired],orgs=new Set(),groups=new Set(),bodies=new Set();
+  check(s.last!==null||all.length===0,'registry clock absent');
+  for(const b of all){
+   check(token(b.organismId)&&b.organismId.startsWith(s.worldId+':')&&/^(human|animal):[1-9][0-9]*$/.test(b.organismId.slice(s.worldId.length+1))&&token(b.groupId)&&!orgs.has(b.organismId)&&!groups.has(b.groupId)&&Array.isArray(b.bodyIds)&&b.bodyIds.length>0&&Array.isArray(b.regions),'registry identity');
+   orgs.add(b.organismId);groups.add(b.groupId);for(const id of b.bodyIds){check(token(id)&&!bodies.has(id),'registry body reuse');bodies.add(id);}
+   const regions=new Set(),mapped=new Set();for(const x of b.regions){check(token(x.regionId)&&token(x.attachmentId)&&b.bodyIds.includes(x.bodyId)&&!regions.has(x.regionId)&&!mapped.has(x.bodyId),'registry region');regions.add(x.regionId);mapped.add(x.bodyId);}
+  }
+  r.#active=copy(s.active);r.#retired=copy(s.retired);r.#last=copy(s.last);return r;
+ }
 }
