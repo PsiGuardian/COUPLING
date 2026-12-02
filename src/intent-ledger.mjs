@@ -10,12 +10,15 @@ function parameters(x,depth=0,budget={left:4096}){
  check(x&&Object.getPrototypeOf(x)===Object.prototype);const keys=Object.keys(x).sort();check(keys.length<=128&&keys.every(k=>k.length<=128));
  return Object.fromEntries(keys.map(k=>[k,parameters(x[k],depth+1,budget)]));
 }
+export function canonicalIntent(raw){
+ check(raw&&Object.keys(raw).every(k=>['id','tick','actor','target','capability','parameters'].includes(k)));
+ return {...normalizeIntent(raw),parameters:parameters(raw.parameters===undefined?null:raw.parameters)};
+}
 export class IntentLedger {
  #registry; #resolvers; #executors; #entries=new Map(); #receipts=new Set(); #limit;
  constructor({registry,resolvers,executors,limit=10000}){check(typeof registry?.negotiate==='function'&&resolvers instanceof Map&&executors instanceof Map&&Number.isSafeInteger(limit)&&limit>0);this.#registry=registry;this.#resolvers=resolvers;this.#executors=executors;this.#limit=limit;}
  async submit(raw){
-  check(raw&&Object.keys(raw).every(k=>['id','tick','actor','target','capability','parameters'].includes(k)));
-  const intent={...normalizeIntent(raw),parameters:parameters(raw.parameters===undefined?null:raw.parameters)},key=JSON.stringify(intent),old=this.#entries.get(intent.id);
+  const intent=canonicalIntent(raw),key=JSON.stringify(intent),old=this.#entries.get(intent.id);
   if(old){check(old.key===key);return structuredClone(await old.promise);}
   check(this.#entries.size<this.#limit);
   // Defer all provider calls until the entry is installed, including synchronous reentrancy.
