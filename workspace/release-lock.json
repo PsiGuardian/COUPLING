@@ -189,6 +189,7 @@
     "Coupling/adapters/zeta/representation-browser-host.js": "205bbcd7afde7250621c86e0aafd5e4d89e125dcff56ca26549241a1597e0412",
     "Coupling/adapters/zeta/sapientia-driver.mjs": "52d35fe362f2f4aa6c80c37185ff901a22081af9466ef40dd0405d7b9c1ab311",
     "Coupling/adapters/zeta/session-worker.js": "6031dd3215b53453221c3e516f64545f1d7741beeed1bbb1c0841026f10f81dc",
+    "Coupling/adapters/zeta/synchronia.mjs": "d50afaf256e9cd672e6c81cab9e2b14af547f251985a85c3dd0c81e164d86fe0",
     "Coupling/anatomy/src/corpus-body.js": "9dd693798a03dfa7bfeef32adc193335dc981e3f9b3c3b02d46de0090397e1b4",
     "Coupling/anatomy/src/diagnostic.js": "a9cdc7ba39a71e9a50ab2d75de8f979210b165f0e0311ddef8c1b90d0c5c15f0",
     "Coupling/anatomy/src/historical-data.js": "fd14e3716f445dfc24feee373fd76f358b00e251ac02ddbdad13d0affa516901",
