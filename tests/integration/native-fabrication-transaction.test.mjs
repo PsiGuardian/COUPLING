@@ -2,6 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {mkdtemp,rm,writeFile,unlink} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';
 import {FabricationFileAuthority} from '../../adapters/zeta/fabrication-authority-file.mjs';
 import {Realisatio} from '../../adapters/zeta/realisatio.mjs';
+import {describeObservedComposition} from '../../../MORPHOS/src/form/compositio.js';
+import {compositeObservation} from '../../../ZETA/src/compositio-functionalis.mjs';
 import {projectPhysicalWorld} from '../../../MORPHOS/src/projection/physical-observation.js';
 import * as hydros from '../../../HYDROS/index.js';
 import {NativeFabricationTransactions,nativeFabricationAuthorityDigest} from '../../adapters/zeta/native-fabrication-transaction.mjs';
@@ -68,6 +70,8 @@ test('REALISATIO passive native assembly and later observation recovery from reo
  const result=await driver.commitNativeFabrication(q);assert.equal(result.status,'committed');assert.equal(result.receipt.workUJ,60000);assert.equal(result.learning.status,'not-observed');
  const view=await driver.projectNativeFabrication(),assembly=view.fabricationAssemblies.find(a=>a.bodyIds.includes('b'));
  assert.deepEqual(assembly.bodyIds,['b','c','d']);assert.equal(assembly.nativeStockMassG,6000);assert.equal(view.projection.joints.length,2);assert.equal(view.revision,4);
+ const native=v.restore((await disk.load()).checkpoint),description=describeObservedComposition('w',hydros.physicalObservationPortV5.world(native,{includeContacts:false}),{rootRole:'b',bindings:['b','c','d'].map(bodyId=>({role:bodyId,bodyId}))});
+ const observed=compositeObservation(description);assert.deepEqual(observed.components,[['b','c','d']]);assert.equal(observed.massKg,6);assert.equal(observed.edges.length,2);assert.equal(observed.discoveredFunction,null);
  assert.deepEqual(v.audit(v.restore((await disk.load()).checkpoint)).constituentG,v.audit(state).constituentG);
  // Recover from a reopened authoritative store and restored private session at a later barrier.
  const cp=s.checkpoint(),u=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),()=>[]);u.step();u.capture();

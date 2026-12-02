@@ -15,6 +15,8 @@ export function praxisState(events,records,scope){
   if(q.kind==='start'){check(!map.has(q.activityId),'duplicate activity');map.set(q.activityId,{id:q.activityId,observer:q.observer,actor:e.actor,status:'active',maxAttempts:q.maxAttempts,maxWorkUJ:q.maxWorkUJ,createdTick:q.tick,updatedTick:q.tick,cursor:e.cursor});}
   else{
    const a=map.get(q.activityId);check(a&&a.observer===q.observer&&a.actor===e.actor&&a.status!=='cancelled','activity owner');
+   const previousAttempts=records.filter(r=>{const p=r.evidence.request.instrumentAdmission?.praxis;return p?.activityId===q.activityId&&p.cursor<e.cursor;});
+   check(previousAttempts.length<a.maxAttempts,'terminal activity');
    check(q.kind==='pause'?a.status==='active':q.kind==='resume'?a.status==='paused':true,'transition');
    a.status=q.kind==='pause'?'paused':q.kind==='resume'?'active':'cancelled';a.updatedTick=q.tick;a.cursor=e.cursor;
   }
@@ -29,5 +31,6 @@ export function permitsPraxis(events,records,q,actor,{historical=false}={}){
  const x=q.instrumentAdmission?.praxis;if(!x)return true;
  if(!id(x.activityId)||!nat(x.cursor)||!nat(x.attempt)||x.cursor===0||x.cursor>events.length||!historical&&x.cursor!==events.length)return false;
  const prefix=events.slice(0,x.cursor),a=praxisState(prefix,records,q.scope).find(a=>a.id===x.activityId);
+ if(prefix.at(-1).request.tick>q.tick||prefix.at(-1).request.expectedRevision>q.expectedRevision)return false;
  return !!a&&a.actor===actor&&a.observer===q.observer&&a.status==='active'&&a.updatedTick<=q.tick&&a.attempts.length===x.attempt&&a.attempts.every(r=>r.tick<q.tick)&&q.id==='prx-'+a.id+'-'+x.attempt&&q.plan.budgets[0].maxWorkUJ<=a.remainingUJ;
 }

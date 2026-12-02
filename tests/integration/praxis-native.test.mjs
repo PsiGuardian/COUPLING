@@ -43,5 +43,8 @@ const cfg=g=>({matter:{registry:reg.snapshot(),materials:['soil','water','rock']
  assert.equal((await driver.executeInstrument(request(1,3,100001))).status,'refused-admission');
  const q2=request(1,3,100000),second=await driver.executeInstrument(q2);assert.equal(second.status,'committed',second.reason);assert.deepEqual(await driver.executeInstrument(q2),second);
  const a=(await tx.praxisHistory())[0];assert.equal(a.status,'completed');assert.equal(a.attempts.length,2);assert.ok(a.spentUJ>=40050&&a.spentUJ<=40051);assert.equal(a.remainingUJ,100000-a.spentUJ);
+ const revision=v.restore((await authority.load()).checkpoint).revision;
+ assert.equal((await driver.changePraxis({...event('pause','terminal-pause'),expectedRevision:revision})).status,'refused-admission');
+ assert.equal((await driver.changeFabricationReservation({...common(),expectedRevision:revision,id:'release',kind:'release',leaseId:'lease'})).status,'released');
  assert.equal(session.physicalFabricationReport(A).length,2);assert.deepEqual(v.audit(v.restore((await authority.load()).checkpoint)).constituentG,v.audit(s).constituentG);
 });
