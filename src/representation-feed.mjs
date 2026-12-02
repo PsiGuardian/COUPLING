@@ -1,0 +1,24 @@
+// Relay the native representation DTO, not legacy private observations.
+const check=b=>{if(!b)throw Error('REPRESENTATION incompatible projection');};
+const nat=n=>Number.isSafeInteger(n)&&n>=0;
+function validate(v){
+ check(v?.schema===1&&typeof v.worldId==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(v.worldId)&&nat(v.tick)&&Array.isArray(v.organisms));
+ const rows=new Map();
+ for(const r of v.organisms){check(r&&['human','animal'].includes(r.kind)&&nat(r.nativeId)&&r.nativeId>0&&r.id===v.worldId+':'+r.kind+':'+r.nativeId&&!rows.has(r.id));rows.set(r.id,r);}
+ return rows;
+}
+export function representationDelta(previous,next){
+ const after=validate(next),before=previous?validate(previous):new Map();
+ if(previous)check(previous.worldId===next.worldId&&previous.tick<=next.tick);
+ const created=[],updated=[],removed=[];
+ for(const [id,r] of after){if(!before.has(id))created.push(r);else if(JSON.stringify(r)!==JSON.stringify(before.get(id)))updated.push(r);}
+ for(const id of before.keys())if(!after.has(id))removed.push(id);
+ return structuredClone({schema:1,worldId:next.worldId,fromTick:previous?.tick??null,tick:next.tick,created,updated,removed});
+}
+export class RepresentationFeed{
+ #client;#previous=null;#queue=Promise.resolve();
+ constructor(client){check(typeof client?.call==='function');this.#client=client;}
+ #serial(fn){const p=this.#queue.then(fn);this.#queue=p.catch(()=>{});return p;}
+ observe(){return this.#serial(async()=>{const view=await this.#client.call('representation');const delta=representationDelta(this.#previous,view);this.#previous=structuredClone(view);return {view:structuredClone(view),delta};});}
+ reset(){return this.#serial(()=>{this.#previous=null;});}
+}

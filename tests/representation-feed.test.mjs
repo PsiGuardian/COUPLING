@@ -1,0 +1,6 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {RepresentationFeed,representationDelta} from '../src/representation-feed.mjs';
+const a=(id,kind='human',growth=1)=>({id:'w:'+kind+':'+id,nativeId:id,kind,growth});
+const view=(tick,organisms)=>({schema:1,worldId:'w',tick,organisms});
+test('delta uses distinct stable identities and only changed organisms',()=>{const before=view(1,[a(1),a(1,'animal'),a(2)]),after=view(2,[a(1),a(1,'animal',.9),a(3)]);assert.deepEqual(representationDelta(before,after),{schema:1,worldId:'w',fromTick:1,tick:2,created:[a(3)],updated:[a(1,'animal',.9)],removed:['w:human:2']});});
+test('feed requests only native representation and reset gives full resync',async()=>{let calls=0;const f=new RepresentationFeed({call:async command=>{assert.equal(command,'representation');calls++;return view(1,[a(1)]);}});const first=await f.observe();first.view.organisms[0].growth=0;const second=await f.observe();assert.deepEqual(second.delta.updated,[]);await f.reset();assert.equal((await f.observe()).delta.created.length,1);assert.equal(calls,3);});
+test('foreign world, rewind and duplicate IDs rejected',()=>{assert.throws(()=>representationDelta(view(2,[]),view(1,[])));assert.throws(()=>representationDelta(view(1,[]),{...view(2,[]),worldId:'other'}));assert.throws(()=>representationDelta(null,view(1,[a(1),a(1)])));});

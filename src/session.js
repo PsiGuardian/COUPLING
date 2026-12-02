@@ -1,9 +1,10 @@
+import {RepresentationFeed} from './representation-feed.mjs';
 import {WORKSPACE_RELEASES,simulationVersion} from './release.js';
 import {project,projectionDelta} from './projection.js';
 // Commands use only the public SDK. This host has no independent population, knowledge or physics.
 export class CoupledObservation {
- #client; #movement; #previous=null; #queue=Promise.resolve(); #ready=false; #broken=false;
- constructor(client,{movement=null}={}){if(typeof client?.call!=='function'||movement!==null&&typeof movement!=='function')throw Error('ZETA SDK client and optional movement port required');this.#client=client;this.#movement=movement;}
+ #client; #representation; #movement; #previous=null; #queue=Promise.resolve(); #ready=false; #broken=false;
+ constructor(client,{movement=null}={}){if(typeof client?.call!=='function'||movement!==null&&typeof movement!=='function')throw Error('ZETA SDK client and optional movement port required');this.#client=client;this.#representation=new RepresentationFeed(client);this.#movement=movement;}
  #serial(fn){const p=this.#queue.then(fn);this.#queue=p.catch(()=>{});return p;}
  #require(){if(!this.#ready||this.#broken)throw Error('Initialize a healthy session first');}
  async #publish(o){const view=project(o),delta=projectionDelta(this.#previous,view);this.#previous=structuredClone(view);return {view,delta};}
@@ -16,6 +17,7 @@ export class CoupledObservation {
   await this.#client.call('enableDivergence');await this.#client.call('enableConfluence');this.#ready=true;
   return await this.#publish(await this.#client.call('observe'));}catch(e){this.#broken=true;throw e;}
  });}
+ representation(){return this.#serial(async()=>{this.#require();return this.#representation.observe();});}
  observe(){return this.#serial(async()=>{this.#require();return this.#publish(await this.#client.call('observe'));});}
  step(n=1){return this.#serial(async()=>{this.#require();if(!Number.isSafeInteger(n)||n<1||n>256)throw Error('Invalid tick batch');return this.#publish(await this.#client.call('step',{n}));});}
  motorStep(command){return this.#serial(async()=>{this.#require();if(command.action==='explore'&&this.#movement&&!command.position){const route=this.#movement(this.#previous,command);if(!route.accepted)throw Error('Motor refused: physical path '+route.reason);}return this.#publish(await this.#client.call('motorStep',command));});}
@@ -26,5 +28,5 @@ export class CoupledObservation {
  cancel(eventId){return this.#serial(async()=>{this.#require();const receipt=await this.#client.call('cancelInfluence',{eventId});return {receipt,...await this.#publish(await this.#client.call('observe'))};});}
  archive(agentId){return this.#serial(async()=>{this.#require();return this.#client.call('confluenceReport',agentId===undefined?{}:{agentId});});}
  save(){return this.#serial(async()=>{this.#require();return this.#client.call('exportSave');});}
- restore(save){return this.#serial(async()=>{if(this.#broken)throw Error('Use a healthy session');await this.#client.call('replaySave',{save});const caps=await this.#client.call('capabilities');if(caps.releaseVersion!==WORKSPACE_RELEASES.ZETA||caps.physicsRelease!==WORKSPACE_RELEASES.HYDROS||caps.harmoniaPort!==1||caps.spectrumPort!==1||caps.phantasiaPort!==1||caps.echoPort!==4)throw Error('Release mismatch on restore');this.#previous=null;this.#ready=true;return this.#publish(await this.#client.call('observe'));});}
+ restore(save){return this.#serial(async()=>{if(this.#broken)throw Error('Use a healthy session');await this.#client.call('replaySave',{save});const caps=await this.#client.call('capabilities');if(caps.releaseVersion!==WORKSPACE_RELEASES.ZETA||caps.physicsRelease!==WORKSPACE_RELEASES.HYDROS||caps.harmoniaPort!==1||caps.spectrumPort!==1||caps.phantasiaPort!==1||caps.echoPort!==4)throw Error('Release mismatch on restore');this.#previous=null;await this.#representation.reset();this.#ready=true;return this.#publish(await this.#client.call('observe'));});}
 }
