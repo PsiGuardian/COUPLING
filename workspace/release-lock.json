@@ -205,6 +205,7 @@
     "Coupling/adapters/zeta/intentio-transport.mjs": "015391541f4b564b6ed4041523f0835b17887711d9f53fa0d23fe87975961589",
     "Coupling/adapters/zeta/lab-host.js": "773941b590a3a7f87a71d36112e8ec60a9b55e41e511bb8b79bc6957cbb9c288",
     "Coupling/adapters/zeta/material-agency.mjs": "5ace10585ecaf5add7b5f12acb479afa65f4b380936898dc62126ef20f7b217c",
+    "Coupling/adapters/zeta/metabolica-observation.mjs": "7361467431056068e2498b47ec60d98a3cdacf3df186b7875b5218c5a19c9e1b",
     "Coupling/adapters/zeta/motus-bundle.mjs": "020b2a9e0d9748f6444af4345413fbb80cdb4abcf21f8afe3d1ea0bf68ff3403",
     "Coupling/adapters/zeta/motus.mjs": "8f2be38976d98df13abb4e87b6628df3b15653b2fae525914f23155dd5f819b1",
     "Coupling/adapters/zeta/perfectio-grips.mjs": "fe018201ee7018670c18685f4ccfd77c1f2b3050bc4bc07b3e57b4a05da98b7b",

@@ -1,0 +1,21 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import * as h from '../../../HYDROS/index.js';
+import * as m from '../../../MORPHOS/src/index.js';
+import {observeMetabolica,metabolicIntent} from '../../../ZETA/src/metabolica.mjs';
+import {metabolicPacket,intakeWitness} from '../../adapters/zeta/metabolica-observation.mjs';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+test('METABOLICA native condensed intake, finite fuel ledger and regional deficit; ZETA read-only',()=>{
+ const reg=new h.HydrosMaterials();for(const [id,density] of [['matrix',2000],['water',1000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'synthetic'}},provenance:{kind:'test',source:'synthetic'}});
+ const z=[0,0,0],box=x=>({kind:'box',halfM:[x,.05,.05]}),rows=[['body',[0,.5,0],[[2000,0,0],[0,0,0]]],['reservoir',[.1,.5,0],[[1000,0,0],[0,500,0]]],['segment',[0,.5,.1],[[2000,0,0],[0,0,0]]]];
+ const pw=h.cinematicaPhysicalWorldPort,s=pw.create({materialModel:'condensed-rigid-v1',fuelPolicy:[{sourceBodyId:'reservoir',constituent:1,phase:'liquid',potentialUJPerG:1000,recoverableUJPerG:600}],metabolicPolicy:[{actorId:'agent',vitalRateUJPerS:1000000}],vascularPolicy:[{id:'blood',actorId:'agent',constituent:1,compartments:['body','segment'].map((bodyId,i)=>({bodyId,role:i?'tissue':'intake',referenceG:0,referencePressurePa:0,stiffnessPaPerG:10,minG:25,maxG:200})),edges:[{id:'bs',a:'body',b:'segment',conductanceGPerPaS:.1,maxRateGps:100}]}],matter:{registry:reg.snapshot(),materials:['matrix','water'].map(id=>({ref:{id,revision:1},latentUJPerG:null})),slots:rows.map(([id,positionM,grams])=>({id,kind:'bulk',positionM,grams,porosity:0,areaM2:1,capacityM3:1})),actors:[{id:'agent',positionM:[0,.5,0],reachM:1,forceN:100,gripN:100,gripFriction:.5,torqueNm:10,workUJ:100000}],heatUJ:1e9,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:rows.map(([id])=>({id,shape:box(.05),velocityMps:z,angularMomentum:z,orientation:[1,0,0,0],friction:0,restitution:0})),supports:[],actorBindings:[{actorId:'agent',bodyId:'body'}],actorSegments:[{actorId:'agent',bodyId:'segment'}]});
+ const bridge=connectPhysicalObservation(h,m,{observationVersion:5}),world=new CoupledPhysicalObservationWorld(bridge,{scope:'w',state:s}),binding={organismId:'w:human:1',actorId:'agent',bodyId:'body'};
+ const packet=()=>metabolicPacket({observation:world.observe().observation,binding,scope:'w',tick:1,barrier:1,attested:true});
+ const v=observeMetabolica(packet());assert.equal(metabolicIntent(v).intentions[0].kind,'seek-liquid');
+ const previous=world.observe().observation,command={id:'fuel',kind:'transfer-body-material',expectedRevision:0,actor:'agent',from:'reservoir',to:'body',purpose:'intake',phase:'liquid',constituent:1,grams:100,sourceShape:box(.045),targetShape:box(.055)},transition=world.step(command);
+ const w=intakeWitness({previous,transition,command,binding,scope:'w',tick:1});assert.equal(w.workCreditedUJ,60000);assert.equal(w.handlingWorkUJ,1000);assert.equal(w.biologicalCreditAuthorized,false);
+ const cp=world.nativeState(),after=observeMetabolica(packet()),intent=metabolicIntent(after).intentions[0];assert.equal(intent.kind,'request-distribution');assert.equal(intent.deficitG,25);assert.equal(after.workRemainingUJ,159000);assert.deepEqual(world.nativeState(),cp);
+ assert.deepEqual(pw.restore(pw.checkpoint(cp)),cp);assert.deepEqual(pw.audit(cp).constituentG,pw.audit(s).constituentG);
+ const bad=structuredClone(transition);bad.receipt.result.energyConversion.workCreditedUJ++;assert.throws(()=>intakeWitness({previous,transition:bad,command,binding,scope:'w',tick:1}));
+ console.log('METABOLICA_NATIVE '+JSON.stringify({intakeG:w.grams,creditedUJ:w.workCreditedUJ,regionalDeficitG:intent.deficitG}));
+});

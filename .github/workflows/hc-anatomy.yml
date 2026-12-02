@@ -81,3 +81,32 @@ jobs:
         env:
           HC_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           HC_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+  metabolica-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 444161faeba868b51a8cabda116782a54fb081fd
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: d8526473c5a0c60053ac2613db28b47608baf430
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 4c97d26d17bff761abe0fd9e9e5e39d17095e987
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/metabolica-native.test.mjs
