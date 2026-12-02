@@ -10,7 +10,8 @@ const canonical=x=>Array.isArray(x)?x.map(canonical):x&&typeof x==='object'?Obje
 const json=x=>JSON.stringify(canonical(x)),eq=(a,b)=>json(a)===json(b),hash=x=>createHash('sha256').update(json(x)).digest('hex');
 const digest=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
 function request(x){
- check(x&&Object.keys(x).sort().join(',')==='expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick'&&id(x.id)&&id(x.scope)&&typeof x.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(x.observer)&&nat(x.tick)&&nat(x.expectedRevision)&&(x.sourceProvenance===null||digest(x.sourceProvenance)),'request');
+ check(x&&['expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick','continuationOf,expectedRevision,id,observer,plan,resources,scope,sourceProvenance,tick'].includes(Object.keys(x).sort().join(','))&&id(x.id)&&id(x.scope)&&typeof x.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(x.observer)&&nat(x.tick)&&nat(x.expectedRevision)&&(x.sourceProvenance===null||digest(x.sourceProvenance)),'request');
+ check(x.continuationOf===undefined||digest(x.continuationOf),'continuation provenance');
  check(x.plan?.id===x.id&&x.plan.expectedRevision===x.expectedRevision&&Array.isArray(x.plan.stages)&&x.plan.stages.length>=1&&x.plan.stages.length<=32,'native plan');
  check(Array.isArray(x.resources)&&x.resources.length>=1&&x.resources.length<=128&&x.resources.every(y=>id(y?.slotId)&&nat(y.massG)&&Object.keys(y).sort().join(',')==='massG,slotId')&&new Set(x.resources.map(y=>y.slotId)).size===x.resources.length,'resource claims');
  return {...cp(x),resources:cp(x.resources).sort((a,b)=>order(a.slotId,b.slotId))};
@@ -48,6 +49,15 @@ function authenticate(q,actor,state,observation){
  }
  check(used.size===claims.size,'unused resource claim');
 }
+function continuation(q,actor,records){
+ if(q.continuationOf===undefined)return true;
+ const parent=records.find(r=>r.provenance===q.continuationOf),e=parent?.evidence;
+ if(!e||e.status!=='committed'||e.actor!==actor||e.request.observer!==q.observer||e.request.scope!==q.scope||e.request.tick>=q.tick||e.prepared.finalRevision>q.expectedRevision)return false;
+ if(records.some(r=>r.evidence.status==='committed'&&r.evidence.request.continuationOf===q.continuationOf))return false;
+ // At least one actual prior workpiece or output must be claimed again.
+ const prior=new Set(e.request.resources.map(r=>r.slotId));for(const d of e.prepared.delta)if(d.after)prior.add(d.slotId);
+ return q.resources.some(r=>prior.has(r.slotId));
+}
 export class NativeFabricationTransactions{
  #p;#f;#authority;#bind;#authorize;#source;#pin;#busy=false;
  constructor({hydros,authority,bindActor,authorize,sourceHistory=null,pin}){
@@ -71,9 +81,9 @@ export class NativeFabricationTransactions{
  async #read(){
   const a=await this.#authority.load();check(a?.version===1&&id(a.scope)&&Array.isArray(a.records),'authority record');
   const state=this.#p.restore(cp(a.checkpoint));check(eq(this.#p.checkpoint(state),a.checkpoint),'native checkpoint');
-  const ids=new Set();
+  const ids=new Set(),prior=[];
   for(const r of a.records){
-   const e=this.#validateRecord(r);check(e.request.scope===a.scope&&!ids.has(e.request.id)&&e.request.expectedRevision<=state.revision,'record scope or order');ids.add(e.request.id);
+   const e=this.#validateRecord(r);check(e.request.scope===a.scope&&!ids.has(e.request.id)&&e.request.expectedRevision<=state.revision,'record scope or order');ids.add(e.request.id);check(continuation(e.request,e.actor,prior),'invalid continuation');prior.push(r);
    if(e.status==='committed'){
     check(e.prepared.finalRevision<=state.revision,'receipt revision');
     for(const stage of e.prepared.receipt.stages){const n=state.journal.find(x=>x.id===stage.command.id);check(n&&eq(n.receipt,stage.receipt)&&eq(JSON.parse(n.command),stage.command),'receipt missing from authority');}
@@ -93,6 +103,7 @@ export class NativeFabricationTransactions{
    if(old)return eq(old.evidence.request,q)?this.#result(old):denied(q,'id conflict');
    if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
    const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor))return denied(q,'actor binding');
+   if(!continuation(q,actor,a.records))return denied(q,'invalid continuation');
    const observation=this.#f.observe(state);
    try{authenticate(q,actor,state,observation);}catch(e){if(!(e instanceof FabricationBoundaryError))throw e;return denied(q,e.message);}
    let source=null;
