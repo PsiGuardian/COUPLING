@@ -505,7 +505,19 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/ZETA
-          ref: 22ce9941f6204336d72cd3e75515f32812a20b97
+          ref: fec8cadd3659104c8c779e42d09d5a639083f47d
           path: ZETA
           persist-credentials: false
-      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/constructio-motion.test.mjs Coupling/tests/integration/constructio-native.test.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 28aa93f542e027e700fa7feb96d2026e145b1a1d
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/constructio.test.mjs Coupling/tests/constructio-motion.test.mjs Coupling/tests/integration/constructio-native.test.mjs Coupling/tests/integration/constructio-motion-native.test.mjs

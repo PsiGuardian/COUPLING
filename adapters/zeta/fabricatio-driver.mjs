@@ -57,7 +57,7 @@ export class FabricatioDriver{
     }
     report.dispatches.push({observer:d.observer,subject:p.subject,status:result.status});
    }
-   const after=await r.advance(()=>{check(t.checkpoint().lastRound===s.publicView().tick);return s.advanceFabricatio(this.#read,t.checkpoint().rows);});
+   const after=await r.advance(()=>{check(t.checkpoint().lastRound===s.publicView().tick);return s.advanceFabricatio(this.#read,t.checkpoint().rows,{excludedRoutes:this.#construction?.reservations()??[]});});
    check(after.tick===before.tick+1);return {...report,nextTick:after.tick,materialRoutes:copy(after.materialRoutes)};
   }finally{this.#busy=false;}
  }
