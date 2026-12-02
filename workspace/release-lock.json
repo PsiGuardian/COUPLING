@@ -185,6 +185,7 @@
     "Coupling/adapters/zeta/concordia.mjs": "ebb7ba1492517f4b222dc14a954fd834b67bd306d8a4196f2870717d032b29ad",
     "Coupling/adapters/zeta/cooperatio-transport.mjs": "96137041bd33b70dfde25c27eb7a34a48c6b890b2ef3500aa2f060a6fb4fa820",
     "Coupling/adapters/zeta/game-worker.js": "51c51b3e8f0c824ec027a29cca03d6b6a77821640eabc256af03f8c9ae42805f",
+    "Coupling/adapters/zeta/intentio-transport.mjs": "5cf09b20af75f8370282727738395880341bb6d7f6be3a627ca0ca1676d3327a",
     "Coupling/adapters/zeta/lab-host.js": "773941b590a3a7f87a71d36112e8ec60a9b55e41e511bb8b79bc6957cbb9c288",
     "Coupling/adapters/zeta/material-agency.mjs": "5ace10585ecaf5add7b5f12acb479afa65f4b380936898dc62126ef20f7b217c",
     "Coupling/adapters/zeta/representation-browser-host.js": "205bbcd7afde7250621c86e0aafd5e4d89e125dcff56ca26549241a1597e0412",

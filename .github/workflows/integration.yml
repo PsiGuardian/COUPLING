@@ -330,3 +330,20 @@ jobs:
           path: HYDROS
           persist-credentials: false
       - run: node --test Coupling/tests/concordia.test.mjs Coupling/tests/integration/concordia-native.test.mjs
+  intentio-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 2c9cf09d71311e9e3638a894fd358d7b1069ef87
+          path: ZETA
+          persist-credentials: false
+      - run: node --test Coupling/tests/intentio-transport.test.mjs Coupling/tests/integration/intentio-native.test.mjs
