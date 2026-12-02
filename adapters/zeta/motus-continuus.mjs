@@ -32,11 +32,19 @@ export function verifyMotionHistory(h,pin,records,state,scope){
  return true;
 }
 export class MotusContinuus{
- #h;#tx;#authority;#bind;#authorize;#pin;#busy=false;
- constructor({hydros,transactions,authority,bindActor,authorize,pin}){
-  check(hydros?.dynamicCompositionPort?.version===1&&typeof transactions?.inspect==='function'&&[authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&/^[a-f0-9]{40}$/.test(pin),'providers');this.#h=hydros;this.#tx=transactions;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#pin=pin;
+ #h;#tx;#authority;#bind;#authorize;#local;#pin;#busy=false;
+ constructor({hydros,transactions,authority,bindActor,authorize,observeLocally=null,pin}){
+  check(hydros?.dynamicCompositionPort?.version===1&&typeof transactions?.inspect==='function'&&[authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&/^[a-f0-9]{40}$/.test(pin),'providers');this.#h=hydros;this.#tx=transactions;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;check(observeLocally===null||typeof observeLocally==='function','local observer');this.#local=observeLocally;this.#pin=pin;
  }
  usesTransactions(tx){return tx===this.#tx;}
+ async deliver(session,id){
+  const a=await this.#tx.inspect(),r=(a.motionRecords??[]).find(r=>r.evidence.request.id===id);if(!r)return {id,status:'not-found'};
+  const e=r.evidence,q=e.request,v=session.publicView();if(v.tick<q.tick||!v.individuals.some(a=>a.id===q.observer))return {id,status:'observer-unavailable'};
+  const feedback={contract:'MOTUS-local-observation-v1',id,scope:q.scope,observer:q.observer,provenance:r.provenance,observedTick:v.tick,transactionTick:q.tick,baseRevision:q.expectedRevision,finalRevision:e.result.prepared.finalRevision,measurement:cp(e.result.measurement)};
+  if(this.#local===null||await this.#local({observer:q.observer,tick:v.tick,feedback:cp(feedback)})!==true)return {id,status:'not-observed'};
+  check(session.publicView().tick===v.tick&&typeof session.recordMotionExperience==='function','observation barrier');const ack=session.recordMotionExperience(q.observer,feedback);check(ack?.id===id&&ack.status==='recorded','learning acknowledgment');
+  return {id,status:'recorded',provenance:r.provenance};
+ }
  async execute(session,raw){
   check(!this.#busy,'reentrant');this.#busy=true;
   try{

@@ -11,7 +11,7 @@ export class SynergiaExperiments{
   const e=r.evidence;check(e.pin===this.#pin&&hash(e)===r.provenance,'provenance');
   const v=this.#h.cinematicaPhysicalWorldPort,contexts=e.contexts.map(c=>({id:c.id,world:v.restore(cp(c.checkpoint))}));
   const report=this.#h.physicalExperimentPort.compare(contexts,cp(e.campaign));check(hash(report)===hash(e.report),'native replay');
-  return {contract:'PRAXIS-local-campaign-v1',id:e.id,observer:e.observer,tick:e.tick,provenance:r.provenance,providerDigest:hash(e.pin),contextDigests:e.contexts.map(c=>hash(c.checkpoint)),report:cp(report)};
+  return {contract:'PRAXIS-local-campaign-v1',id:e.id,observer:e.observer,tick:e.tick,provenance:r.provenance,providerDigest:hash(e.pin),contextDigests:e.contexts.map(c=>hash(c.checkpoint)),programs:cp(e.campaign.candidates),report:cp(report)};
  }
  async observe(session,q){
   check(!this.#busy,'reentrant');this.#busy=true;

@@ -11,7 +11,7 @@ test('MOTUS CONTINUUS adaptive native advance in common CAS and SYNERGIA detache
  const c=cfg(0);c.supports=[];c.matter.slots.find(x=>x.id==='a').positionM=[0,.1,0];c.matter.slots.find(x=>x.id==='b').positionM=[0,0,0];c.matter.actors[0].positionM=[0,.1,0];c.actorBindings=[{actorId:'agent',bodyId:'a'}];
  const state=v.create(c),baseline=v.checkpoint(state),session=new PerceptioSession(new ZetaGameBridge({worldId:'w',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),()=>[]);session.capture();
  const dir=await mkdtemp(join(tmpdir(),'motus-continuus-'));t.after(()=>rm(dir,{recursive:true,force:true}));const file=join(dir,'world.json'),authority=await FabricationFileAuthority.open(file,{version:1,scope:'w',checkpoint:baseline,records:[]});
- const bindActor=()=> 'agent',tx=new NativeFabricationTransactions({hydros,authority,bindActor,authorize:()=>true,pin}),motion=new MotusContinuus({hydros,transactions:tx,authority,bindActor,authorize:({request})=>request.observer===A,pin});
+ let visible=false;const bindActor=()=> 'agent',tx=new NativeFabricationTransactions({hydros,authority,bindActor,authorize:()=>true,pin}),motion=new MotusContinuus({hydros,transactions:tx,authority,bindActor,authorize:({request})=>request.observer===A,observeLocally:()=>visible,pin});
  const program=(force,maxWorkUJ)=>({version:1,maxDurationS:.005,maxCommands:1,maxTransitions:2,budgets:[{actorId:'agent',maxWorkUJ}],entry:'move',nodes:[{id:'move',kind:'primitive',primitive:{kind:'stable-advance',durationS:.005,minSubsteps:4,maxSubsteps:16,iterations:48,wrenches:[{actor:'agent',forceN:[force,0,0],torqueNm:z}]},next:'done'},{id:'done',kind:'finish',conditions:[]}]});
  const campaign={version:1,id:'compare',maxWorkUJ:100000,maxDurationS:.005,objectives:[{kind:'directional-progress',bodyId:'a',directionXYZ:[1,0,0],minM:1e-8}],candidates:[{id:'move',program:program(10,100000)},{id:'rest',program:program(0,100000)}]};
  const report=hydros.physicalExperimentPort.compare([{id:'native',world:state}],campaign);assert.equal(report.results[0].status,'effective');assert.equal(report.results[1].status,'objective-unmet');
@@ -21,9 +21,31 @@ test('MOTUS CONTINUUS adaptive native advance in common CAS and SYNERGIA detache
  const observe={id:'trial',observer:A,tick:session.publicView().tick};assert.equal((await driver.observeSynergia(observe)).status,'recorded');assert.equal(session.synergiaReport(A)[0].contexts[0].alternatives.length,2);assert.deepEqual(session.synergiaReport(B),[]);assert.deepEqual((await authority.load()).checkpoint,baseline);
  for(let i=0;i<4;i++){
   const q={id:'move-'+i,scope:'w',observer:A,tick:session.publicView().tick,expectedRevision:i,bodyId:'a',durationS:.005,minSubsteps:4,maxSubsteps:16,iterations:48,maxWorkUJ:100000,forceN:[10,0,0],torqueNm:z};
-  const out=await driver.executeContinuousMotion(q);assert.equal(out.status,'committed',out.reason);assert.ok(out.measurement.deltaM[0]>0);assert.ok(out.measurement.substeps>=4);assert.deepEqual(await driver.executeContinuousMotion(q),out);session.step();session.capture();
+  const out=await driver.executeContinuousMotion(q);assert.equal(out.status,'committed',out.reason);assert.equal(out.learning.status,visible?'recorded':'not-observed');assert.ok(out.measurement.deltaM[0]>0);assert.ok(out.measurement.substeps>=4);assert.deepEqual(await driver.executeContinuousMotion(q),out);session.step();session.capture();visible=true;
  }
+ assert.equal(session.motionReport(A).length,3);assert.equal((await driver.recoverContinuousMotion('move-0')).status,'recorded');assert.equal(session.motionReport(A).length,4);assert.deepEqual(session.motionReport(B),[]);assert.equal(session.motionReport(A).at(-1).transactionTick,0);assert.equal(session.motionReport(A).at(-1).observedTick,4);
  const end=await tx.inspect(),after=v.restore(end.checkpoint);assert.equal(after.revision,4);assert.equal(end.motionRecords.length,4);assert.deepEqual(v.audit(after).constituentG,v.audit(state).constituentG);assert.equal(v.audit(state).workRemainingUJ-v.audit(after).workRemainingUJ,end.motionRecords.reduce((n,r)=>n+r.evidence.result.measurement.workUJ,0));
  const restored=await FabricationFileAuthority.open(file),replay=new NativeFabricationTransactions({hydros,authority:restored,bindActor,authorize:()=>true,pin});assert.deepEqual(await replay.inspect(),end);
- const cp=session.checkpoint(),u=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),()=>[]);assert.deepEqual(u.synergiaReport(A),session.synergiaReport(A));
+ const cp=session.checkpoint(),u=PerceptioSession.restore(cp,x=>ZetaGameBridge.restore(x),()=>[]);assert.deepEqual(u.synergiaReport(A),session.synergiaReport(A));assert.deepEqual(u.motionReport(A),session.motionReport(A));
+});
+
+test('SYNERGIA native assembled versus unassembled alternative from the same material baseline',()=>{
+ const c=cfg(0);c.supports=[];c.matter.registry.entries=c.matter.registry.entries.map(e=>e.id==='rock'?{...e,properties:{...e.properties,young:{value:100000,lower:100000,upper:100000,status:'estimated',source:'synthetic'},ruptureStress:{value:10000,lower:10000,upper:10000,status:'estimated',source:'synthetic'}}}:e);
+ const a=c.matter.slots.find(x=>x.id==='a'),b0=c.matter.slots.find(x=>x.id==='b');a.positionM=[0,.1,0];b0.positionM=[0,0,0];
+ for(const [id,pos] of [['c',[.1,0,0]],['d',[-.1,0,0]]]){c.matter.slots.push({...structuredClone(b0),id,positionM:pos});c.bodies.push(b(id));}
+ c.matter.actors[0].positionM=a.positionM;c.actorBindings=[{actorId:'agent',bodyId:'a'}];const world=v.create(c),saved=v.checkpoint(world);
+ const program=(assembled,force=90)=>{
+  const joint=(id,target,next)=>({id,kind:'native',command:{kind:'funded-attach-joint',actor:'agent',connectorBodyId:'b',gripGroup:'composite',a:'b',b:target,jointId:id,jointKind:'ball',contactIndex:'centroid',maxGapM:.01,maxForceN:force,maxTorqueNm:5,maxMotorEffort:0,constitutiveMode:'uniform-traction-ceiling-v1'},next});
+  return {version:1,maxDurationS:.08,maxCommands:20,maxTransitions:24,budgets:[{actorId:'agent',maxWorkUJ:200000}],entry:'hold',nodes:[
+   {id:'hold',kind:'native',command:{kind:'funded-constrain',actor:'agent',body:'b',group:'composite',constraintKind:'grip',contactIndices:[0,1,2,3],preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02},next:assembled?'bc':'tick0'},
+   ...(assembled?[joint('bc','c','bd'),joint('bd','d','tick0')]:[]),
+   ...Array.from({length:16},(_,i)=>({id:'tick'+i,kind:'native',command:{kind:'advance',durationS:.005,substeps:4,iterations:48,skinM:.001,wrenches:[{actor:'agent',forceN:[0,1,0],torqueNm:z}]},witnesses:[{kind:'grip-active',group:'composite'}],next:i===15?'release':'tick'+(i+1)})),
+   {id:'release',kind:'native',command:{kind:'release-constraint',actor:'agent',group:'composite'},next:'done'},{id:'done',kind:'finish',conditions:[]}]};
+ };
+ const campaign={version:1,id:'assembly-compare',maxWorkUJ:200000,maxDurationS:.08,objectives:[{kind:'directional-progress',bodyId:'c',directionXYZ:[0,1,0],minM:1e-8}],candidates:[{id:'connected',program:program(true)},{id:'separate',program:program(false)},{id:'excess-capacity',program:program(true,101)}]};
+ const report=hydros.physicalExperimentPort.compare([{id:'same-stock',world}],campaign);
+ const [connected,separate,refused]=report.results;assert.equal(connected.status,'effective');assert.ok(['effective','objective-unmet'].includes(separate.status));assert.equal(refused.status,'refused');assert.equal(refused.workUJ,null);
+ assert.equal(connected.receipt.stages.filter(s=>s.command.kind==='funded-attach-joint').length,2);assert.equal(separate.receipt.stages.filter(s=>s.command.kind==='funded-attach-joint').length,0);
+ assert.equal(connected.objectives[0].evidence.length,16);assert.equal(separate.objectives[0].evidence.length,16);assert.ok(connected.objectives[0].measured>0);assert.deepEqual(v.checkpoint(world),saved);
+ console.log('SYNERGIA_NATIVE '+JSON.stringify(report.results.map(r=>({candidate:r.candidateId,status:r.status,workUJ:r.workUJ,progressM:r.objectives[0]?.measured??null,reason:r.reason??null}))));
 });
