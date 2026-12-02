@@ -6,7 +6,7 @@ import {Temporis} from '../../src/temporis.mjs';
 import {nativeTickPort} from '../../adapters/temporis/native-clock.mjs';
 const sensor=m=>m;
 function makeSensors(feeds){return ({observer,tick})=>{if(!feeds.has(observer))feeds.set(observer,new SubjectiveFeed(observer,sensor));return feeds.get(observer).sample(tick,[]);};}
-const clockPorts=z=>[nativeTickPort({id:'zeta',period:1,order:0,readTick:()=>z.publicView().tick,step:()=>z.stepExperimental({predictive:true,strategic:true})})];
+const clockPorts=z=>[nativeTickPort({id:'zeta',period:1,order:0,readTick:()=>z.publicView().tick,step:()=>z.stepExperimental({metacognitive:true})})];
 import {ProvenanceGraph,transactionProvenance,SubjectiveFeed,recordRecovery} from '../../src/causalitas.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -55,7 +55,7 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  audit.appendBatch(transactionProvenance({intent:second,state:'terminal',result:{intentId:second.id,status:'uncertain',reason:'recovery-required'}},{intentId:'intent2',resultId:'uncertain2',intentTime:2,resultTime:2}));
  const bundleOptions={scope:'world:transactio',readBarrier:()=>clock.now,ports:[
   {id:'feeds',version:'1.0.0',capture:()=>[...feeds.values()].map(x=>x.snapshot()),validate:(s,b)=>Array.isArray(s)&&s.every(x=>x.tick<=b),restore:s=>new Map(s.map(x=>[x.observer,SubjectiveFeed.restore(x,sensor)]))},
-  {id:'zeta',version:'1.23.0',capture:()=>z.checkpoint(),validate:(s,b)=>s.tick===b,restore:(s,prior)=>PerceptioSession.restore(s,x=>ZetaGameBridge.restore(x),makeSensors(prior.get('feeds')))},
+  {id:'zeta',version:'1.25.0',capture:()=>z.checkpoint(),validate:(s,b)=>s.tick===b,restore:(s,prior)=>PerceptioSession.restore(s,x=>ZetaGameBridge.restore(x),makeSensors(prior.get('feeds')))},
   {id:'temporis',version:'1.0.0',capture:()=>clock.snapshot(),validate:(s,b)=>s.now===b,restore:(s,prior)=>Temporis.restore(s,clockPorts(prior.get('zeta')))},
   {id:'causalitas',version:'1.0.0',capture:()=>audit.snapshot(),validate:(s,b)=>s.scope==='world:transactio'&&s.rows.every(x=>x.timeQuanta<=b),restore:s=>ProvenanceGraph.restore(s)},
   {id:'hydros',version:'1.0.0',capture:()=>h.physicalWorldPort.checkpoint(recoveredWorld.nativeState()),validate:s=>h.physicalWorldPort.restore(s).revision===2,restore:s=>new CoupledPhysicalObservationWorld(bridge,{scope:'world:transactio',state:h.physicalWorldPort.restore(s)})},
@@ -98,4 +98,20 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  assert.throws(()=>failedWorld.step({id:'failed',kind:'matter',expectedRevision:2,operation:canonicalOperation}),/injected disk failure/);
  assert.throws(()=>failedWorld.nativeState());
  assert.deepEqual(physicalStore.load(),persisted);
+ // Generated real native transfers, isolated from the earlier recovery scenario.
+ let generated=new CoupledPhysicalObservationWorld(bridge,{scope:'world:generated',state:initial}),reference=initial,seed=27,total=0;
+ for(let i=0;i<24;i++){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;const grams=1+seed%100;total+=grams;
+  const command={id:'generated:'+i,kind:'matter',expectedRevision:i,operation:{...canonicalOperation,grams}};
+  const result=generated.step(command),expected=h.physicalWorldPort.step(reference,command);
+  assert.equal(result.status,'committed');assertExact(generated.nativeState(),expected.state);assertExact(result.receipt,expected.receipt);
+  assert.equal(closedMatterBalance(initial,generated.nativeState()).conserved,true);reference=expected.state;
+  if(i%4===0){
+   const snapshot=h.physicalWorldPort.checkpoint(generated.nativeState()),restored=h.physicalWorldPort.restore(snapshot);
+   generated=new CoupledPhysicalObservationWorld(bridge,{scope:'world:generated',state:restored});const before=generated.nativeState();
+   assert.equal(generated.step(command).status,'retry');assertExact(generated.nativeState(),before);
+   assert.throws(()=>generated.step({...command,id:'stale:'+i}));assertExact(generated.nativeState(),before);
+  }
+ }
+ assert.equal(generated.nativeState().matter.slots.find(s=>s.id==='mix').grams[0][0],total);
 });
