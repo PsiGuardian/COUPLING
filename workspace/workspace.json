@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-W15-C.1-C.1-RESILIENTIA",
-  "milestone": "W15-C.1-C.1 — RESILIENTIA (candidat partiel)",
+  "workspace": "ARKHE-Workspace-IMPERIUM",
+  "milestone": "IMPERIUM — Centre de commande (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.39",
+      "version": "0.0.40",
       "path": "ARKHE"
     },
     "ZETA": {

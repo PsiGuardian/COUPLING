@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "workspace": "ARKHE-Workspace-W15-C.1-C.1-RESILIENTIA",
+  "workspace": "ARKHE-Workspace-IMPERIUM",
   "releases": {
-    "ARKHE": "0.0.39",
+    "ARKHE": "0.0.40",
     "ZETA": "1.18.0",
     "HYDROS": "1.0.14",
     "MORPHOS": "1.1.7",
@@ -10,7 +10,7 @@
     "THREE": "0.180.0"
   },
   "files": {
-    "ARKHE/package.json": "6af694de6ad9ed33fda6512fbffa7ddb74e90b2e8df4f61b137f241adb4f2f18",
+    "ARKHE/package.json": "3322add3d91029fd573689b125d03cb2c242f3ab5537115240f0f94c2059b3cb",
     "ARKHE/tools/bake-human-sprites.py": "df38a1111ad0bc3bcc64f814d4863e7eb36c48ec98e9cd7b6efbd69d881a1509",
     "ARKHE/tools/bake-mammoth-sprites.py": "a33bac8d5bd890708bb8eec216f8f1f5141264aeee5c228c833a2bc44bda860f",
     "ARKHE/tools/bake-small-sprites.py": "0a56194399026d816c5c5b37176d50b6a872a82e3a7fc9af14829c6666a7261c",
@@ -24,7 +24,7 @@
     "ARKHE/tools/sprite_raster.py": "d0ae80bcd283f054583f9a892b0ab555ba4427fe1e45c169357ff4e1e324e3fb",
     "ARKHE/tools/surface_maps.py": "9b5fc218861de1b9d7a93ff5174370b70ab44d4bad37fd300856fcf3ab15c1b6",
     "ARKHE/tools/vendor.mjs": "aaa10c26923ef9055a76f35ef5fbdccdddf9cf9d9af6e3fc0542949b0b3761e4",
-    "ARKHE/web/VERSION": "9d13bfcb8518739c7cb8cff32b06311f4155b0be6bef01674bcc4d63b62abdc1",
+    "ARKHE/web/VERSION": "57ce003ca8f9dbcbdc97c9c48dfa254da36588222f946e0f7898277298e80de7",
     "ARKHE/web/artlab/index.html": "590a8ef97115c718a3cbd76f75fa7480a8d996198aa76eaad257662c31c7b4c3",
     "ARKHE/web/artlab/main.js": "41891def42f559bc0a020e0b7c78fb98f688043de8fdf3f2623dd44f59ed224c",
     "ARKHE/web/artlab/style.css": "6e7c80594a5a55eae4e5e9bacd532374e38e4dc38f6d55d96578172b1b8f717e",
@@ -107,12 +107,14 @@
     "ARKHE/web/assets/sprites/watch-0.webp": "4588343b8428049e75cf5c9a04490cee4ffcca5f1a6848bc896aa981bc96fd72",
     "ARKHE/web/assets/sprites/watch-1.webp": "ac818dc72aaae473bcc5e1a340ef0437a922cbe9e365e7cc9ea0536b0c295926",
     "ARKHE/web/assets/sprites/watch-2.webp": "3d17f5eb1905bac461a6b19dcddf8bbbe052e47c54cf33ec213f59368ac41948",
+    "ARKHE/web/css/imperium.css": "dd6407c52d6ff9e743e3183e141181798f4a03e5392bfdba60ade4f42f8ee51f",
     "ARKHE/web/css/main.css": "339e3dddac10ad77ab4037681ea63863dbb77098d78f7bbfc13eb48b6ac1d329",
-    "ARKHE/web/index.html": "8cc41d31e88fb1a8daf3dcab4bae945b0b9dd1f0e096489d28f259740fb40861",
+    "ARKHE/web/index.html": "520a360ee68c5391fb5c1cd104211bedfdd407eed5fd41aad8a64ac7678fb92d",
     "ARKHE/web/js/ecology/habitat.js": "057d458e71a9f566d299f81ebd3f5163d9f106eee96e3e152184be317d3d0be5",
-    "ARKHE/web/js/main.js": "32204abbdd849d0b78dfb8f6b9ff43dfbcb4f385e7ae9d61a797ef71d86ecff7",
+    "ARKHE/web/js/imperium.js": "bfd15e15f336564888184d7cbccc237f95bce340245f1e8cd8a0e1b6e5d319f9",
+    "ARKHE/web/js/main.js": "bfec8b96d8a6a26a67897981a9e583827d2da551cbffd4e38a8752c3d1dbc29d",
     "ARKHE/web/js/observation.js": "ca9e3c080883cb36661ee9e81d07ddc19f34367377636c9b0895b1ba38404201",
-    "ARKHE/web/js/release.js": "ec21f73b27de99700dc3b36cb629c3ebcc973946fbf45d5348e045dac0bead2e",
+    "ARKHE/web/js/release.js": "9f92f947237a1717c955623b0aebe702431cd2537432c80aff9eb6df360f56ba",
     "ARKHE/web/js/save-library.js": "14b70aebbe0a05a64ed8ebf0c2a38a3534b8c73e200a83599ad2bd25e9a038cb",
     "ARKHE/web/js/scene/fauna.js": "1dece6cd2a8b99924361d0efce0d6d082c0b15df78bab1245899e9b9942045c8",
     "ARKHE/web/js/scene/human-historical.js": "fb03170004a18c6ab58d7772198f9e19e566cf5517f48078eddd7f759b6eb932",
@@ -121,8 +123,8 @@
     "ARKHE/web/js/scene/landscape.js": "2e0d9de87f5b939e7b870d5a63d42fb54eabfee8010e8f6250948ba936079511",
     "ARKHE/web/js/scene/oculus.js": "d8f93e2c8bf991896f9d6ea97d3d0492d2b872849fc0e94b0946b7bc37d0e51e",
     "ARKHE/web/js/scene/subjective-audio.js": "cc4b17108408489f599ecc3205b63183154b09f34531305b6fdbeba1c6b0c640",
-    "ARKHE/web/locales/en.json": "8ae258a9b4f8c69ea8d9697409734b55fc18af6ff21ae79646f1dec8bec4faa9",
-    "ARKHE/web/locales/fr.json": "7bb7accd075241b19c80b12cafe738cf28bb553ca6ff3e34864e37d3babf03ac",
+    "ARKHE/web/locales/en.json": "0bb38594733bd5d8b4bcacbffc95421d94d4631f3975e6709a7872fc6f96fe23",
+    "ARKHE/web/locales/fr.json": "6032d8ceaaae6a814032e59783c19150ac24799a0c414bf702930bb656fae839",
     "ARKHE/web/vendor/three/LICENSE": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601",
     "ARKHE/web/vendor/three/build/three.core.js": "eb077d2417f61d3e6d9264c317cabc4ea35769ed6b0ab533067292a550784c20",
     "ARKHE/web/vendor/three/build/three.module.js": "c8211c69345d2e9949dc7a8ac969380497aa0600a5a8ac6a459c8cd02dd9cb8a",
@@ -255,7 +257,7 @@
     "Coupling/src/projection.js": "4e5f6b408694ea213423295f492324d7e19023c677ad2a1a1941d9073ff5f1e8",
     "Coupling/src/psyche-session.js": "1a861d75bcab29182f1816f82fd1b94bb738ba1fcaeb7de9435438409d35448e",
     "Coupling/src/psyche.js": "29f1d60f706269d6bbd81b84d168a9ea8991993b90706c441bd6a5fb65eda057",
-    "Coupling/src/release.js": "ea35d3e33824dbca8f5a84c6b6d1866e09999723430c374014e2908ad1c194db",
+    "Coupling/src/release.js": "087014bd766f8560f05dd336d372e5e22aba0b8cfdafd386a4d1760c696274aa",
     "Coupling/src/replay-comparison.js": "ded245f240c5b012c6aa8343766ddd7001d4a579d80b773197ac706c1f19a11f",
     "Coupling/src/resonance-catalog.js": "edbde90608c00cb75cc6f8ba7f5f94f3237a7fa8550fd099a45ba9f5da411495",
     "Coupling/src/resonance.js": "b00d55d4abdf8811c68079c4ed722319357cf1e587ce2a58684389b66147bd0c",
@@ -480,8 +482,8 @@
     "labs/projection/release-banner.js": "4152bfd468a66db250aa2044fe4c3db2a9f07cda4824162c4f151a7aa79f9105",
     "labs/projection/style.css": "de3c8d14b972a32f162d1ec5bfd9d6cb194b8a2546bde63833dad1897c13899c",
     "lancer.sh": "e6ba77b310a7d0a16e7eb1ed04d675461665288f9f84784ebcb7261bb1e353ab",
-    "tools/lab-server.mjs": "48ac6a9227d43a65eeff381e7411d791a142908c67ac62b5cfe3ecec4421ef9b",
+    "tools/lab-server.mjs": "fff307f6f2d876ed08e525eac95f5c3d7a88e5917dc84d8f1073d5afe85b0eb2",
     "tools/versions.mjs": "857fc159fc8a7f4b9347f2faba677954dbb373dabbc890b4944f2a10b0243727",
-    "workspace.json": "26d97182d01ac9b61bae6a296487b7d5fca98991e2fab5a4f940b35acc1a5d3d"
+    "workspace.json": "835673e17c5983e082c3ee8cbe72030ed7897ca26eb3f6c111922509b8ae9dc6"
   }
 }
