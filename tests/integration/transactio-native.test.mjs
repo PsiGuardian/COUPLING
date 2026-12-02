@@ -1,4 +1,4 @@
-import {ProvenanceGraph,transactionProvenance,SubjectiveFeed} from '../../src/causalitas.mjs';
+import {ProvenanceGraph,transactionProvenance,SubjectiveFeed,recordRecovery} from '../../src/causalitas.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -40,10 +40,10 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  const recoveredWorld=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio'});
  const recoveredProvider=materialProvider({provider:'hydros',world:recoveredWorld,currentTick:()=>2,actorBinding:r=>r.key===actor.key?'agent':null});
  const recovery=await DurableIntentLedger.open(store,deps);
- assert.equal((await recovery.submit(second)).status,'uncertain');const confirmed=await recovery.reconcile(second.id,recoveredProvider.reconcile);
+ const uncertain=await recovery.submit(second);assert.equal(uncertain.status,'uncertain');const graph=new ProvenanceGraph('world:transactio');graph.appendBatch(transactionProvenance({intent:second,state:'terminal',result:uncertain},{intentId:'intent2',resultId:'uncertain2',intentTime:1,resultTime:2}));const confirmed=await recovery.reconcile(second.id,recoveredProvider.reconcile);
  assert.equal(confirmed.data.nativeReceipt.revision,2);assert.equal(recoveredWorld.nativeState().revision,2);assert.equal(calls,3);
  assert.deepEqual(await recovery.submit(second),confirmed);assert.equal(calls,3);
- const graph=new ProvenanceGraph('world:transactio');const entry=await recovery.inspect(second.id);graph.appendBatch(transactionProvenance(entry,{intentId:'intent2',resultId:'receipt2',intentTime:1,resultTime:2}));assert.equal(graph.get('receipt2').kind,'receipt');assert.deepEqual(graph.get('receipt2').parents,['intent2']);
+ const entry=await recovery.inspect(second.id);recordRecovery(graph,entry,{intentId:'intent2',uncertaintyId:'uncertain2',resultId:'receipt2',resultTime:3});assert.equal(graph.get('receipt2').kind,'receipt');assert.equal(graph.get('uncertain2').kind,'uncertain');assert.deepEqual(graph.get('receipt2').parents,['intent2','uncertain2']);
  const feed=new SubjectiveFeed('world:human:1',m=>({subject:'local:excavation',kind:'self-outcome:excavate',signals:[{name:'mass',unit:'g',value:m.result.grams,sigma:0}]}));const perceived=feed.sample(2,[confirmed.data.nativeReceipt]);assert.equal(perceived[0].signals[0].value,1000);assert.equal(Object.hasOwn(perceived[0],'parents'),false);assert.equal(JSON.stringify(perceived).includes('excavate2'),false);
  assert.equal(recoveredWorld.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  assert.throws(()=>new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'foreign'}));

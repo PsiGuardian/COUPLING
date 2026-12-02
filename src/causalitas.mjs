@@ -12,7 +12,8 @@ function normalize(x){
  const parents=Array.from(x.parents,p=>{check(token(p)&&p!==x.id);return p;}).sort(compare);
  check(new Set(parents).size===parents.length);
  check(x.nativeTick===undefined||(nat(x.nativeTick)&&x.nativeTick>0));
- return {id:x.id,provider:x.provider,timeQuanta:x.timeQuanta,kind:x.kind,parents,...(x.nativeTick===undefined?{}:{nativeTick:x.nativeTick})};
+ check(x.transactionId===undefined||token(x.transactionId));
+ return {id:x.id,provider:x.provider,timeQuanta:x.timeQuanta,kind:x.kind,parents,...(x.nativeTick===undefined?{}:{nativeTick:x.nativeTick}),...(x.transactionId===undefined?{}:{transactionId:x.transactionId})};
 }
 export class ProvenanceGraph{
  #rows=new Map();#scope;#limit;#last=-1;
@@ -50,11 +51,11 @@ export class ProvenanceGraph{
 // A recovered receipt is an observation at recovery time, not an invented physical timestamp.
 export function transactionProvenance(entry,{intentId,resultId,intentTime,resultTime}={}){
  const i=canonicalIntent(entry?.intent);check(token(intentId)&&nat(intentTime)&&['pending','terminal'].includes(entry.state));
- const rows=[{id:intentId,provider:i.actor.provider,timeQuanta:intentTime,kind:'intent',parents:[]}];
+ const rows=[{id:intentId,provider:i.actor.provider,timeQuanta:intentTime,kind:'intent',parents:[],transactionId:i.id}];
  if(entry.state==='pending'){check(entry.result===null);return rows;}
  const r=entry.result;check(r?.intentId===i.id&&['confirmed','refused','uncertain'].includes(r.status)&&token(resultId)&&nat(resultTime)&&resultTime>=intentTime);
  if(r.status==='confirmed')validateResult(i,{status:'accepted',descriptor:{...i.capability,provider:i.target.provider}},r);
- rows.push({id:resultId,provider:i.target.provider,timeQuanta:resultTime,kind:r.status==='confirmed'?'receipt':r.status==='refused'?'refusal':'uncertain',parents:[intentId]});
+ rows.push({id:resultId,provider:i.target.provider,timeQuanta:resultTime,kind:r.status==='confirmed'?'receipt':r.status==='refused'?'refusal':'uncertain',parents:[intentId],transactionId:i.id});
  return rows;
 }
 // One observer's sensor boundary. No audit IDs, parent edges, source providers, or Psi labels
@@ -76,4 +77,13 @@ export class SubjectiveFeed{
  }
  snapshot(){return {version:1,observer:this.#observer,sequence:this.#seq,tick:this.#tick};}
  static restore(s,sensor){check(s?.version===1&&nat(s.sequence)&&(s.tick===-1||nat(s.tick))&&(s.tick!==-1||s.sequence===0));const f=new SubjectiveFeed(s.observer,sensor);f.#seq=s.sequence;f.#tick=s.tick;return f;}
+}
+
+// Append the recovery observation without replacing the original uncertain record.
+export function recordRecovery(graph,entry,{intentId,uncertaintyId,resultId,resultTime}={}){
+ check(graph instanceof ProvenanceGraph&&token(intentId)&&token(uncertaintyId)&&token(resultId)&&nat(resultTime));
+ const i=canonicalIntent(entry?.intent),prior=graph.get(intentId),uncertain=graph.get(uncertaintyId);
+ check(entry.state==='terminal'&&entry.result?.status==='confirmed'&&prior?.kind==='intent'&&prior.transactionId===i.id&&prior.provider===i.actor.provider&&uncertain?.kind==='uncertain'&&uncertain.transactionId===i.id&&uncertain.provider===i.target.provider&&uncertain.parents.length===1&&uncertain.parents[0]===intentId&&resultTime>=uncertain.timeQuanta);
+ const [,result]=transactionProvenance(entry,{intentId,resultId,intentTime:prior.timeQuanta,resultTime});
+ return graph.appendBatch([{...result,parents:[intentId,uncertaintyId]}]);
 }
