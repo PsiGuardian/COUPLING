@@ -20,3 +20,25 @@ test('native CINEMATICA v5 contact admission, two distinct actors, no remote gri
  const f={...fixture,tick:1},r=c.sample({representation:f,physicalScope:'m',physicalTick:1,observation:after});
  assert.ok(r.rows.every(x=>x.motion==='stationary'));assert.equal(r.physicalRevision,2);
 });
+
+test('unmodified native NATURA coordinates and independently advanced CINEMATICA: measured displacement, not inferred common locomotion',()=>{
+ const physicsPort={version:h.HYDROS_PORT_VERSION,implementationVersion:h.HYDROS_VERSION,SOLIDS:h.SOLIDS,DESIGN_SPACE:h.DESIGN_SPACE,PROBE_HEAT_J:h.PROBE_HEAT_J,REFERENCE_FLUID:h.REFERENCE_FLUID,normalizeDesign:h.normalizeDesign,designId:h.designId,designInputs:h.designInputs,evaluateDesign:h.evaluateDesign,probeFluid:h.probeFluid,validateFluid:h.validateFluid,createMatter:x=>new h.HydrosMatter(x),restoreMatter:(x,s)=>h.HydrosMatter.restore(x,s),metabolism:h.metabolicPort,biosphere:h.biospherePort,natura:h.naturaPort,wildlife:h.wildlifePort,portableFood:h.portableFoodPort,edibleTissue:h.edibleTissuePort,kinesis:h.kinesisPort};
+ const z=new ZetaGameBridge({worldId:'native',config:{biology:'vita-v1',fauna:'fauna-v1',physiology:'physiologia-v1',metabolism:'metabolismos-v1',biosphere:'biosphera-v1',natura:'natura-v2',seed:27,width:3,height:3,initialPopulation:40,maxPopulation:80,maxTicks:256}},{physicsPort});
+ const rep=z.representation(),people=rep.organisms.filter(x=>x.kind==='human'&&x.body.positionFrame==='natura-world');
+ const p=people[0],q=people.find(x=>Math.hypot(x.body.position.x-p.body.position.x,x.body.position.z-p.body.position.z)>2);assert.ok(p&&q);
+ const reg=new h.HydrosMaterials();reg.registerSubstance({id:'rock',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const v=[0,0,0],bindings=[p,q].map((x,i)=>({humanId:x.id,actorId:'actor'+i,bodyId:'body'+i}));
+ const positions=[p,q].map(x=>[x.body.position.x,0,x.body.position.z]);
+ const slots=bindings.map((b,i)=>({id:b.bodyId,kind:'bulk',positionM:positions[i],grams:[[2000,0,0]],porosity:0,areaM2:1,capacityM3:1}));
+ const actors=bindings.map((b,i)=>({id:b.actorId,positionM:positions[i],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}));
+ const bodies=bindings.map((b,i)=>({id:b.bodyId,velocityMps:i===0?[.5,0,0]:v,angularMomentum:v,orientation:[1,0,0,0],shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0}));
+ const port=h.cinematicaPhysicalWorldPort,obs=h.physicalObservationPortV5,state=port.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'rock',revision:1},latentUJPerG:null}],slots,actors,heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies,supports:[],actorBindings:bindings.map(({actorId,bodyId})=>({actorId,bodyId}))});
+ const c=new Concordia({worldId:'native',physicalScope:'native-m',offsetXZ:[0,0],toleranceM:.01});
+ const input=(representation,observation)=>({representation,physicalScope:'native-m',physicalTick:representation.tick,observation});
+ assert.ok(c.sample(input(rep,obs.world(state)),{add:bindings}).rows.every(x=>x.status==='aligned-horizontal'));
+ const step=port.step(state,{id:'native-advance',kind:'advance',expectedRevision:0,durationS:.2,substeps:2,iterations:8});
+ z.step(1);const after=obs.world(step.state),next=input(z.representation(),after),restored=Concordia.restore(c.checkpoint());
+ const report=c.sample(next);assert.deepEqual(report,restored.sample(next));assert.equal(report.physicalRevision,1);assert.ok(Math.abs(report.physicalTimeS-.2)<1e-8);
+ const r=report.rows.find(x=>x.humanId===p.id);assert.ok(Math.abs(r.mechanicalDeltaM-.1)<1e-7);assert.equal(r.mechanicalDeltaM,r.horizontalMechanicalDeltaM);assert.ok(Number.isFinite(r.ecologicalDeltaM));
+ assert.deepEqual(obs.world(state).bodies.map(b=>b.positionM),positions);assert.deepEqual(obs.world(port.restore(port.checkpoint(step.state))),after);
+});
