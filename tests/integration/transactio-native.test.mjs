@@ -1,0 +1,24 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {resolve} from 'node:path';import {pathToFileURL} from 'node:url';
+import {connectPhysicalObservation} from '../../adapters/hydros/physical-observation.mjs';
+import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
+import {materialProvider} from '../../adapters/transactio/material-provider.mjs';
+import {DurableIntentLedger} from '../../src/transactio.mjs';import {ProviderRegistry,persistentRef} from '../../src/contractus-registry.mjs';
+test('durable intent dispatch uses native material transfer and preserves mass on retry',async()=>{
+ const load=(root,file)=>import(pathToFileURL(resolve(root,file)).href);
+ const h=await load(process.env.HYDROS_OBSERVATION_ROOT,'index.js'),m=await load(process.env.MORPHOS_OBSERVATION_ROOT,'src/index.js');
+ const reg=new h.HydrosMaterials();reg.registerSubstance({id:'soil',revision:1,properties:{density:{value:2000,status:'estimated',source:'test'}},provenance:{kind:'test',source:'test'}});
+ const slot=(id,kind,positionM,grams)=>({id,kind,positionM,grams:[[grams,0,0]],porosity:.3,areaM2:1,capacityM3:1});
+ const initial=h.physicalWorldPort.create({matter:{registry:reg.snapshot(),materials:[{ref:{id:'soil',revision:1},latentUJPerG:null}],slots:[slot('soil','bed',[-1,0,0],10000),slot('mix','bulk',[0,0,0],0)],actors:[{id:'agent',positionM:[0,0,0],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:0,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[],supports:[]});
+ const world=new CoupledPhysicalObservationWorld(connectPhysicalObservation(h,m),{scope:'world:transactio',state:initial});
+ const actor=persistentRef('zeta','human','world:human:1'),target=persistentRef('hydros','slot','soil');
+ const p=materialProvider({provider:'hydros',world,currentTick:()=>1,actorBinding:r=>r.key===actor.key?'agent':null});
+ const registry=new ProviderRegistry();registry.register('hydros',[p.offer]);let calls=0;
+ const deps={registry,resolvers:new Map([['zeta',r=>r],['hydros',p.resolve]]),executors:new Map([['hydros',i=>{calls++;return p.execute(i);} ]])};
+ let snapshot={version:1,entries:[]};const store={load:()=>structuredClone(snapshot),commit:s=>{snapshot=structuredClone(s);}};
+ const operation={kind:'excavate',actor:'agent',from:'soil',to:'mix',constituent:0,phase:'solid',grams:1000},intent={id:'excavate1',tick:1,actor,target,capability:p.offer,parameters:{expectedRevision:0,operation}};
+ const l=await DurableIntentLedger.open(store,deps),result=await l.submit(intent);assert.equal(result.status,'confirmed');assert.equal(result.data.nativeReceipt.result.grams,1000);
+ assert.deepEqual(world.nativeState(),h.physicalWorldPort.step(initial,{id:intent.id,kind:'matter',expectedRevision:0,operation}).state);
+ assert.equal(world.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
+ const reopened=await DurableIntentLedger.open(store,deps);assert.deepEqual(await reopened.submit(intent),result);assert.equal(calls,1);
+ assert.equal((await reopened.submit({...intent,id:'stale'})).reason,'revision-conflict');assert.equal(world.nativeState().revision,1);
+});

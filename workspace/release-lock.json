@@ -173,6 +173,7 @@
     "Coupling/adapters/morphos/human-visual.js": "6ef6a53757f09543f5b16a888a4974cea7c2db1dcbc0821c6c2bf211079195dd",
     "Coupling/adapters/temporis/native-clock.mjs": "dd13c5877d345055c9f24171e281263197d471f104a30b1e6224cf4e56104ea4",
     "Coupling/adapters/transactio/file-journal.mjs": "532dc0ba98d3ac03920d649b598386904535c991281e9b6cc1cf56e7900a2a38",
+    "Coupling/adapters/transactio/material-provider.mjs": "7ef893328dc7eb6f2c5d34ef4074b3942312649738d801a9970a0ac23acd78fc",
     "Coupling/adapters/zeta/bootstrap.js": "fb0a05bfc4de7dcc4fb1ca4bf72c552fef8c1f2bf2825a5c45c469e1010813f8",
     "Coupling/adapters/zeta/browser-observation.js": "33e89940b2ed5b49950f32ad94154295505d55506511a0f86c6be2f1b11630b4",
     "Coupling/adapters/zeta/game-worker.js": "51c51b3e8f0c824ec027a29cca03d6b6a77821640eabc256af03f8c9ae42805f",

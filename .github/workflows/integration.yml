@@ -49,7 +49,7 @@ jobs:
           ref: 45a181e9c2c3e2eaa316252f777db8ab50ffc934
           path: MORPHOS
           persist-credentials: false
-      - run: node --test Coupling/tests/physical-observation.test.mjs Coupling/tests/integration/physical-observation-native.test.mjs
+      - run: node --test Coupling/tests/physical-observation.test.mjs Coupling/tests/integration/physical-observation-native.test.mjs Coupling/tests/integration/transactio-native.test.mjs
         env:
           HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/HYDROS
           MORPHOS_OBSERVATION_ROOT: ${{ github.workspace }}/MORPHOS
