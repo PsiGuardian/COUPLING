@@ -39,6 +39,7 @@
     "./native-fabrication-transaction": "./adapters/zeta/native-fabrication-transaction.mjs",
     "./fabrication-authority-file": "./adapters/zeta/fabrication-authority-file.mjs",
     "./realisatio": "./adapters/zeta/realisatio.mjs",
-    "./ins-c24": "./adapters/zeta/ins-c24.mjs"
+    "./ins-c24": "./adapters/zeta/ins-c24.mjs",
+    "./reservatio": "./adapters/zeta/reservatio.mjs"
   }
 }

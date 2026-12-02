@@ -101,3 +101,24 @@ test('CONTINUITAS materialization and cut across barriers; stale mass denied, pr
  const out=await driver.commitNativeFabrication(next);assert.equal(out.status,'committed',out.reason);assert.equal(out.receipt.workUJ,40000);assert.equal(v.restore(stored.checkpoint).revision,3);assert.equal(stored.records.length,2);
  assert.deepEqual(await driver.commitNativeFabrication(next),out);assert.deepEqual(await new NativeFabricationTransactions(ports).history(),stored.records);
 });
+
+test('RESERVATIO durable shared CAS leases, concurrent claims, release and expiry',async t=>{
+ const c=cfg(0);c.supports=[];c.matter.slots.find(x=>x.id==='a').positionM=[0,.2,0];c.matter.slots.find(x=>x.id==='b').positionM=[0,.1,0];c.matter.actors[0].positionM=[0,.2,0];c.actorBindings=[{actorId:'agent',bodyId:'a'}];c.matter.slots.push({...structuredClone(c.matter.slots.find(x=>x.id==='b')),id:'blank',positionM:[0,0,0]});
+ const state=v.create(c),A='w:human:1',B='w:human:2',s=new PerceptioSession(new ZetaGameBridge({worldId:'w',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),()=>[]);s.capture();
+ const dir=await mkdtemp(join(tmpdir(),'fabricatio-reservation-'));t.after(()=>rm(dir,{recursive:true,force:true}));const file=join(dir,'world.json'),initial={version:1,scope:'w',checkpoint:v.checkpoint(state),records:[]};
+ const disk=await FabricationFileAuthority.open(file,initial),ports={hydros,authority:disk,bindActor:()=> 'agent',authorize:()=>true,authorizeReservation:()=>true,pin:'3e682337d4d053f28d19c18a6d0ebedceab33036'};
+ let journal={version:1,entries:[]};const runtime=await UniversalRuntime.open({scope:'w',readBarrier:()=>s.publicView().tick,journalStore:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}},providers:[{id:'zeta',version:'1.28.0',offers:[],resolve:r=>r}]});
+ const tx=new NativeFabricationTransactions(ports),driver=new FabricatioDriver(runtime,s,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,nativeFabrication:tx});
+ const tick=()=>s.publicView().tick,lease={id:'lease-a',kind:'reserve',observer:A,scope:'w',tick:tick(),expectedRevision:0,expiresTick:tick()+2,resources:[{slotId:'blank',massG:2000}]};
+ const first=await driver.changeFabricationReservation(lease);assert.equal(first.status,'reserved');assert.deepEqual(await driver.changeFabricationReservation(lease),first);
+ const other={...lease,id:'lease-b',observer:B};assert.equal((await driver.changeFabricationReservation(other)).status,'refused-admission');
+ const plan={version:1,id:'materialize',expectedRevision:0,maxDurationS:0,budgets:[{actorId:'agent',maxWorkUJ:20000}],stages:[{command:{id:'stock',kind:'materialize-solid-stock',actor:'agent',slotId:'blank',shape:{kind:'box',halfM:[.05,.05,.05]}}}]};
+ const q={id:plan.id,scope:'w',observer:B,tick:tick(),expectedRevision:0,sourceProvenance:null,resources:lease.resources,plan};
+ assert.equal((await driver.commitNativeFabrication(q)).status,'refused-admission');assert.deepEqual((await disk.load()).checkpoint,initial.checkpoint);
+ const release={id:'release-a',kind:'release',leaseId:lease.id,observer:A,scope:'w',tick:tick(),expectedRevision:0};assert.equal((await driver.changeFabricationReservation({...release,observer:B})).status,'refused-admission');
+ assert.equal((await driver.changeFabricationReservation(release)).status,'released');
+ assert.equal((await driver.changeFabricationReservation(other)).status,'reserved');
+ s.step();s.capture();const reopened=await FabricationFileAuthority.open(file),replay=new NativeFabricationTransactions({...ports,authority:reopened});assert.equal((await replay.reservations(tick())).find(x=>x.id==='lease-b').status,'active');
+ s.step();s.capture();assert.equal((await replay.reservations(tick())).find(x=>x.id==='lease-b').status,'expired');
+ const next={...q,observer:A,tick:tick()};const out=await driver.commitNativeFabrication(next);assert.equal(out.status,'committed',out.reason);assert.equal(out.receipt.workUJ,20000);assert.equal((await reopened.load()).reservationEvents.length,3);assert.equal((await replay.history()).length,1);
+});
