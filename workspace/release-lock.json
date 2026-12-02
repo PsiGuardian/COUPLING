@@ -198,6 +198,7 @@
     "Coupling/adapters/zeta/intentio-transport.mjs": "015391541f4b564b6ed4041523f0835b17887711d9f53fa0d23fe87975961589",
     "Coupling/adapters/zeta/lab-host.js": "773941b590a3a7f87a71d36112e8ec60a9b55e41e511bb8b79bc6957cbb9c288",
     "Coupling/adapters/zeta/material-agency.mjs": "5ace10585ecaf5add7b5f12acb479afa65f4b380936898dc62126ef20f7b217c",
+    "Coupling/adapters/zeta/motus.mjs": "8f2be38976d98df13abb4e87b6628df3b15653b2fae525914f23155dd5f819b1",
     "Coupling/adapters/zeta/perfectio-grips.mjs": "fe018201ee7018670c18685f4ccfd77c1f2b3050bc4bc07b3e57b4a05da98b7b",
     "Coupling/adapters/zeta/representation-browser-host.js": "205bbcd7afde7250621c86e0aafd5e4d89e125dcff56ca26549241a1597e0412",
     "Coupling/adapters/zeta/sapientia-driver.mjs": "52d35fe362f2f4aa6c80c37185ff901a22081af9466ef40dd0405d7b9c1ab311",
