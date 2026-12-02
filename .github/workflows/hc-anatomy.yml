@@ -55,3 +55,29 @@ jobs:
         env:
           HC_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           HC_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+  subsistentia-hm-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 450cce7e92b15feaba8c6b371cd754f463fc4be0
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 991611da5f19e5de5ead5a92e710ca2cc2299650
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/subsistentia-hm-native.test.mjs
+        env:
+          HC_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          HC_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS

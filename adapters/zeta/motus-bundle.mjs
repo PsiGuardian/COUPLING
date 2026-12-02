@@ -3,13 +3,14 @@
 import {CoupledPhysicalObservationWorld} from '../../src/physical-observation.mjs';
 import {materialLocomotionBatch} from './motus.mjs';
 import {directionalRequest,directionalFeedback} from './gubernatio.mjs';
+import {advanceHM} from './subsistentia-hm.mjs';
 const check=b=>{if(!b)throw RangeError('MOTUS common checkpoint');};
 const copy=structuredClone,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const nat=x=>Number.isSafeInteger(x)&&x>=0;
 const token=x=>typeof x==='string'&&x.length>0&&x.length<=256;
 const vec=x=>Array.isArray(x)&&x.length===3&&x.every(Number.isFinite);
 function restore(bundle,deps){
- check(bundle?.version===1&&token(bundle.scope)&&vec(bundle.offsetM)&&Array.isArray(bundle.bindings)&&nat(bundle.tick)&&nat(bundle.revision)&&Array.isArray(bundle.lifecyclePending));
+ check(bundle?.version===1&&[undefined,'hm-v1'].includes(bundle.navigationProfile)&&token(bundle.scope)&&vec(bundle.offsetM)&&Array.isArray(bundle.bindings)&&nat(bundle.tick)&&nat(bundle.revision)&&Array.isArray(bundle.lifecyclePending));
  check(typeof deps?.restoreZeta==='function'&&typeof deps?.biologicalProjection?.restore==='function'&&typeof deps?.physicalPort?.restore==='function'&&typeof deps.physicalPort.checkpoint==='function'&&deps.bridge?.observationVersion===5);
  const z=deps.restoreZeta(copy(bundle.zeta)),state=deps.physicalPort.restore(copy(bundle.physical)),bio=deps.biologicalProjection.restore(copy(bundle.biological)),v=z.representation(),l=z.locomotion();
  check(v.tick===bundle.tick&&state.version===5&&state.revision===bundle.revision&&l?.version===1&&l.tick===v.tick-1&&(v.tick===0?l.revision===-1:l.revision===state.revision&&l.scope===bundle.scope)&&bio.cursor===v.tick&&eq(bio.checkpoint().previousRepresentation,v));
@@ -21,13 +22,14 @@ function restore(bundle,deps){
  check(eq(pending,bundle.lifecyclePending));
  return {z,world,bio,v,l};
 }
-export function captureMotus({zeta,world,biological,physicalPort,scope,offsetM,bindings}){
+export function captureMotus({zeta,world,biological,physicalPort,scope,offsetM,bindings,navigationProfile}){
  const v=zeta.representation(),o=world.observe(),l=zeta.locomotion(),state=world.nativeState();
  check(token(scope)&&vec(offsetM)&&l?.version===1&&l.tick===v.tick-1&&state.version===5&&o.observation.revision===state.revision&&o.projection.scope===scope&&o.projection.revision===state.revision&&biological.cursor===v.tick&&eq(biological.checkpoint().previousRepresentation,v));
  check(v.tick===0?l.revision===-1:l.revision===state.revision&&l.scope===scope);
  const live=new Set(v.organisms.map(r=>r.id)),bound=new Set(bindings.map(b=>b.organismId));check(bound.size===bindings.length);
  const lifecyclePending=[...new Set([...live,...bound])].filter(id=>live.has(id)!==bound.has(id)).sort();
- return copy({version:1,scope,offsetM,bindings,tick:v.tick,revision:state.revision,lifecyclePending,zeta:zeta.checkpoint(),physical:physicalPort.checkpoint(state),biological:biological.checkpoint(),projection:o.projection});
+ check([undefined,'hm-v1'].includes(navigationProfile));
+ return copy({version:1,...(navigationProfile?{navigationProfile}:{}),scope,offsetM,bindings,tick:v.tick,revision:state.revision,lifecyclePending,zeta:zeta.checkpoint(),physical:physicalPort.checkpoint(state),biological:biological.checkpoint(),projection:o.projection});
 }
 export function validateMotusBundle(bundle,deps){restore(bundle,deps);return true;}
 export function prepareMotusTick(bundle,deps,command=null){
@@ -36,18 +38,19 @@ export function prepareMotusTick(bundle,deps,command=null){
  const previous=world.observe().observation;
  const byId=new Map(bundle.bindings.map(b=>[b.organismId,b]));
  const requests=l.intents.map(intent=>directionalRequest({intent,binding:byId.get(intent.organismId),observation:previous,scope:bundle.scope,offsetM:bundle.offsetM,calibrated:true,tick:v.tick}));
- let observation=previous,transition=null;
+ let observation=previous,transition=null,hm=null;
  if(v.tick===0)check(command===null);
  else{
   check(command?.kind==='advance'&&command.expectedRevision===previous.revision);
-  transition=world.step(copy(command));observation=transition.observation;
+  if(bundle.navigationProfile==='hm-v1'){hm=advanceHM(world,{representation:v,locomotion:l,bindings:bundle.bindings,scope:bundle.scope,offsetM:bundle.offsetM,command});transition=hm.transition;}
+  else transition=world.step(copy(command));observation=transition.observation;
  }
- const data=materialLocomotionBatch({representation:v,locomotion:l,observation,bindings:bundle.bindings,scope:bundle.scope,offsetM:bundle.offsetM,calibrated:true,barrier:v.tick,...(transition?{previous,transition,command}:{})});
+ const data=hm?.data??materialLocomotionBatch({representation:v,locomotion:l,observation,bindings:bundle.bindings,scope:bundle.scope,offsetM:bundle.offsetM,calibrated:true,barrier:v.tick,...(transition?{previous,transition,command}:{})});
  z.stepWithExternalLocomotion(data.batch);
  const next=z.representation();check(next.tick===v.tick+1);
  const lifecycle=z.biologicalEvents(v.tick),changes=z.biologicalChanges(v);
  const biological=bio.apply({view:next,lifecycle,changes});
- const checkpoint=captureMotus({zeta:z,world,biological:bio,physicalPort:deps.physicalPort,scope:bundle.scope,offsetM:bundle.offsetM,bindings:bundle.bindings});
- const navigation={requests,feedback:transition?requests.map(r=>directionalFeedback(r,previous,transition,command)):[]};
+ const checkpoint=captureMotus({zeta:z,world,biological:bio,physicalPort:deps.physicalPort,scope:bundle.scope,offsetM:bundle.offsetM,bindings:bundle.bindings,navigationProfile:bundle.navigationProfile});
+ const navigation=hm?.navigation??{requests,feedback:transition?requests.map(r=>directionalFeedback(r,previous,transition,command)):[]};
  return copy({expected:{tick:bundle.tick,revision:bundle.revision},checkpoint,biological,mechanical:data.mechanical,navigation,receipt:transition?.receipt??null});
 }

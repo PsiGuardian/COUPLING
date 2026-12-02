@@ -35,7 +35,7 @@ export class DurableMotusStore{
    if(prior){check(prior.request===request);return JSON.parse(prior.result);}
    check(expectedDigest===head.digest);
    const candidate=prepareMotusTick(head.checkpoint,this.#deps,command);
-   const cp=candidate.checkpoint;check(candidate.expected.tick===head.checkpoint.tick&&candidate.expected.revision===head.checkpoint.revision&&cp.tick===head.checkpoint.tick+1&&cp.revision===head.checkpoint.revision+(head.checkpoint.tick===0?0:1)&&validateMotusBundle(cp,this.#deps));
+   const cp=candidate.checkpoint;check(candidate.expected.tick===head.checkpoint.tick&&candidate.expected.revision===head.checkpoint.revision&&cp.tick===head.checkpoint.tick+1&&cp.revision===head.checkpoint.revision+(head.checkpoint.tick===0?0:1+(candidate.navigation.admissions??[]).filter(r=>r.command).length)&&cp.navigationProfile===head.checkpoint.navigationProfile&&validateMotusBundle(cp,this.#deps));
    const raw=encode(cp),afterDigest=digest(raw),result={requestId,beforeDigest:head.digest,afterDigest,tick:cp.tick,revision:cp.revision,nativeReceiptId:candidate.receipt?.id??null,mechanical:candidate.mechanical,navigation:candidate.navigation};
    const changed=this.#db.prepare('UPDATE head SET digest=?,snapshot=? WHERE id=1 AND digest=?').run(afterDigest,raw,head.digest);check(changed.changes===1);
    this.#db.prepare('INSERT INTO receipts (requestId,request,result) VALUES (?,?,?)').run(requestId,request,encode(result));
