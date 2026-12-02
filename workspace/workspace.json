@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-OPTIMISATIO",
-  "milestone": "OPTIMISATIO — Performance client (candidat partiel)",
+  "workspace": "ARKHE-Workspace-STABILITAS",
+  "milestone": "STABILITAS — Correctifs interactifs et visuels",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.46",
+      "version": "0.0.47",
       "path": "ARKHE"
     },
     "ZETA": {
