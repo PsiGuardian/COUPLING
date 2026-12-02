@@ -67,23 +67,31 @@ export function transactionProvenance(entry,{intentId,resultId,intentTime,result
 }
 // One observer's sensor boundary. No audit IDs, parent edges, source providers, or Psi labels
 // enter the DTO. The trusted sensor supplies measured signals and local episode labels.
+// v2 admits typed local affordances and coordinates, never audit provenance.
+export function validSubjectiveKind(kind,signals,version=1){
+ if(![1,2].includes(version)||typeof kind!=='string'||!Array.isArray(signals))return false;
+ if(/^(witness|self)-(action|outcome):[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(kind))return true;
+ if(version!==2)return false;
+ if(/^affordance:[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(kind))return signals.length===1&&signals[0]?.name==='available-amount'&&token(signals[0].unit)&&Number.isFinite(signals[0].value)&&signals[0].value>=0&&Number.isFinite(signals[0].sigma)&&signals[0].sigma>=0;
+ return kind==='site-position:natura-world'&&signals.length===2&&['x','z'].every(k=>signals.some(s=>s?.name===k&&s.unit==='m'&&Number.isFinite(s.value)&&s.sigma===0));
+}
 export class SubjectiveFeed{
- #observer;#sensor;#seq=0;#tick=-1;
- constructor(observer,sensor){check(typeof observer==='string'&&observer.length>0&&observer.length<=256&&typeof sensor==='function');this.#observer=observer;this.#sensor=sensor;}
+ #observer;#sensor;#version;#seq=0;#tick=-1;
+ constructor(observer,sensor,{version=1}={}){check(typeof observer==='string'&&observer.length>0&&observer.length<=256&&typeof sensor==='function'&&[1,2].includes(version));this.#observer=observer;this.#sensor=sensor;this.#version=version;}
  sample(tick,measurements){
   check(nat(tick)&&tick>this.#tick&&Array.isArray(measurements)&&measurements.length<=4096);
   let seq=this.#seq;const out=[];
   for(const measurement of measurements){
    const r=this.#sensor(copy(measurement),{observer:this.#observer,tick});if(r===null)continue;
-   check(r&&token(r.subject)&&!r.subject.startsWith('native-vital:')&&typeof r.kind==='string'&&/^(witness|self)-(action|outcome):[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(r.kind)&&Array.isArray(r.signals)&&r.signals.length<=16);
+   check(r&&token(r.subject)&&!r.subject.startsWith('native-vital:')&&!r.subject.startsWith('agency:')&&Array.isArray(r.signals)&&r.signals.length<=16&&validSubjectiveKind(r.kind,r.signals,this.#version));
    const signals=Array.from(r.signals,s=>{check(token(s?.name)&&token(s.unit)&&Number.isFinite(s.value)&&Number.isFinite(s.sigma)&&s.sigma>=0);return {name:s.name,unit:s.unit,value:s.value,sigma:s.sigma};});
    check(new Set(signals.map(s=>s.name)).size===signals.length&&nat(++seq));
    out.push({id:'sense:'+seq,observer:this.#observer,subject:r.subject,kind:r.kind,tick,signals});
   }
   this.#seq=seq;this.#tick=tick;return out;
  }
- snapshot(){return {version:1,observer:this.#observer,sequence:this.#seq,tick:this.#tick};}
- static restore(s,sensor){check(s?.version===1&&nat(s.sequence)&&(s.tick===-1||nat(s.tick))&&(s.tick!==-1||s.sequence===0));const f=new SubjectiveFeed(s.observer,sensor);f.#seq=s.sequence;f.#tick=s.tick;return f;}
+ snapshot(){return {version:this.#version,observer:this.#observer,sequence:this.#seq,tick:this.#tick};}
+ static restore(s,sensor){check([1,2].includes(s?.version)&&nat(s.sequence)&&(s.tick===-1||nat(s.tick))&&(s.tick!==-1||s.sequence===0));const f=new SubjectiveFeed(s.observer,sensor,{version:s.version});f.#seq=s.sequence;f.#tick=s.tick;return f;}
 }
 
 // Append the recovery observation without replacing the original uncertain record.

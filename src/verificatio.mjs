@@ -1,3 +1,4 @@
+import {validSubjectiveKind} from './causalitas.mjs';
 // VERIFICATIO: independent diagnostics over supplied native witnesses, not a simulator.
 const check=(b,m)=>{if(!b)throw Error('VERIFICATIO '+m);};
 const nat=x=>Number.isSafeInteger(x)&&x>=0;
@@ -79,9 +80,9 @@ export function auditRepresentation(view,native){
  }
  return {status:'verified',organisms:seen.size,tick:view.tick};
 }
-export function auditSubjectiveBatch(rows,{observer,tick,previousSequence=0}={}){
- check(text(observer)&&nat(tick)&&nat(previousSequence)&&Array.isArray(rows),'subjective envelope');
+export function auditSubjectiveBatch(rows,{observer,tick,previousSequence=0,version=1}={}){
+ check(text(observer)&&nat(tick)&&nat(previousSequence)&&Array.isArray(rows)&&[1,2].includes(version),'subjective envelope');
  let sequence=previousSequence;
- for(const r of rows){check(allowed(r,['id','observer','subject','kind','tick','signals'])&&r.observer===observer&&r.tick===tick&&nat(++sequence)&&r.id==='sense:'+sequence&&text(r.subject)&&!r.subject.startsWith('native-vital:')&&typeof r.kind==='string'&&/^(witness|self)-(action|outcome):[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(r.kind)&&Array.isArray(r.signals)&&r.signals.length<=16,'subjective identity/fields');const names=new Set();for(const s of r.signals){check(allowed(s,['name','unit','value','sigma'])&&text(s.name)&&text(s.unit)&&finite(s.value)&&finite(s.sigma)&&s.sigma>=0&&!names.has(s.name),'subjective signal');names.add(s.name);}}
+ for(const r of rows){check(allowed(r,['id','observer','subject','kind','tick','signals'])&&r.observer===observer&&r.tick===tick&&nat(++sequence)&&r.id==='sense:'+sequence&&text(r.subject)&&!r.subject.startsWith('native-vital:')&&!r.subject.startsWith('agency:')&&Array.isArray(r.signals)&&r.signals.length<=16&&validSubjectiveKind(r.kind,r.signals,version),'subjective identity/fields');const names=new Set();for(const s of r.signals){check(allowed(s,['name','unit','value','sigma'])&&text(s.name)&&text(s.unit)&&finite(s.value)&&finite(s.sigma)&&s.sigma>=0&&!names.has(s.name),'subjective signal');names.add(s.name);}}
  return {status:'verified',sequence,count:rows.length};
 }
