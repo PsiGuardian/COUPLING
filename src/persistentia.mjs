@@ -53,3 +53,26 @@ export function saveBundle(store,bundle,options){
  const result=store.commit(copy(bundle));check(!result||typeof result.then!=='function');
  return {scope:p.scope,barrier:p.barrier,sha256:bundle.sha256};
 }
+
+// Explicit, one-step migration per component. Native validators own the old and new schemas.
+export function migrateBundle(bundle,{from,to,migrations}){
+ const old=verifyBundle(bundle,from),ports=specs(to.ports);
+ check(to.scope===from.scope&&ports.length===old.components.length&&Array.isArray(migrations)&&migrations.length<=ports.length);
+ const table=new Map();
+ for(const m of migrations){check(id(m?.id)&&semver(m.from)&&semver(m.to)&&m.from!==m.to&&typeof m.migrate==='function'&&!table.has(m.id));table.set(m.id,m);}
+ const components=old.components.map((c,i)=>{
+  const p=ports[i],m=table.get(c.id);check(p.id===c.id);
+  if(p.version===c.version){check(!m);return c;}
+  check(m&&m.from===c.version&&m.to===p.version);table.delete(c.id);
+  return {id:c.id,version:p.version,state:copy(m.migrate(copy(c.state)))};
+ });
+ check(table.size===0);
+ const payload={schema:1,scope:old.scope,barrier:old.barrier,components};
+ const migrated={payload,sha256:digest(encode(payload))};verifyBundle(migrated,to);return migrated;
+}
+// Archive migration writes a separate destination. Never overwrite the source checkpoint.
+export function saveMigratedBundle(store,bundle,options){
+ check(typeof store?.load==='function'&&typeof store.commit==='function');
+ const old=store.load();check(old?.version===1&&Array.isArray(old.entries)&&old.entries.length===0);
+ return saveBundle(store,bundle,options);
+}

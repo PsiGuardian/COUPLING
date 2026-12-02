@@ -51,5 +51,6 @@ export class DurableIntentLedger{
   const terminal=new Map(this.#rows);terminal.set(id,{intent:row.intent,state:'terminal',result});
   await this.#commit(terminal);this.#receipts.add(key);return copy(result);
  });}
+ checkpoint(){return this.#serial(()=>{check(!this.#broken);return copy({version:1,entries:[...this.#rows.values()]});});}
  inspect(id){return this.#serial(()=>{check(!this.#broken);return copy(this.#rows.get(id)??null);});}
 }

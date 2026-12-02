@@ -1,3 +1,4 @@
+import {captureBundle,restoreBundle} from '../../src/persistentia.mjs';
 import {ProvenanceGraph,transactionProvenance,SubjectiveFeed,recordRecovery} from '../../src/causalitas.mjs';
 import {mkdtempSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
@@ -38,6 +39,24 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  const interrupted=await DurableIntentLedger.open(failing,deps);await assert.rejects(interrupted.submit(second));assert.equal(world.nativeState().revision,2);
  physicalStore.close();physicalStore=openFileJournal(path);
  const recoveredWorld=new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'world:transactio'});
+ // Capture the pending journal and physical revision together under the quiescent test barrier.
+ const pendingLedger=await DurableIntentLedger.open(store,deps),pendingSnapshot=await pendingLedger.checkpoint();
+ const bundleOptions={scope:'world:transactio',readBarrier:()=>recoveredWorld.nativeState().revision,ports:[
+  {id:'hydros',version:'1.0.0',capture:()=>h.physicalWorldPort.checkpoint(recoveredWorld.nativeState()),validate:(s,b)=>h.physicalWorldPort.restore(s).revision===b,restore:s=>new CoupledPhysicalObservationWorld(bridge,{scope:'world:transactio',state:h.physicalWorldPort.restore(s)})},
+  {id:'journal',version:'1.0.0',capture:()=>pendingSnapshot,validate:s=>s.version===1&&Array.isArray(s.entries),restore:(s,prior)=>{
+   const p=materialProvider({provider:'hydros',world:prior.get('hydros'),currentTick:()=>2,actorBinding:r=>r.key===actor.key?'agent':null});
+   let journal=structuredClone(s);const saved={load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}};
+   return {provider:p,ledger:new DurableIntentLedger(saved,{...deps,resolvers:new Map([['zeta',r=>r],['hydros',p.resolve]]),executors:new Map([['hydros',()=>{throw Error('recovery cannot dispatch');}]])},s)};
+  }}
+ ]};
+ const bundle=captureBundle(bundleOptions),aggregate=restoreBundle(bundle,bundleOptions).instances;
+ const restoredPair=aggregate.get('journal'),restoredPhysical=aggregate.get('hydros');
+ assert.equal((await restoredPair.ledger.submit(second)).status,'uncertain');
+ const bundleReceipt=await restoredPair.ledger.reconcile(second.id,restoredPair.provider.reconcile);
+ assert.equal(bundleReceipt.data.nativeReceipt.revision,2);
+ assert.deepEqual(restoredPhysical.nativeState(),recoveredWorld.nativeState());
+ assert.equal(restoredPhysical.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
+
  const recoveredProvider=materialProvider({provider:'hydros',world:recoveredWorld,currentTick:()=>2,actorBinding:r=>r.key===actor.key?'agent':null});
  const recovery=await DurableIntentLedger.open(store,deps);
  const uncertain=await recovery.submit(second);assert.equal(uncertain.status,'uncertain');const graph=new ProvenanceGraph('world:transactio');graph.appendBatch(transactionProvenance({intent:second,state:'terminal',result:uncertain},{intentId:'intent2',resultId:'uncertain2',intentTime:1,resultTime:2}));const confirmed=await recovery.reconcile(second.id,recoveredProvider.reconcile);
