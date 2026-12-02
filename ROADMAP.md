@@ -32,3 +32,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État de publication CAUSALITAS
 0.6.0 publié : [commit 9695f40](https://github.com/PsiGuardian/COUPLING/commit/9695f40a2160972ed91a281eddf72c5e004a00d0). CI complète du candidat réussie (1 315 exécutions sans échec). Trois recettes ciblées post-promotion réussies (5/5, 5/5, 6/6), manifeste de 504 fichiers vérifié ; job global post-promotion non terminé au dernier contrôle. [Rapport CI](https://github.com/PsiGuardian/COUPLING/actions/runs/46843459393). [Rapport et limites](contracts/causalitas-v1-candidate.md). Prochain jalon autonome : 0.7.0 PERSISTENTIA. Les nouveaux parcours restent opt-in ; aucune activation en jeu ou découverte technologique générale n'est présumée.
+
+### État du candidat PERSISTENTIA
+0.7.0 candidat sur main : [commit 11fedf7](https://github.com/PsiGuardian/COUPLING/commit/11fedf71e9d0a2a4bd215a5a808f1b564aea6ed9), [CI 1332/1332](https://github.com/PsiGuardian/COUPLING/actions/runs/46845763094), [rapport et condition de promotion](contracts/persistentia-v1-candidate.md). Les quatre jobs du candidat sont réussis. Promotion conditionnée à la synchronisation des métadonnées ARKHÉ et à la CI de la composition finale. Prochain jalon après promotion : 0.8.0 SCALABILITAS.
