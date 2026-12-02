@@ -7,7 +7,7 @@
       "path": "ARKHE"
     },
     "ZETA": {
-      "version": "1.21.0",
+      "version": "1.22.0",
       "path": "ZETA"
     },
     "HYDROS": {
@@ -20,7 +20,7 @@
     }
   },
   "coupling": {
-    "version": "0.5.0",
+    "version": "0.6.0",
     "path": "Coupling",
     "contracts": {
       "matter": 1,
