@@ -38,3 +38,6 @@ Préserver les contrats AETAS et historiques. Recette pierres/boue : distinguer 
 
 ### État du candidat SCALABILITAS
 0.8.0 candidat sur main : [commit e2afb0b](https://github.com/PsiGuardian/COUPLING/commit/e2afb0b115cec832b8ae1f1f349d5cc7d67197eb), [CI 1342/1342](https://github.com/PsiGuardian/COUPLING/actions/runs/46847639098), [rapport](contracts/scalabilitas-v1-candidate.md). Budgets natifs, indexation, graphe optimisé, transmission différentielle et workers CPU de lecture validés. Promotion après PERSISTENTIA et synchronisation de la composition de référence. Prochain jalon autonome après promotion : 0.9.0 VERIFICATIO.
+
+### État du candidat VERIFICATIO
+0.9.0 candidat sur main : [commit 12f7fa6](https://github.com/PsiGuardian/COUPLING/commit/12f7fa6844aa10e441d058e6bcb118f8e7456986), [CI 1347/1347](https://github.com/PsiGuardian/COUPLING/actions/runs/46849992983), [rapport](contracts/verificatio-v1-candidate.md). Six jobs réussis, 23 tests ciblés, 511 empreintes runtime. Promotion après PERSISTENTIA et SCALABILITAS et synchronisation de la composition de référence. Prochain jalon autonome après promotion : 1.0.0 UNIVERSALIS.
