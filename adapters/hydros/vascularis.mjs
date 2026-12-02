@@ -72,5 +72,17 @@ export function connectVascularis(hydros){
   for(const a of old.regions)if(a.bodyId!==to)req(equal(a,next.regions.find(b=>b.bodyId===a.bodyId)),'repair region scope');
   return copy({version:1,status:'prepared-not-published',expectedRevision,command,state:r.state,receipt:r.receipt,observation:next});
  }
- return Object.freeze({version:1,observe,plan,prepare,observeRegional,prepareAllocation,observeRepair,prepareRepair});
+ function observeIntegrity(state,networkId){
+  req(hydros.aeternitasPort?.version===1&&typeof hydros.aeternitasPort.observe==='function','native AETERNITAS port required');
+  const native=hydros.aeternitasPort.observe(copy(state),networkId),network=observe(state,networkId),repair=observeRepair(state,networkId);
+  req(equal(native,network.aeternitas)&&native.actorId===repair.actorId&&native.physicalTimeS===repair.physicalTimeS&&native.regions.length===repair.regions.length&&new Set(native.regions.map(r=>r.bodyId)).size===native.regions.length&&native.regions.every(a=>{const b=repair.regions.find(b=>b.bodyId===a.bodyId);return b&&a.integrityPPM===b.integrityPPM&&a.damage===b.damage&&a.remainingWorkUJ===b.remainingWorkUJ;}),'native integrity correlation');
+  return copy(native);
+ }
+ function prepareRestoration(input){
+  const before=observeIntegrity(input.state,input.networkId),r=prepareRepair(input),after=observeIntegrity(r.state,input.networkId),target=after.regions.find(a=>a.bodyId===input.to),prior=before.regions.find(a=>a.bodyId===input.to);
+  req(target&&prior&&target.integrityPPM-prior.integrityPPM===r.receipt.result.pointsRestored&&target.motorPPM>=prior.motorPPM&&target.vascularPPM>=prior.vascularPPM,'native restoration response');
+  for(const a of before.regions)if(a.bodyId!==input.to){const b=after.regions.find(b=>b.bodyId===a.bodyId);req(b&&b.integrityPPM===a.integrityPPM&&b.motorPPM===a.motorPPM&&b.vascularPPM===a.vascularPPM,'native restoration scope');}
+  return copy({...r,capacityBefore:before,capacityAfter:after});
+ }
+ return Object.freeze({version:1,observe,plan,prepare,observeRegional,prepareAllocation,observeRepair,prepareRepair,observeIntegrity,prepareRestoration});
 }

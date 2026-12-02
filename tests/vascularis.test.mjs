@@ -40,3 +40,7 @@ test('REGENERATIO bridge delegates repair and rejects inconsistent native witnes
  const native=h.cinematicaPhysicalWorldPort.step;h.cinematicaPhysicalWorldPort.step=(s,c)=>{const a=native(s,c);a.receipt.result.repairWorkUJ++;return a;};
  assert.throws(()=>api.prepareRepair(input),/native integrity/);assert.deepEqual(s,before);
 });
+
+test('AETERNITAS bridge requires the native observation port',()=>{
+ const {s,h}=fixture();assert.throws(()=>connectVascularis(h).observeIntegrity(s,'n'),/native AETERNITAS/);
+});
