@@ -5,6 +5,8 @@ on:
     paths:
       - 'adapters/hydros/vascularis.mjs'
       - 'adapters/hydros/perturbatio.mjs'
+      - 'adapters/hydros/transfiguratio.mjs'
+      - 'tests/integration/transfiguratio-native.test.mjs'
       - 'tests/vascularis.test.mjs'
       - 'tests/integration/vascularis-native.test.mjs'
       - '.github/workflows/vascularis.yml'
@@ -25,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/HYDROS
-          ref: 5377ba6f109ddaf17b540c23d34d7daa00e5db31
+          ref: a701b57dac165ca23a6b9a85d5e5bd7e948b87db
           path: HYDROS
           persist-credentials: false
       - uses: actions/checkout@v4
@@ -46,7 +48,7 @@ jobs:
           ref: 0bdf0b24dffc59703f637b4fd8089a6ec040122b
           path: ARKHE
           persist-credentials: false
-      - run: node --test ARKHE/tests/physical-psi-client.test.js COUPLING/tests/vascularis.test.mjs COUPLING/tests/integration/vascularis-native.test.mjs HYDROS/tests/pulsatio.test.js HYDROS/tests/perfusio.test.js HYDROS/tests/regeneratio.test.js HYDROS/tests/aeternitas.test.js HYDROS/tests/perturbatio.test.js
+      - run: node --test ARKHE/tests/physical-psi-client.test.js COUPLING/tests/vascularis.test.mjs COUPLING/tests/integration/vascularis-native.test.mjs HYDROS/tests/pulsatio.test.js HYDROS/tests/perfusio.test.js HYDROS/tests/regeneratio.test.js HYDROS/tests/aeternitas.test.js HYDROS/tests/perturbatio.test.js HYDROS/tests/transfiguratio.test.js COUPLING/tests/integration/transfiguratio-native.test.mjs
         env:
           VAS_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           VAS_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS

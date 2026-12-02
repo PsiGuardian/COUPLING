@@ -33,6 +33,7 @@
     "./physical-observation": "./src/physical-observation.mjs",
     "./cooperatio": "./adapters/zeta/cooperatio-transport.mjs",
     "./vascularis": "./adapters/hydros/vascularis.mjs",
-    "./perturbatio": "./adapters/hydros/perturbatio.mjs"
+    "./perturbatio": "./adapters/hydros/perturbatio.mjs",
+    "./transfiguratio": "./adapters/hydros/transfiguratio.mjs"
   }
 }
