@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/MORPHOS
-          ref: 1fb9bc8b96c6a7acd61f656bfaa533965aaa5360
+          ref: 4c97d26d17bff761abe0fd9e9e5e39d17095e987
           path: MORPHOS
           persist-credentials: false
       - run: node --test MORPHOS/tests/ontogenesis.test.js Coupling/tests/integration/ontogenesis-native.test.mjs
