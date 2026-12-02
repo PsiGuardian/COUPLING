@@ -168,6 +168,7 @@
     "Coupling/adapters/hydros/front-geometry.js": "9984c2adec523441b327abe1f3823172d6a9999ed374021e80fec61b047af317",
     "Coupling/adapters/hydros/habitat-visual.js": "754466a5e24f49077a067f20c4dd699989b6beb8e945a43a8472823161a26997",
     "Coupling/adapters/hydros/matter-port.js": "4ca7e2b824dbe06476a65c9b18084635124fb3e9c111a0901e0fd39a600bd728",
+    "Coupling/adapters/hydros/mechanical-anatomy.mjs": "d0d5d9630d98ad73215d3157f0162c55366b870d688442e236701391fdb9406a",
     "Coupling/adapters/hydros/physical-observation.mjs": "c743b3a51076ca0764378cb5bf47a82d25e76dda7b70c9c3e9c22b1cd0d3afba",
     "Coupling/adapters/hydros/shared-mechanics.mjs": "74b34f290401bc24e915a210eeff449caca63c96012629abd142378822ee221f",
     "Coupling/adapters/morphos/anatomia-port.js": "8fe85147a4e93ecaaecf27d9baa8b64342156210463997842e1bf82987f1d537",
