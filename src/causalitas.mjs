@@ -25,14 +25,21 @@ export class ProvenanceGraph{
   check(existing.size+pending.size<=this.#limit);
   // Validate all explicit edges before mutation. No edge is inferred from proximity.
   for(const r of pending.values())for(const id of r.parents){const p=existing.get(id)??pending.get(id);check(p&&p.timeQuanta<=r.timeQuanta);}
-  const staged=new Map(existing),ordered=[];
-  while(pending.size){
-   const min=Math.min(...Array.from(pending.values(),r=>r.timeQuanta));
-   const ready=[...pending.values()].filter(r=>r.timeQuanta===min&&r.parents.every(id=>staged.has(id))).sort((a,b)=>compare(a.provider,b.provider)||compare(a.id,b.id));
-   check(ready.length>0);
-   for(const r of ready){staged.set(r.id,r);pending.delete(r.id);ordered.push(r);}
+  // Group by timestamp and topological wave, preserving original ordering exactly.
+  const groups=new Map(),children=new Map(),degree=new Map(),ordered=[];
+  for(const r of pending.values()){
+   const group=groups.get(r.timeQuanta)??[];group.push(r);groups.set(r.timeQuanta,group);
+   let count=0;for(const id of r.parents){const p=pending.get(id);if(p&&p.timeQuanta===r.timeQuanta){count++;const a=children.get(id)??[];a.push(r);children.set(id,a);}}
+   degree.set(r.id,count);
   }
-  this.#rows=staged;if(ordered.length)this.#last=ordered.at(-1).timeQuanta;return copy(ordered);
+  for(const time of [...groups.keys()].sort((a,b)=>a-b)){
+   const group=groups.get(time);let ready=group.filter(r=>degree.get(r.id)===0),visited=0;
+   while(ready.length){ready.sort((a,b)=>compare(a.provider,b.provider)||compare(a.id,b.id));const next=[];for(const r of ready){ordered.push(r);visited++;for(const child of children.get(r.id)??[]){const d=degree.get(child.id)-1;degree.set(child.id,d);if(d===0)next.push(child);}}ready=next;}
+   check(visited===group.length);
+  }
+  // All validation completes before the first mutation.
+  for(const r of ordered)existing.set(r.id,r);
+  if(ordered.length)this.#last=ordered.at(-1).timeQuanta;return copy(ordered);
  }
  appendConfirmedBatch(snapshot,input,{maxAgeQuanta=0}={}){
   check(Array.isArray(input)&&nat(maxAgeQuanta));
@@ -45,7 +52,7 @@ export class ProvenanceGraph{
  }
  get(id){return copy(this.#rows.get(id)??null);}
  snapshot(){return {version:1,scope:this.#scope,limit:this.#limit,rows:copy([...this.#rows.values()])};}
- static restore(s){check(s?.version===1&&Array.isArray(s.rows));const g=new ProvenanceGraph(s.scope,{limit:s.limit});for(const r of s.rows)check(g.appendBatch([r]).length===1);return g;}
+ static restore(s){check(s?.version===1&&Array.isArray(s.rows));const g=new ProvenanceGraph(s.scope,{limit:s.limit});check(s.rows.length<=g.#limit);for(const raw of s.rows){const r=normalize(raw);check(!g.#rows.has(r.id)&&r.timeQuanta>=g.#last&&r.parents.every(id=>g.#rows.has(id)&&g.#rows.get(id).timeQuanta<=r.timeQuanta));g.#rows.set(r.id,r);g.#last=r.timeQuanta;}return g;}
 }
 // Correlation of durable records. Caller maps native clocks to the shared time grid.
 // A recovered receipt is an observation at recovery time, not an invented physical timestamp.

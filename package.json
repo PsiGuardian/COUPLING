@@ -14,7 +14,8 @@
     "test:providers": "node --test tests/integration/contractus-native.test.mjs tests/integration/temporis-native.test.mjs tests/integration/representation-native.test.mjs tests/integration/causalitas-native.test.mjs tests/integration/persistentia-native.test.mjs",
     "test:temporal": "node --test tests/temporis.test.mjs",
     "test:transactio": "node --test tests/transactio.test.mjs",
-    "test:causalitas": "node --test tests/causalitas.test.mjs"
+    "test:causalitas": "node --test tests/causalitas.test.mjs",
+    "benchmark:scalabilitas": "node benchmarks/scalabilitas.mjs"
   },
   "license": "MIT"
 }

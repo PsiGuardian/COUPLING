@@ -15,6 +15,7 @@ jobs:
       - run: python3 Coupling/workspace/assemble.py
       - run: node tools/versions.mjs --check
       - run: node tools/test-workspace.mjs
+      - run: npm --prefix Coupling run benchmark:scalabilitas -- 10000
   provider-recipe:
     runs-on: ubuntu-latest
     steps:
