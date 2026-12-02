@@ -1,0 +1,47 @@
+# COUPLING — Revue HYDROS et registre d'intégration R2
+2 décembre 2026. Revue technique de source, préliminaire aux recettes croisées du lot FLUIDITAS. Références immuables : HYDROS 67d4edee69091cb558caeabc081063e2a4e52eca (package 1.1.1), MORPHOS 8eca4f9d5cea4bd4f3dbed79975cd87664355142 (1.1.7), ARKHE 89184f962f9befab02ba138829a009acf1b12efe, COUPLING 40d0f53afb2e571230a750efd239dd3307f6bf8f. Les expérimentations natives ne sont pas des capacités déjà activées dans ARKHE. Les versions et timelines restent indépendantes.
+## 1. Delta d'autorité
+Le workspace actif utilise encore HYDROS 1.0.14 (0ced163b764c6951fcffbd4337639571aec25cc2) ; les recettes isolées de PHYSICAL OBSERVATION v1–v5 et CINEMATICA ont des pins distincts. La distribution 1.1.1 est une correction du périmètre stable CONTACT 1.1.0, pas une promotion universelle de MANIPULATION. Le port observation v5 est une enveloppe matérielle transactionnelle autour de la mécanique CINEMATICA v8. Ne pas confondre numéros de port, version de checkpoint et version de package.
+
+| Domaine | Capacité native publiée | Limite de composition |
+|---|---|---|
+| CONTACT / CONVEX | CCD linéaire, manifolds, convexes, inerties, monde physique v2 | CCD rotationnel exact, empilements longs et remeshing conservatif ouverts |
+| MANIPULATION / CINEMATICA | Préhension v3/v4, acteurs/segments et joints v5, contractions financées, réactions de contact | Pas de correspondance biologique ou anatomie implicite ; préhension ne prouve pas port |
+| LOCOMOTIO / STABILITAS | Contrôleurs v1/v2/v3, témoins mesurés et récupération bornée, direction, terrain support plan et rampe | Mécanismes réduits, pas de bipède humain calibré ; obstacles/terrain général non qualifiés |
+| EFFICIENTIA / NUCLEUS / ACCELERATOR / CONTINUUM / EQUILIBRIUM | Topologie compilée, îlots, exactSleep, noyaux JS/WASM/SIMD, workers expérimentaux, corrections temporelles | Chaque combinaison a un domaine admissible ; budgets et rejeu à tester ; contexte de cache non persistant |
+| PERPETUITAS | Steering et feedback d'appui, ensemble de 1–8 mondes isolés | Pas de collision inter-mondes ; 23/256–4096 pas du candidat initial ; ancien 247/256 avec gains historiques |
+| HOMOEOSTASIS / ARTICULATIO / AEQUILIBRIUM / COHAERENTIA / DIRECTIO | Pistes latérales et yaw, appuis mesurés, ordonnancement adaptatif, corrections bornées | Record huit moteurs rapporté 90 pas ; seuils non relâchés, pas de garantie de marche durable |
+| CONCORDIA / ADAPTATIO / OPTIMUM | Répartition d'effort, adaptation locale, essais de cycles | Pas de preuve causale ni d'amélioration uniforme ; gains expérimentaux |
+| IDENTITAS / PRAEVISIO | Identification différentielle et rollouts natifs hors état vivant, propositions bornées | Coût des résolutions fantômes à budgéter ; pas de Jacobienne continue ni garantie de stabilité |
+| AUTONOMIA v1 | Superviseur réactif/prédictif avec crédits ; stepShared avance un seul monde CINEMATICA commun, partitions et budgets séparés | 1–8 groupes, toutes masses mobiles partitionnées, joints intra-groupe, aucun grip/wrench externe, commandes de contraction fournies par hôte ; pas de phase STABILITAS ni marche partagée |
+| VITALIS / CIRCULATIO / RHYTHMOS | Transport conservatif et coûts contractiles natifs du profil historique | Pas de seconde activation dans COUPLING ; budget micro-réserve != joules ; AETAS demeure candidat |
+| FORM II / TERRAIN / TEXTILIS / HYDRAULICS | Transformations orthogonales et slots/colonnes, probes d'appui ; exigences FORM II reçues | Découpe oblique, remeshing, cavités, récipients orientés, tissu et collisions de vêtements encore dépendants de contrats natifs |
+
+Sources : [release 1.1.1](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/RELEASE-1.1.1.md), [CINEMATICA](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/CINEMATICA-PHYSICAL-WORLD-v5.md), [PERPETUITAS](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/PERPETUITAS-VALIDATION.md), [CONCORDIA](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/CONCORDIA-v1.md), [PRAEVISIO](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/PRAEVISIO-v1.md), [AUTONOMIA](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/AUTONOMIA-v1.md), [FORM II](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/FORM-II-INTEROPERABILITY.md), [backlog physique](https://github.com/PsiGuardian/HYDROS/blob/67d4edee69091cb558caeabc081063e2a4e52eca/docs/PHYSICAL-BACKLOG.md).
+Dernières recettes AUTONOMIA [native](https://github.com/PsiGuardian/HYDROS/actions/runs/46934759592) et [qualification](https://github.com/PsiGuardian/HYDROS/actions/runs/46934759761) non terminées au relevé. Les résultats des rapports sont historiques, non une nouvelle exécution. Le record de 247 pas appartient au mécanisme antérieur, pas aux mécanismes à huit moteurs.
+
+## 2. Référentiel COUPLING R2 — tâches restantes
+P0 intégrité et prérequis, P1 capacités, P2 qualification/optimisation. Aucun état de validation ne change avant exécution. Ce registre complète les contrats SYNCHRONIA, CONCORDIA, ACTIO, TRANSACTIO, PERSISTENTIA, FABER et STRUCTURA existants, sans les réimplémenter.
+
+| ID | Priorité | Développement | Critère de sortie |
+|---|---|---|---|
+| CP-01 | P0 | Matrice des fournisseurs 1.0.14/1.1.1 et candidats à SHA fixe | Audit exact des API/versions, scripts et domaine ; aucun pin stable changé avant recette complète |
+| CP-02 | P0 | Recette physique v1–v5 sur HYDROS actuel | Rejouer les tests v1–v5 et deltas, refus, états, stocks, nouveaux ports ; conserver historique |
+| CP-03 | P0 | AUTONOMIA / CINEMATICA commun, adaptateur injecté | Une seule avance native partagée, groupes exhaustifs, aucune commande hors groupe, collisions croisées et budgets natifs ; refus des grips non supportés |
+| CP-04 | P0 | Barrière UNIQUE via UNIVERSALIS/TEMPORIS/TRANSACTIO | Ticks ZETA, temps physique et révisions séparés ; pas de double step, journal des refus/commit/observation ; après interruption restaurer l'état natif |
+| CP-05 | P0 | Registre CONCORDIA/SYNCHRONIA des organismes et segments | Lier organisme/acteur/corps/attache, calibration de repères et cycle de vie ; pas d'alignement par téléportation |
+| CP-06 | P0 | Anatomie mécanique native et interface contrôleur | Recevoir topologies admissibles des propriétaires ; masse/inertie, fonds et joints cohérents ; locomotion physique partagée reste bloquée sans port de phase commune |
+| CP-07 | P1 | Admission intention ZETA -> commande native | Distinguer proposition, admission, exécution mesurée et échec ; aucun objectif ne crée une force/pose |
+| CP-08 | P1 | Observations locomotrices et supervision | Conserver appui, phase, dérive, effort, refus, risque, crédits et provenance ; pas de conversion réserve/J ; l'appel de prédiction ne modifie pas le monde vivant |
+| CP-09 | P1 | Route et terrain | Consommer probes support et candidats de trajectoire ; refus si terrain/geste hors contrat ; pas de navigation abstraite substituée au mouvement physique |
+| CP-10 | P1 | Préhensions, outils et constructions | Réutiliser ACTIO/FABER/STRUCTURA ; vraie transaction de matière v5, reçu/observation cohérents ; combiner monde partagé et grips seulement après contrat HYDROS |
+| CP-11 | P1 | Observatoire / flux navigateur | Publier frame STRUCTURA et physiologie à barrière confirmée ; MORPHOS seul projette ; pas de seconde scène physique |
+| CP-12 | P0 | Persistance complète | Enveloppe PERSISTENTIA avec native checkpoint, ledger et mémoire superviseur, barrières et associations ; caches WASM/rig recréés, pas de replay dupliqué |
+| CP-13 | P1 | VITALIS/CIRCULATIO/RHYTHMOS/AETAS | Observer le sweep existant, réconcilier coûts une fois, préserver null ; AETAS après fournisseur validé et profil versionné, pas de limite d'âge intrinsèque |
+| CP-14 | P1 | Transformations, terrain, liquides, textiles | Négocier reçus avant/après, conservation et géométries natives ; attente des lois/ports ouverts ; aucune fabrication graphique |
+| CP-15 | P2 | Budget d'exécution natif | NUCLEUS/CONTINUUM/ACCELERATOR en candidats séparés, mesure des coûts et déterminisme ; crédits AUTONOMIA ne sont pas millisecondes |
+| CP-16 | P2 | Qualification multi-organismes et longue durée | Scénarios reproductibles, 256/1024/4096 pas réels, refus comptés comme limites, changement de terrain, contacts, conservation ; aucune promesse de temps réel |
+| CP-17 | P2 | Recette ARKHÉ et promotion indépendante | Actualisation physique/rendu, performance CPU/GPU, reprise sur disque, matériel desktop/mobile, manifeste exact et tests natifs ; version stable seulement après les gates |
+
+## 3. Dépendances explicites
+Priorité CP-01 à CP-05, puis les contrats de corps/locomotion (CP-06), avant admission d'intentions en monde partagé. Un port stepShared permet déjà une recette de collision commune réduite, mais l'association à STABILITAS ou à une population vivante ne peut pas être déclarée réalisée. AETAS et transformations restent parallèles. Les versions stables actuelles et les profils de sauvegarde sont maintenus jusqu'à recette. FLUIDITAS doit encore mesurer le rendu instancié, livrer STRUCTURA sur le véritable monde commun, persistance physique et test GPU matériel. Pas de feuille de route imposée aux développeurs natifs.
