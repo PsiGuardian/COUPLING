@@ -1,9 +1,9 @@
 {
-  "workspace": "ARKHE-Workspace-DOMINIUM",
-  "milestone": "DOMINIUM — Incarnation (candidat partiel)",
+  "workspace": "ARKHE-Workspace-MEMORIA",
+  "milestone": "MEMORIA — Bibliothèque des mondes (candidat partiel)",
   "frameworks": {
     "ARKHE": {
-      "version": "0.0.44",
+      "version": "0.0.45",
       "path": "ARKHE"
     },
     "ZETA": {
