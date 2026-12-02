@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "morphos": "8eca4f9d5cea4bd4f3dbed79975cd87664355142",
+  "providers": [
+    {
+      "id": "workspace",
+      "sha": "0ced163b764c6951fcffbd4337639571aec25cc2",
+      "packageVersion": "1.0.14",
+      "observations": [],
+      "role": "active-workspace"
+    },
+    {
+      "id": "contact-reference",
+      "sha": "cf4486030e4abfc0f2eca51b5fa1a8c2a79a4af7",
+      "packageVersion": "1.1.0",
+      "observations": [
+        1,
+        2
+      ],
+      "role": "historical-qualification-source"
+    },
+    {
+      "id": "current-candidate",
+      "sha": "d426e890924869cda29cc9c7b782054f45bba32d",
+      "packageVersion": "1.1.1",
+      "observations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "role": "experimental-candidate"
+    }
+  ],
+  "worldPorts": [
+    "physicalWorldPort",
+    "convexPhysicalWorldPort",
+    "dynamicPhysicalWorldPort",
+    "actuatedPhysicalWorldPort",
+    "cinematicaPhysicalWorldPort"
+  ],
+  "mechanicalVersions": [
+    1,
+    4,
+    5,
+    6,
+    8
+  ],
+  "candidatePorts": {
+    "cinematicaPort": [
+      1,
+      "create",
+      "step",
+      "observe",
+      "compileTopology"
+    ],
+    "locomotioPort": [
+      1,
+      "create",
+      "commands",
+      "step",
+      "observe"
+    ],
+    "eventLocomotioPort": [
+      2,
+      "create",
+      "commands",
+      "step",
+      "observe"
+    ],
+    "stabilitasPort": [
+      3,
+      "create",
+      "step",
+      "observe",
+      "commands"
+    ],
+    "terrainSupportPort": [
+      1,
+      "sample",
+      "foot",
+      "candidate"
+    ],
+    "efficientiaPort": [
+      1,
+      "compile",
+      "step",
+      "adaptiveStep"
+    ],
+    "perpetuitasEnsemblePort": [
+      1,
+      "create",
+      "step"
+    ],
+    "identitasPort": [
+      1,
+      "identify",
+      "remember"
+    ],
+    "praevisioPort": [
+      1,
+      "step",
+      "condition"
+    ],
+    "autonomiaPort": [
+      1,
+      "step",
+      "stepShared"
+    ],
+    "societasPort": [
+      1,
+      "create",
+      "observe",
+      "step"
+    ],
+    "coexistentiaPort": [
+      1,
+      "step",
+      "proximity"
+    ]
+  }
+}

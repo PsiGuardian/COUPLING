@@ -1,0 +1,63 @@
+name: COMPATIBILITAS CP-01 CP-02
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  provider-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: workspace
+            ref: 0ced163b764c6951fcffbd4337639571aec25cc2
+          - id: contact-reference
+            ref: cf4486030e4abfc0f2eca51b5fa1a8c2a79a4af7
+          - id: current-candidate
+            ref: d426e890924869cda29cc9c7b782054f45bba32d
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: ${{ matrix.ref }}
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/integration/hydros-provider-audit.test.mjs
+        env:
+          COMPAT_PROVIDER: ${{ matrix.id }}
+          COMPAT_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          COMPAT_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+          COMPAT_REPORT: ${{ github.workspace }}/provider-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: provider-audit-${{ matrix.id }}
+          path: provider-audit.json
+          if-no-files-found: error
+      - if: matrix.id != 'workspace'
+        run: node --test Coupling/tests/integration/hydros-observation-matrix.test.mjs Coupling/tests/integration/physical-observation-native.test.mjs Coupling/tests/integration/structura-v2-native.test.mjs
+        env:
+          COMPAT_PROVIDER: ${{ matrix.id }}
+          COMPAT_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
+          COMPAT_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+          HYDROS_OBSERVATION_ROOT: ${{ github.workspace }}/HYDROS
+          MORPHOS_OBSERVATION_ROOT: ${{ github.workspace }}/MORPHOS
+          HYDROS_STRUCTURA_ROOT: ${{ github.workspace }}/HYDROS
+          MORPHOS_STRUCTURA_ROOT: ${{ github.workspace }}/MORPHOS
+      - if: matrix.id == 'current-candidate'
+        run: node --test Coupling/tests/integration/convergence-constraints-native.test.mjs
+        env:
+          HYDROS_CONSTRAINT_ROOT: ${{ github.workspace }}/HYDROS
+          MORPHOS_CONSTRAINT_ROOT: ${{ github.workspace }}/MORPHOS
