@@ -1,3 +1,4 @@
+import {closedMatterBalance,assertExact,auditSubjectiveBatch} from '../../src/verificatio.mjs';
 import {captureBundle,restoreBundle,saveBundle,CheckpointCoordinator} from '../../src/persistentia.mjs';
 import {ZetaGameBridge} from '../../../ZETA/src/game-bridge.js';
 import {PerceptioSession} from '../../../ZETA/src/perceptio-session.mjs';
@@ -37,7 +38,7 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  const l=await DurableIntentLedger.open(store,deps),result=await l.submit(intent);assert.equal(result.status,'confirmed');assert.equal(result.data.nativeReceipt.result.grams,1000);
  const canonicalOperation=canonicalIntent(intent).parameters.operation;
  const command={id:intent.id,kind:'matter',expectedRevision:0,operation:canonicalOperation};
- const expected=h.physicalWorldPort.step(initial,command);assert.deepEqual(world.nativeState(),expected.state);assert.deepEqual(result.data.nativeReceipt,expected.receipt);
+ const expected=h.physicalWorldPort.step(initial,command);assertExact(world.nativeState(),expected.state);assertExact(result.data.nativeReceipt,expected.receipt);assert.equal(closedMatterBalance(initial,world.nativeState()).conserved,true);
  const restored=h.physicalWorldPort.restore(h.physicalWorldPort.checkpoint(world.nativeState()));assert.deepEqual(restored,expected.state);const nativeRetry=h.physicalWorldPort.step(restored,command);assert.equal(nativeRetry.retry,true);assert.deepEqual(nativeRetry.state,expected.state);
  assert.equal(world.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  const reopened=await DurableIntentLedger.open(store,deps);assert.deepEqual(await reopened.submit(intent),result);assert.equal(calls,1);
@@ -72,7 +73,7 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  assert.equal((await restoredPair.ledger.submit(second)).status,'uncertain');
  const bundleReceipt=await restoredPair.ledger.reconcile(second.id,restoredPair.provider.reconcile);
  assert.equal(bundleReceipt.data.nativeReceipt.revision,2);
- assert.deepEqual(restoredPhysical.nativeState(),recoveredWorld.nativeState());
+ assertExact(restoredPhysical.nativeState(),recoveredWorld.nativeState());assert.equal(closedMatterBalance(initial,restoredPhysical.nativeState()).conserved,true);
  assert.equal(restoredPhysical.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  assert.deepEqual(restoredPhysical.observe(),recoveredWorld.observe());
  const zr=aggregate.get('zeta'),cr=aggregate.get('temporis'),ar=aggregate.get('causalitas');
@@ -87,7 +88,7 @@ test('durable intent dispatch uses native material transfer and preserves mass o
  assert.equal(confirmed.data.nativeReceipt.revision,2);assert.equal(recoveredWorld.nativeState().revision,2);assert.equal(calls,3);
  assert.deepEqual(await recovery.submit(second),confirmed);assert.equal(calls,3);
  const entry=await recovery.inspect(second.id);recordRecovery(graph,entry,{intentId:'intent2',uncertaintyId:'uncertain2',resultId:'receipt2',resultTime:3});assert.equal(graph.get('receipt2').kind,'receipt');assert.equal(graph.get('uncertain2').kind,'uncertain');assert.deepEqual(graph.get('receipt2').parents,['intent2','uncertain2']);
- const feed=new SubjectiveFeed('world:human:1',m=>({subject:'local:excavation',kind:'self-outcome:excavate',signals:[{name:'mass',unit:'g',value:m.result.grams,sigma:0}]}));const perceived=feed.sample(2,[confirmed.data.nativeReceipt]);assert.equal(perceived[0].signals[0].value,1000);assert.equal(Object.hasOwn(perceived[0],'parents'),false);assert.equal(JSON.stringify(perceived).includes('excavate2'),false);
+ const feed=new SubjectiveFeed('world:human:1',m=>({subject:'local:excavation',kind:'self-outcome:excavate',signals:[{name:'mass',unit:'g',value:m.result.grams,sigma:0}]}));const perceived=feed.sample(2,[confirmed.data.nativeReceipt]);assert.equal(auditSubjectiveBatch(perceived,{observer:'world:human:1',tick:2}).status,'verified');assert.equal(perceived[0].signals[0].value,1000);assert.equal(Object.hasOwn(perceived[0],'parents'),false);assert.equal(JSON.stringify(perceived).includes('excavate2'),false);
  assert.equal(recoveredWorld.nativeState().matter.slots.reduce((a,s)=>a+s.grams[0][0],0),10000);
  assert.throws(()=>new DurablePhysicalWorld(bridge,h.physicalWorldPort,physicalStore,{scope:'foreign'}));
  assert.throws(()=>recoveredProvider.reconcile({...second,parameters:{...second.parameters,operation:{...operation,grams:2000}}}));

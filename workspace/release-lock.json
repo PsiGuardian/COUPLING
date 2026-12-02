@@ -286,6 +286,7 @@
     "Coupling/src/session.js": "1b555294c8df2304ea8aa513bc1585303c5701fb3acfffaccc58dfae76b6610c",
     "Coupling/src/temporis.mjs": "f8c7cc1521ec0da6b751e37223ffd45c52e37879fd5490cb5e41ebb46b06e23f",
     "Coupling/src/transactio.mjs": "d22f406b369bed69e2d281f8786d6c0be97bf2098bb03b625d66541ddaa0ff1b",
+    "Coupling/src/verificatio.mjs": "ae4b07bb81d6fd94dfd5694d21c636744624c80e24d540bbb0a799623f3eee03",
     "HYDROS/analytic-protocol.js": "87bc17c7dffb8b65c0bc6a5764e2f1159101c8898789b06e621d1478ac0e73a7",
     "HYDROS/analytic-worker.js": "51748a9f191ab66f7730ed556b8a28374b8e8560ea66f1050564a03f8d6ce951",
     "HYDROS/circulation.js": "8ec090cd5621f5f47f3ace39583f8ed9493055cc62008d571da96a1f012578d8",
