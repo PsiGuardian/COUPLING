@@ -29,3 +29,32 @@ jobs:
         env:
           SHARED_HYDROS_ROOT: ${{ github.workspace }}/HYDROS
           SHARED_MORPHOS_ROOT: ${{ github.workspace }}/MORPHOS
+  biological-registry-cross:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 477cb706c6d5c3b2033873a29ec73870377330e8
+          path: ZETA
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: a70daba323f04d2e442b217eab045a147788944a
+          path: HYDROS
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: 8eca4f9d5cea4bd4f3dbed79975cd87664355142
+          path: MORPHOS
+          persist-credentials: false
+      - run: node --test Coupling/tests/biological-registry.test.mjs Coupling/tests/integration/biological-registry-native.test.mjs
