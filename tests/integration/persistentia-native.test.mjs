@@ -6,7 +6,7 @@ import {HydrosThermos} from '../../../HYDROS/thermos.js';
 import {Temporis} from '../../src/temporis.mjs';
 import {SubjectiveFeed,ProvenanceGraph} from '../../src/causalitas.mjs';
 import {nativeTickPort,nativeDurationPort} from '../../adapters/temporis/native-clock.mjs';
-import {captureBundle,restoreBundle,saveBundle} from '../../src/persistentia.mjs';
+import {captureBundle,restoreBundle,saveBundle,CheckpointCoordinator} from '../../src/persistentia.mjs';
 import {openFileJournal} from '../../adapters/transactio/file-journal.mjs';
 const sensor=m=>m;
 function makeSensors(feeds){return ({observer,tick})=>{if(!feeds.has(observer))feeds.set(observer,new SubjectiveFeed(observer,sensor));return feeds.get(observer).sample(tick,[]);};}
@@ -20,9 +20,9 @@ function ports(z,h,t,g,f){return [
  ];}
 test('native biological identities, subjective histories, thermal state, calendar and provenance replay from a single disk envelope',async tcase=>{
  const f=new Map(),z=new PerceptioSession(new ZetaGameBridge({worldId:'persistentia',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),makeSensors(f)),h=new HydrosThermos({nx:2,ny:2,temperature:293,power:.01}),t=new Temporis({quantumNs:125000000,ports:clockPorts(z,h)}),g=new ProvenanceGraph('persistentia');
- await t.advanceTo(8);g.appendConfirmedBatch(t.snapshot(),[{id:'tick2',provider:'zeta',nativeTick:2,timeQuanta:8,kind:'observation',parents:[]}]);
- const options={scope:'persistentia',ports:ports(z,h,t,g,f),readBarrier:()=>t.now};
- const bundle=captureBundle(options),dir=mkdtempSync(join(tmpdir(),'persistentia-'));let store=openFileJournal(join(dir,'bundle.json'));tcase.after(()=>{store.close();rmSync(dir,{recursive:true,force:true});});saveBundle(store,bundle,options);store.close();store=openFileJournal(join(dir,'bundle.json'));
+ const options={scope:'persistentia',ports:ports(z,h,t,g,f),readBarrier:()=>t.now},gate=new CheckpointCoordinator(options);
+ await gate.run(async()=>{await t.advanceTo(8);g.appendConfirmedBatch(t.snapshot(),[{id:'tick2',provider:'zeta',nativeTick:2,timeQuanta:8,kind:'observation',parents:[]}]);});
+ const bundle=await gate.capture(),dir=mkdtempSync(join(tmpdir(),'persistentia-'));let store=openFileJournal(join(dir,'bundle.json'));tcase.after(()=>{store.close();rmSync(dir,{recursive:true,force:true});});saveBundle(store,bundle,options);store.close();store=openFileJournal(join(dir,'bundle.json'));
  const r=restoreBundle(store.load(),options).instances,zr=r.get('zeta'),hr=r.get('hydros'),tr=r.get('temporis'),gr=r.get('causalitas'),fr=r.get('feeds');
  assert.deepEqual(zr.publicView(),z.publicView());assert.deepEqual(gr.snapshot(),g.snapshot());
  await t.advanceTo(16);await tr.advanceTo(16);

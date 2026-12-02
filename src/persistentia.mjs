@@ -76,3 +76,21 @@ export function saveMigratedBundle(store,bundle,options){
  const old=store.load();check(old?.version===1&&Array.isArray(old.entries)&&old.entries.length===0);
  return saveBundle(store,bundle,options);
 }
+
+// Single-owner host gate. All mutating provider calls must pass through run().
+export class CheckpointCoordinator{
+ #options;#queue=Promise.resolve();#failed=false;
+ constructor(options){check(id(options?.scope)&&typeof options.readBarrier==='function');specs(options.ports);this.#options={scope:options.scope,ports:[...options.ports],readBarrier:options.readBarrier};}
+ get failed(){return this.#failed;}
+ #serial(fn){const p=this.#queue.then(()=>{check(!this.#failed);return fn();});this.#queue=p.catch(()=>{});return p;}
+ run(operation){check(typeof operation==='function');return this.#serial(async()=>{try{return await operation();}catch(e){this.#failed=true;throw e;}});}
+ async #capture(){
+  const {scope,ports,readBarrier}=this.#options,rows=specs(ports),before=readBarrier();check(nat(before));
+  const components=[];
+  for(const p of rows){const state=copy(await p.capture());check(p.validate(state,before)===true);components.push({id:p.id,version:p.version,state});}
+  check(readBarrier()===before);
+  const payload={schema:1,scope,barrier:before,components};return {payload,sha256:digest(encode(payload))};
+ }
+ capture(){return this.#serial(()=>this.#capture());}
+ save(store){return this.#serial(async()=>{const bundle=await this.#capture();try{return saveBundle(store,bundle,this.#options);}catch(e){this.#failed=true;throw e;}});}
+}

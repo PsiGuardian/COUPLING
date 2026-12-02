@@ -269,7 +269,7 @@
     "Coupling/src/durable-physical-world.mjs": "3c080736d422249eb1540745258e08f4d99fcd86ac225f3a827f0f67ea116f35",
     "Coupling/src/fauna-projection.js": "e97cfc71adbc8826faf14484ef11065b296f4c248073f041db7fb089e92aa780",
     "Coupling/src/intent-ledger.mjs": "d591be9bd23834b8846a3e3915ff477a7a9c60b881e243707b619ee77597af5a",
-    "Coupling/src/persistentia.mjs": "15dafc49733d8b68178854d188b082808fc60ee54eb4ceb532b481d6f0e1f779",
+    "Coupling/src/persistentia.mjs": "eee18e499924d48c0e434f07eafb50e0e1c98b758ed69901c3dd1a1fd1aad4e9",
     "Coupling/src/physical-observation.mjs": "576c21e46c26f385905c7dba4c5509c0aeb7e26497973b16110f1e47dc0a8158",
     "Coupling/src/projection.js": "4e5f6b408694ea213423295f492324d7e19023c677ad2a1a1941d9073ff5f1e8",
     "Coupling/src/psyche-session.js": "1a861d75bcab29182f1816f82fd1b94bb738ba1fcaeb7de9435438409d35448e",
