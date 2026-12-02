@@ -16,7 +16,7 @@ export class InstrumentExperiments{
   const result=this.#m.exportInstrumentEvidence(this.#h,e.worldId,cp(e.baseline),cp(e.protocol),native);
   check(hash(result)===hash(e.exported)&&result.personalEvidence===false&&native.liveAdmission===null,'native export');
   const s=this.#h.cinematicaPhysicalWorldPort.restore(cp(e.baseline));
-  return {contract:'INS-C24-local-observation-v1',id:e.id,observer:e.observer,observedTick:e.tick,provenance:r.provenance,context:{baselineDigest:hash(e.baseline),geometry:cp(native.initialContacts.geometry),materialDigest:hash(s.matter.registry),providerDigest:hash(e.pins)},evidence:cp(result)};
+  return {contract:'INS-C24-local-observation-v1',id:e.id,observer:e.observer,observedTick:e.tick,provenance:r.provenance,context:{baselineDigest:hash(e.baseline),geometry:cp(native.initialContacts.geometry),materialDigest:hash(s.matter.materials),providerDigest:hash(e.pins)},evidence:cp(result)};
  }
  async history(){
   const h=await this.#store.load();check(h?.version===1&&Array.isArray(h.records),'journal');const ids=new Set();
