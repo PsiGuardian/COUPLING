@@ -14,8 +14,8 @@ export function dispatchAgency(runtime,session,objective,observer,bind){
   const i=canonicalIntent({...bind(structuredClone(p)),id:agencyTransactionId(p)});correlation(i,p);return i;
  },(r,i)=>{const p=current(session,objective,observer);correlation(i,p);session.materialDispatch(observer,objective,p.sequence,r.status);});
 }
-export function recoverAgency(runtime,session,objective,observer){
+export function recoverAgency(runtime,session,objective,observer,{onAbsent=()=>{}}={}){check(typeof onAbsent==='function');
  return runtime.recoverPrepared(()=>agencyTransactionId(current(session,objective,observer)),(r,i)=>{
   const p=current(session,objective,observer);correlation(i,p);session.materialDispatch(observer,objective,p.sequence,r.status);
- });
+ },id=>{const p=current(session,objective,observer);check(agencyTransactionId(p)===id);return onAbsent(structuredClone(p));});
 }

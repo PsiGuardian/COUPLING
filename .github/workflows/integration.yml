@@ -248,7 +248,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: PsiGuardian/ZETA
-          ref: c12bd6647376976916b3b477f06be5ee425a80ac
+          ref: d0959078abe7bc9fae56387fea74530df03af8c2
           path: ZETA
           persist-credentials: false
       - uses: actions/checkout@v4
