@@ -47,3 +47,6 @@ SDK v1 candidat à COUPLING 1.0.0 : [commit e40b711](https://github.com/PsiGuard
 
 ### Raccordement INTELLIGENTIA / FABER construction
 [Port agence et liaisons natives](contracts/intelligentia-agency-candidate.md), [CI 1473/1473 et 26/26 ciblés](https://github.com/PsiGuardian/COUPLING/actions/runs/46855738570). Recette ZETA 1.27.0, HYDROS et MORPHOS épinglés ; sauvegarde entre geste confirmé et apprentissage. Les limites de locomotion et de construction depuis matière brute restent ouvertes. Promotion UNIVERSALIS toujours conditionnée à la composition de référence.
+
+### SAPIENTIA — orchestration candidate
+[Contrat et rapport](contracts/sapientia-v2-candidate.md), [CI 1476/1476 et 29 tests ciblés](https://github.com/PsiGuardian/COUPLING/actions/runs/46861113768). Flux perceptif v2, pilote de barrière, navigation native et préparation de mélange depuis matières brutes validés. Candidats UNIVERSALIS et SAPIENTIA encore distincts des versions officielles historiques ; synchronisation des métadonnées et corps physiques, puis recette de construction complète et validation collective restent nécessaires.
