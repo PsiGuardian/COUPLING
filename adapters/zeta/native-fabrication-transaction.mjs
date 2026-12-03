@@ -76,11 +76,11 @@ function continuation(q,actor,records){
  return q.resources.some(r=>prior.has(r.slotId));
 }
 export class NativeFabricationTransactions{
- #p;#f;#hydros;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#gesture;#authorizeManipulation;#busy=false;
- constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,gesture=null,authorizeManipulation=null,pin}){
+ #p;#f;#hydros;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#gesture;#authorizeManipulation;#observeManipulation;#busy=false;
+ constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,gesture=null,authorizeManipulation=null,observeManipulation=null,pin}){
   check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
   check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
-  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;check(gesture===null||typeof gesture.morphos?.bindGestureTargets==='function'&&typeof gesture.authorize==='function'&&(gesture.observeLocally===undefined||typeof gesture.observeLocally==='function')&&/^[a-f0-9]{40}$/.test(gesture.pin),'gesture provider');this.#gesture=gesture;check(authorizeManipulation===null||typeof authorizeManipulation==='function','manipulation authorizer');this.#authorizeManipulation=authorizeManipulation;
+  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;check(gesture===null||typeof gesture.morphos?.bindGestureTargets==='function'&&typeof gesture.authorize==='function'&&(gesture.observeLocally===undefined||typeof gesture.observeLocally==='function')&&/^[a-f0-9]{40}$/.test(gesture.pin),'gesture provider');this.#gesture=gesture;check(authorizeManipulation===null||typeof authorizeManipulation==='function','manipulation authorizer');this.#authorizeManipulation=authorizeManipulation;check(observeManipulation===null||typeof observeManipulation==='function','manipulation observer');this.#observeManipulation=observeManipulation;
  }
  #validateRecord(r){
   const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
@@ -124,6 +124,17 @@ export class NativeFabricationTransactions{
   if(a.gestureRecords!==undefined){check(this.#gesture!==null,'gesture provider required');verifyGestureHistory(this.#hydros,this.#gesture.morphos,{hydros:this.#pin,morphos:this.#gesture.pin},a.gestureRecords,state,a.scope);}
   if(a.manipulationRecords!==undefined)verifyManipulationHistory(this.#hydros,this.#pin,a.manipulationRecords,a.reservationEvents??[],state,a.scope);
   return {a,state};
+ }
+ async deliverManipulation(session,manipulationId){
+  const {a}=await this.#read(),r=(a.manipulationRecords??[]).find(r=>r.evidence.request.id===manipulationId);
+  if(!r)return {id:manipulationId,status:'not-found'};
+  const e=r.evidence,q=e.request,v=session.publicView();
+  if(v.tick<q.tick||!v.individuals.some(a=>a.id===q.observer))return {id:manipulationId,status:'observer-unavailable'};
+  const feedback={contract:'MANIPULATIO-local-observation-v1',id:q.id,scope:q.scope,observer:q.observer,provenance:r.provenance,transactionTick:q.tick,observedTick:v.tick,baseRevision:q.expectedRevision,finalRevision:q.expectedRevision+1,kind:q.kind,measurement:cp(e.result.measurement)};
+  if(this.#observeManipulation===null||await this.#observeManipulation({observer:q.observer,tick:v.tick,feedback:cp(feedback)})!==true)return {id:manipulationId,status:'not-observed'};
+  check(session.publicView().tick===v.tick&&typeof session.recordManipulationExperience==='function','manipulation observation barrier');
+  const ack=session.recordManipulationExperience(q.observer,feedback);check(ack?.id===manipulationId&&ack.status==='recorded','manipulation acknowledgment');
+  return {id:manipulationId,status:'recorded',provenance:r.provenance};
  }
  async commitManipulation(session,raw){
   check(!this.#busy,'reentrant manipulation');this.#busy=true;
