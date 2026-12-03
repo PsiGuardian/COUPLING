@@ -79,7 +79,7 @@ export class NativeFabricationTransactions{
  constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,gesture=null,pin}){
   check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
   check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
-  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;check(gesture===null||typeof gesture.morphos?.bindGestureTargets==='function'&&typeof gesture.authorize==='function'&&/^[a-f0-9]{40}$/.test(gesture.pin),'gesture provider');this.#gesture=gesture;
+  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;check(gesture===null||typeof gesture.morphos?.bindGestureTargets==='function'&&typeof gesture.authorize==='function'&&(gesture.observeLocally===undefined||typeof gesture.observeLocally==='function')&&/^[a-f0-9]{40}$/.test(gesture.pin),'gesture provider');this.#gesture=gesture;
  }
  #validateRecord(r){
   const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
@@ -122,6 +122,17 @@ export class NativeFabricationTransactions{
   if(a.motionRecords!==undefined)verifyMotionHistory(this.#hydros,this.#pin,a.motionRecords,state,a.scope);
   if(a.gestureRecords!==undefined){check(this.#gesture!==null,'gesture provider required');verifyGestureHistory(this.#hydros,this.#gesture.morphos,{hydros:this.#pin,morphos:this.#gesture.pin},a.gestureRecords,state,a.scope);}
   return {a,state};
+ }
+ async deliverGesture(session,gestureId){
+  const {a}=await this.#read(),r=(a.gestureRecords??[]).find(r=>r.evidence.request.id===gestureId);
+  if(!r)return {id:gestureId,status:'not-found'};
+  const e=r.evidence,q=e.request,v=session.publicView();
+  if(v.tick<q.tick||!v.individuals.some(a=>a.id===q.observer))return {id:gestureId,status:'observer-unavailable'};
+  const feedback={contract:'GESTUS-local-observation-v1',id:q.id,scope:q.scope,observer:q.observer,provenance:r.provenance,transactionTick:q.tick,observedTick:v.tick,baseRevision:q.expectedRevision,finalRevision:e.result.prepared.finalRevision,durationS:e.result.durationS,workUJ:e.result.workUJ,measurements:cp(e.result.measurements)};
+  if(!this.#gesture?.observeLocally||await this.#gesture.observeLocally({observer:q.observer,tick:v.tick,feedback:cp(feedback)})!==true)return {id:gestureId,status:'not-observed'};
+  check(session.publicView().tick===v.tick&&typeof session.recordProprioception==='function','proprioceptive observation barrier');
+  const ack=session.recordProprioception(q.observer,feedback);check(ack?.id===gestureId&&ack.status==='recorded','proprioceptive acknowledgment');
+  return {id:gestureId,status:'recorded',provenance:r.provenance};
  }
  async commitGesture(session,raw){
   check(!this.#busy,'reentrant gesture');this.#busy=true;
