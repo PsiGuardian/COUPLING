@@ -45,6 +45,7 @@
     "./praxis": "./adapters/zeta/praxis.mjs",
     "./motus-continuus": "./adapters/zeta/motus-continuus.mjs",
     "./synergia": "./adapters/zeta/synergia.mjs",
-    "./gestus-vivens": "./adapters/zeta/gestus-vivens.mjs"
+    "./gestus-vivens": "./adapters/zeta/gestus-vivens.mjs",
+    "./manipulatio": "./adapters/zeta/manipulatio.mjs"
   }
 }

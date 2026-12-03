@@ -1,0 +1,30 @@
+name: MANIPULATIO native persistent grip
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  manipulatio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: af216eacee479cc0aa3404c25630cc8092f499e5
+          path: ZETA
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 37e4a1bdaad3f6bb280bfaed5c5e96e294a5e017
+          path: HYDROS-INS
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: cfeac8800884eabbba50b7636a7834f2e128f4c0
+          path: MORPHOS-INS
+      - run: node --test Coupling/tests/integration/manipulatio-native.test.mjs
