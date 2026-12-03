@@ -2,6 +2,7 @@
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
 import {manipulationRequest,prepareManipulation,verifyManipulationHistory} from './manipulatio.mjs';
+import {admitCoordination} from './coordinatio.mjs';
 import {gestureRequest,prepareGesture,verifyGestureHistory,correctionSource} from './gestus-vivens.mjs';
 import {verifyMotionHistory} from './motus-continuus.mjs';
 import {praxisEvent,praxisState,permitsPraxis} from './praxis.mjs';
@@ -121,7 +122,7 @@ export class NativeFabricationTransactions{
    reservationState(events,events.at(-1)?.request.tick??0,a.scope);
   }
   if(a.motionRecords!==undefined)verifyMotionHistory(this.#hydros,this.#pin,a.motionRecords,state,a.scope);
-  if(a.gestureRecords!==undefined){check(this.#gesture!==null,'gesture provider required');verifyGestureHistory(this.#hydros,this.#gesture.morphos,{hydros:this.#pin,morphos:this.#gesture.pin},a.gestureRecords,state,a.scope);}
+  if(a.gestureRecords!==undefined){check(this.#gesture!==null,'gesture provider required');verifyGestureHistory(this.#hydros,this.#gesture.morphos,{hydros:this.#pin,morphos:this.#gesture.pin},a.gestureRecords,state,a.scope,a.manipulationRecords??[],a.reservationEvents??[]);}
   if(a.manipulationRecords!==undefined)verifyManipulationHistory(this.#hydros,this.#pin,a.manipulationRecords,a.reservationEvents??[],state,a.scope);
   return {a,state};
  }
@@ -160,7 +161,7 @@ export class NativeFabricationTransactions{
   if(!r)return {id:gestureId,status:'not-found'};
   const e=r.evidence,q=e.request,v=session.publicView();
   if(v.tick<q.tick||!v.individuals.some(a=>a.id===q.observer))return {id:gestureId,status:'observer-unavailable'};
-  const feedback={contract:'GESTUS-local-observation-v1',id:q.id,scope:q.scope,observer:q.observer,provenance:r.provenance,transactionTick:q.tick,observedTick:v.tick,baseRevision:q.expectedRevision,finalRevision:e.result.prepared.finalRevision,durationS:e.result.durationS,workUJ:e.result.workUJ,measurements:cp(e.result.measurements)};
+  const feedback={contract:'GESTUS-local-observation-v1',id:q.id,scope:q.scope,observer:q.observer,provenance:r.provenance,transactionTick:q.tick,observedTick:v.tick,baseRevision:q.expectedRevision,finalRevision:e.result.prepared.finalRevision,durationS:e.result.durationS,workUJ:e.result.workUJ,measurements:cp(e.result.measurements),...(e.result.coordination?{coordination:cp(e.result.coordination)}:{})};
   if(!this.#gesture?.observeLocally||await this.#gesture.observeLocally({observer:q.observer,tick:v.tick,feedback:cp(feedback)})!==true)return {id:gestureId,status:'not-observed'};
   check(session.publicView().tick===v.tick&&typeof session.recordProprioception==='function','proprioceptive observation barrier');
   const ack=session.recordProprioception(q.observer,feedback);check(ack?.id===gestureId&&ack.status==='recorded','proprioceptive acknowledgment');
@@ -174,7 +175,7 @@ export class NativeFabricationTransactions{
    const v=session.publicView();if(v.tick!==q.tick||!v.individuals.some(a=>a.id===q.observer))return denied(q,'stale observer');
    const {a,state}=await this.#read();if(a.scope!==q.scope)return denied(q,'scope mismatch');
    const records=a.gestureRecords??[],old=records.find(r=>r.evidence.request.id===q.id);
-   const report=r=>({id:q.id,status:'committed',provenance:r.provenance,measurements:cp(r.evidence.result.measurements),workUJ:r.evidence.result.workUJ,durationS:r.evidence.result.durationS});
+   const report=r=>({id:q.id,status:'committed',provenance:r.provenance,measurements:cp(r.evidence.result.measurements),workUJ:r.evidence.result.workUJ,durationS:r.evidence.result.durationS,...(r.evidence.result.coordination?{coordination:cp(r.evidence.result.coordination)}:{})});
    if(old)return eq(old.evidence.request,q)?report(old):denied(q,'id conflict');
    if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
    const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor)||await this.#gesture.authorize({request:cp(q),actor,worldRevision:state.revision})!==true)return denied(q,'unauthorized');
@@ -182,8 +183,8 @@ export class NativeFabricationTransactions{
     if(correctionPolicy===null||typeof session.proprioceptiveCorrection!=='function'||!correctionSource(q,actor,records))return denied(q,'correction source unavailable');
     const selected=session.proprioceptiveCorrection(q.observer,q.correction.jointId,cp(correctionPolicy));if(!selected||!eq(selected,q.correction))return denied(q,'correction no longer locally selected');
    }else if(correctionPolicy!==null)return denied(q,'correction missing');
-   let result;try{result=prepareGesture(this.#hydros,this.#gesture.morphos,state,q,actor);}catch(e){if(!(e instanceof RangeError)&&!/^MORPHOS (GESTUS|COMPOSITIO):/.test(e.message))throw e;return denied(q,String(e));}
-   const e={version:1,pins:{hydros:this.#pin,morphos:this.#gesture.pin},request:q,actor,before:cp(a.checkpoint),result},r={evidence:e,provenance:hash(e)};
+   let result;try{if(q.holdGroups)admitCoordination(this.#hydros,state,q,actor,a.manipulationRecords??[],(a.reservationEvents??[]).map(r=>r.evidence));result=prepareGesture(this.#hydros,this.#gesture.morphos,state,q,actor);}catch(e){if(!(e instanceof RangeError)&&!/^MORPHOS (GESTUS|COMPOSITIO):/.test(e.message))throw e;return denied(q,String(e));}
+   const e={version:1,pins:{hydros:this.#pin,morphos:this.#gesture.pin},request:q,actor,before:cp(a.checkpoint),result,...(q.holdGroups?{reservationCursor:(a.reservationEvents??[]).length}:{})},r={evidence:e,provenance:hash(e)};
    check(session.publicView().tick===q.tick,'barrier changed');const ok=await this.#authority.compareAndSwap(hash(a),{...cp(a),checkpoint:cp(result.prepared.checkpoint),gestureRecords:[...cp(records),r]});check(typeof ok==='boolean','CAS');
    return ok?report(r):{id:q.id,status:'publication-conflict'};
   }finally{this.#busy=false;}
