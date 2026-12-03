@@ -1,7 +1,7 @@
 // FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
-import {gestureRequest,prepareGesture,verifyGestureHistory} from './gestus-vivens.mjs';
+import {gestureRequest,prepareGesture,verifyGestureHistory,correctionSource} from './gestus-vivens.mjs';
 import {verifyMotionHistory} from './motus-continuus.mjs';
 import {praxisEvent,praxisState,permitsPraxis} from './praxis.mjs';
 import {reservationRequest,reservationState,reservationConflict,availableReservationResources} from './reservatio.mjs';
@@ -134,7 +134,7 @@ export class NativeFabricationTransactions{
   const ack=session.recordProprioception(q.observer,feedback);check(ack?.id===gestureId&&ack.status==='recorded','proprioceptive acknowledgment');
   return {id:gestureId,status:'recorded',provenance:r.provenance};
  }
- async commitGesture(session,raw){
+ async commitGesture(session,raw,correctionPolicy=null){
   check(!this.#busy,'reentrant gesture');this.#busy=true;
   try{
    if(this.#gesture===null)return denied(raw,'gesture provider absent');
@@ -146,6 +146,10 @@ export class NativeFabricationTransactions{
    if(old)return eq(old.evidence.request,q)?report(old):denied(q,'id conflict');
    if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
    const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor)||await this.#gesture.authorize({request:cp(q),actor,worldRevision:state.revision})!==true)return denied(q,'unauthorized');
+   if(q.correction){
+    if(correctionPolicy===null||typeof session.proprioceptiveCorrection!=='function'||!correctionSource(q,actor,records))return denied(q,'correction source unavailable');
+    const selected=session.proprioceptiveCorrection(q.observer,q.correction.jointId,cp(correctionPolicy));if(!selected||!eq(selected,q.correction))return denied(q,'correction no longer locally selected');
+   }else if(correctionPolicy!==null)return denied(q,'correction missing');
    let result;try{result=prepareGesture(this.#hydros,this.#gesture.morphos,state,q,actor);}catch(e){if(!(e instanceof RangeError)&&!/^MORPHOS (GESTUS|COMPOSITIO):/.test(e.message))throw e;return denied(q,String(e));}
    const e={version:1,pins:{hydros:this.#pin,morphos:this.#gesture.pin},request:q,actor,before:cp(a.checkpoint),result},r={evidence:e,provenance:hash(e)};
    check(session.publicView().tick===q.tick,'barrier changed');const ok=await this.#authority.compareAndSwap(hash(a),{...cp(a),checkpoint:cp(result.prepared.checkpoint),gestureRecords:[...cp(records),r]});check(typeof ok==='boolean','CAS');
