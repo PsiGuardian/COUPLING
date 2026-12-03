@@ -1,0 +1,30 @@
+name: STABILITAS native loaded feedback and EXPERIMENTATIO
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  stabilitas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Coupling
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/ZETA
+          ref: 5e26a0a58bada1a830453e25fe35cd217736b024
+          path: ZETA
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/HYDROS
+          ref: 37e4a1bdaad3f6bb280bfaed5c5e96e294a5e017
+          path: HYDROS-INS
+      - uses: actions/checkout@v4
+        with:
+          repository: PsiGuardian/MORPHOS
+          ref: cfeac8800884eabbba50b7636a7834f2e128f4c0
+          path: MORPHOS-INS
+      - run: node --test Coupling/tests/integration/stabilitas-native.test.mjs Coupling/tests/integration/experimentatio-native.test.mjs

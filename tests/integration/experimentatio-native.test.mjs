@@ -1,0 +1,36 @@
+import {SynergiaExperiments} from '../../adapters/zeta/synergia.mjs';
+import test from 'node:test';import assert from 'node:assert/strict';import * as hydros from '../../../HYDROS-INS/index.js';import {NativeFabricationTransactions,nativeFabricationAuthorityDigest as hash} from '../../adapters/zeta/native-fabrication-transaction.mjs';
+import {FabricationFileAuthority} from '../../adapters/zeta/fabrication-authority-file.mjs';import {mkdtemp,rm} from 'node:fs/promises';import {tmpdir} from 'node:os';import {join} from 'node:path';import {FabricatioDriver} from '../../adapters/zeta/fabricatio-driver.mjs';import {UniversalRuntime} from '../../src/universalis.mjs';import {PerceptioSession} from '../../../ZETA/src/perceptio-session.mjs';import {ZetaGameBridge} from '../../../ZETA/src/game-bridge.js';
+import * as morphos from '../../../MORPHOS-INS/src/index.js';import {learnSynergia} from '../../../ZETA/src/synergia.mjs';import {recompositionCandidates} from '../../../ZETA/src/recompositio.mjs';import {explorationAffordanceEvent} from '../../../ZETA/src/exploratio.mjs';
+const {HydrosMaterials,cinematicaPhysicalWorldPort:v}=hydros;
+const reg=new HydrosMaterials();for(const [id,density] of [['soil',2000],['water',1000],['rock',2000]])reg.registerSubstance({id,revision:1,properties:{density:{value:density,status:'estimated',source:'synthetic'}},provenance:{kind:'test',source:'synthetic'}});
+const z=[0,0,0],q=[1,0,0,0],b=id=>({id,velocityMps:z,angularMomentum:z,orientation:q,shape:{kind:'box',halfM:[.05,.05,.05]},friction:.5,restitution:0});
+const s=(id,kind,positionM,grams,porosity=0)=>({id,kind,positionM,grams,porosity,areaM2:1,capacityM3:1});
+const cfg=g=>({matter:{registry:reg.snapshot(),materials:['soil','water','rock'].map(id=>({ref:{id,revision:1},latentUJPerG:id==='water'?2000000000:null})),slots:[s('soil','bed',[-1,0,0],[[10000,0,0],z,z],.5),s('water','vessel',[-1,0,0],[z,[0,10000,0],z]),s('mix','bulk',[0,0,0],[z,z,z],.3),s('joint','bulk',[0,.1,0],[z,z,z],.3),s('a','bulk',[-.5,.05,0],[z,z,[2000,0,0]]),s('b','bulk',[.5,.05,0],[z,z,[2000,0,0]])],actors:[{id:'agent',positionM:[0,0,0],reachM:2,forceN:1000,gripN:2000,gripFriction:.5,torqueNm:100,workUJ:1e10}],heatUJ:1e13,gravityMps2:g,handlingUJPerG:10,excavationUJPerG:100,compactionPa:100},bodies:[b('a'),b('b')],supports:[{...b('floor'),positionM:[0,-.05,0],massKg:1,shape:{kind:'box',halfM:[2,.05,2]}}]});
+
+
+test('EXPERIMENTATIO selected bounded native campaign, no changes to source checkpoint',async()=>{
+ const c=cfg(0);c.supports=[];c.matter.registry.entries=c.matter.registry.entries.map(e=>e.id==='rock'?{...e,properties:{...e.properties,young:{value:100000,lower:100000,upper:100000,status:'estimated',source:'synthetic'},ruptureStress:{value:10000,lower:10000,upper:10000,status:'estimated',source:'synthetic'}}}:e);
+ const a=c.matter.slots.find(x=>x.id==='a'),b0=c.matter.slots.find(x=>x.id==='b');a.positionM=[0,.1,0];b0.positionM=[0,0,0];
+ for(const [id,pos] of [['c',[.1,0,0]],['d',[-.1,0,0]]]){c.matter.slots.push({...structuredClone(b0),id,positionM:pos});c.bodies.push(b(id));}
+ c.matter.actors[0].positionM=a.positionM;c.actorBindings=[{actorId:'agent',bodyId:'a'}];const world=v.create(c),saved=v.checkpoint(world);
+ const program={version:1,maxDurationS:.08,maxCommands:20,maxTransitions:24,budgets:[{actorId:'agent',maxWorkUJ:200000}],entry:'hold',nodes:[
+ {id:'hold',kind:'native',command:{kind:'funded-constrain',actor:'agent',body:'b',group:'composite',constraintKind:'grip',contactIndices:[0,1,2,3],preloadN:100,maxForceN:100,maxTorqueNm:10,releaseDistanceM:.02},next:'join'},
+ {id:'join',kind:'native',command:{kind:'funded-attach-joint',actor:'agent',connectorBodyId:'b',gripGroup:'composite',a:'b',b:'c',jointId:'bc',jointKind:'ball',contactIndex:'centroid',maxGapM:.01,maxForceN:90,maxTorqueNm:5,maxMotorEffort:0,constitutiveMode:'uniform-traction-ceiling-v1'},next:'tick0'},
+ ...Array.from({length:16},(_,i)=>({id:'tick'+i,kind:'native',command:{kind:'advance',durationS:.005,substeps:4,iterations:48,skinM:.001,wrenches:[{actor:'agent',forceN:[0,1,0],torqueNm:z}]},witnesses:[{kind:'grip-active',group:'composite'}],next:i===15?'release':'tick'+(i+1)})),
+ {id:'release',kind:'native',command:{kind:'release-constraint',actor:'agent',group:'composite'},next:'done'},{id:'done',kind:'finish',conditions:[]}]};
+ const campaign={version:1,id:'original',maxWorkUJ:200000,maxDurationS:.08,objectives:[{kind:'directional-progress',bodyId:'c',directionXYZ:[0,1,0],minM:1e-8}],candidates:[{id:'old',program}]};
+ const report=hydros.physicalExperimentPort.compare([{id:'native',world}],campaign);assert.equal(report.results[0].status,'effective');
+ const A='w:human:1',B='w:human:2',pin='37e4a1bdaad3f6bb280bfaed5c5e96e294a5e017';
+ const sensor=({observer,tick})=>observer===A&&tick===2?[...['b','c'].map(subject=>explorationAffordanceEvent({id:'access-'+subject,observer,tick,subject,operation:'access',parameter:'reach',unit:'boolean',min:1,nominal:1,max:1})),explorationAffordanceEvent({id:'force',observer,tick,subject:'b',operation:'maxForceN',parameter:'maxForceN',unit:'N',min:50,nominal:75,max:100})]:[];
+ const session=new PerceptioSession(new ZetaGameBridge({worldId:'w',config:{biology:'vita-v1',seed:27,width:3,height:3,initialPopulation:24,maxPopulation:80,maxTicks:2048}}),sensor);session.step();session.capture();
+ session.recordSynergia(A,{contract:'PRAXIS-local-campaign-v1',id:'trial',observer:A,tick:1,provenance:hash({report,campaign,saved}),providerDigest:hash(pin),contextDigests:[hash(saved)],programs:campaign.candidates,report});session.step();session.capture();
+ const options={experienceId:'trial',candidateId:'old',contextId:'native'},policy={willingness:1,draw:0,maxWorkUJ:200000,maxDurationS:.08,maxVariants:2},proposal=session.experimentProposal(A,options,policy);assert.ok(proposal);
+ let journal={version:1,records:[]},runtimeJournal={version:1,entries:[]};const synergia=new SynergiaExperiments({hydros,pin,readCampaign:()=>({tick:2,contexts:[{id:'native',checkpoint:saved}],campaign:proposal.campaign}),observeLocally:()=>true,store:{load:()=>structuredClone(journal),commit:x=>{journal=structuredClone(x);}}});
+ const runtime=await UniversalRuntime.open({scope:'w',readBarrier:()=>session.publicView().tick,journalStore:{load:()=>structuredClone(runtimeJournal),commit:x=>{runtimeJournal=structuredClone(x);}},providers:[{id:'zeta',version:'1.28.0',offers:[],resolve:r=>r}]});
+ const driver=new FabricatioDriver(runtime,session,{round(){}},{readLocal:()=>null,bind:()=>null,measure:()=>null,synergia});
+ const req={id:'experiment-trial',observer:A,tick:2},selection={proposal,options,policy};
+ assert.equal((await driver.executeExperiment(req,{...selection,proposal:{...proposal,contextDigest:'e'.repeat(64)}})).status,'refused-admission');
+ const result=await driver.executeExperiment(req,selection);assert.equal(result.status,'recorded');assert.deepEqual(await driver.executeExperiment(req,selection),result);assert.deepEqual(v.checkpoint(world),saved);
+ const out=session.experimentOutcome(A,proposal,req.id);assert.ok(out);assert.equal(out.results.length,3);assert.equal(out.results[0].status,'effective');assert.deepEqual(session.synergiaReport(B),[]);console.log('EXPERIMENTATIO_NATIVE '+JSON.stringify(out.results.map(r=>({id:r.candidateId,status:r.status,workUJ:r.workUJ}))));
+});

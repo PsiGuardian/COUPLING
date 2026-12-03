@@ -8,7 +8,7 @@ const fields=(x,k)=>x&&Object.keys(x).sort().join(',')===k.slice().sort().join('
 export function manipulationRequest(q){
  const base=['id','kind','scope','observer','tick','expectedRevision','group','maxWorkUJ'];
  check(q&&id(q.id)&&id(q.scope)&&typeof q.observer==='string'&&/^.+:human:[1-9][0-9]*$/.test(q.observer)&&nat(q.tick)&&nat(q.expectedRevision)&&id(q.group)&&nat(q.maxWorkUJ),'identity');
- if(q.kind==='hold')check(fields(q,[...base,'leaseId','manipulatorBody','body','contactIndices','preloadN','maxForceN','maxTorqueNm','releaseDistanceM',...(q.coHoldWith!==undefined?['coHoldWith']:[])])&&(q.coHoldWith===undefined||id(q.coHoldWith)&&q.coHoldWith!==q.group)&&[q.leaseId,q.manipulatorBody,q.body].every(id)&&q.manipulatorBody!==q.body&&Array.isArray(q.contactIndices)&&q.contactIndices.length>=1&&q.contactIndices.length<=8&&q.contactIndices.every(nat)&&new Set(q.contactIndices).size===q.contactIndices.length&&[q.preloadN,q.maxForceN,q.maxTorqueNm,q.releaseDistanceM].every(positive)&&q.releaseDistanceM<=.1,'grip declaration');
+ if(q.kind==='hold')check(fields(q,[...base,'leaseId','manipulatorBody','body','contactIndices','preloadN','maxForceN','maxTorqueNm','releaseDistanceM',...(q.coHoldWith!==undefined?['coHoldWith']:[]),...(q.regraspOf!==undefined?['regraspOf']:[])])&&(q.regraspOf===undefined||id(q.regraspOf)&&q.regraspOf!==q.group)&&(q.coHoldWith===undefined||id(q.coHoldWith)&&q.coHoldWith!==q.group)&&[q.leaseId,q.manipulatorBody,q.body].every(id)&&q.manipulatorBody!==q.body&&Array.isArray(q.contactIndices)&&q.contactIndices.length>=1&&q.contactIndices.length<=8&&q.contactIndices.every(nat)&&new Set(q.contactIndices).size===q.contactIndices.length&&[q.preloadN,q.maxForceN,q.maxTorqueNm,q.releaseDistanceM].every(positive)&&q.releaseDistanceM<=.1,'grip declaration');
  else if(q.kind==='move')check(fields(q,[...base,'durationS','substeps','iterations','forceN','torqueNm'])&&positive(q.durationS)&&q.durationS<=.1&&nat(q.substeps)&&q.substeps>=1&&q.substeps<=128&&nat(q.iterations)&&q.iterations>=1&&q.iterations<=64&&vec(q.forceN)&&vec(q.torqueNm),'motion declaration');
  else check(q.kind==='release'&&fields(q,base)&&q.maxWorkUJ===0,'release declaration');
  return cp(q);
@@ -32,6 +32,10 @@ export function prepareManipulation(h,state,q,actor,records,reservations){
  if(q.kind==='hold'){
   const existing=state.mechanics.grips.filter(g=>g.b===q.body&&g.status==='active');
   check(!grips.length,'group already present');
+  if(q.regraspOf!==undefined){
+   const old=records.find(r=>r.evidence.request.kind==='hold'&&r.evidence.request.group===q.regraspOf)?.evidence,gs=state.mechanics.grips.filter(g=>g.group===q.regraspOf);
+   check(old&&old.actor===actor&&old.request.observer===q.observer&&old.request.scope===q.scope&&old.request.tick<q.tick&&old.request.expectedRevision<q.expectedRevision&&old.request.body===q.body&&old.request.manipulatorBody===q.manipulatorBody&&old.request.leaseId===q.leaseId&&gs.length>0&&gs.every(g=>g.a===q.manipulatorBody&&g.b===q.body&&g.status!=='active'),'regrasp requires previous inactive owned group');
+  }
   if(q.coHoldWith===undefined)check(!existing.length,'object already held');
   else{
    const r=records.find(r=>r.evidence.request.kind==='hold'&&r.evidence.request.group===q.coHoldWith)?.evidence;
