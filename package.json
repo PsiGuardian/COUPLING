@@ -47,6 +47,7 @@
     "./synergia": "./adapters/zeta/synergia.mjs",
     "./gestus-vivens": "./adapters/zeta/gestus-vivens.mjs",
     "./manipulatio": "./adapters/zeta/manipulatio.mjs",
-    "./coordinatio": "./adapters/zeta/coordinatio.mjs"
+    "./coordinatio": "./adapters/zeta/coordinatio.mjs",
+    "./regulatio": "./adapters/zeta/regulatio.mjs"
   }
 }

@@ -2,6 +2,7 @@
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
 import {manipulationRequest,prepareManipulation,verifyManipulationHistory} from './manipulatio.mjs';
+import {regulationSource} from './regulatio.mjs';
 import {admitCoordination} from './coordinatio.mjs';
 import {gestureRequest,prepareGesture,verifyGestureHistory,correctionSource} from './gestus-vivens.mjs';
 import {verifyMotionHistory} from './motus-continuus.mjs';
@@ -182,6 +183,9 @@ export class NativeFabricationTransactions{
    if(q.correction){
     if(correctionPolicy===null||typeof session.proprioceptiveCorrection!=='function'||!correctionSource(q,actor,records))return denied(q,'correction source unavailable');
     const selected=session.proprioceptiveCorrection(q.observer,q.correction.jointId,cp(correctionPolicy));if(!selected||!eq(selected,q.correction))return denied(q,'correction no longer locally selected');
+   }else if(q.regulation){
+    if(correctionPolicy===null||typeof session.regulationProposal!=='function'||!regulationSource(q,actor,records))return denied(q,'regulation source unavailable');
+    const selected=session.regulationProposal(q.observer,cp(correctionPolicy));if(!selected||!eq(selected,q.regulation))return denied(q,'regulation no longer locally selected');
    }else if(correctionPolicy!==null)return denied(q,'correction missing');
    let result;try{if(q.holdGroups)admitCoordination(this.#hydros,state,q,actor,a.manipulationRecords??[],(a.reservationEvents??[]).map(r=>r.evidence));result=prepareGesture(this.#hydros,this.#gesture.morphos,state,q,actor);}catch(e){if(!(e instanceof RangeError)&&!/^MORPHOS (GESTUS|COMPOSITIO):/.test(e.message))throw e;return denied(q,String(e));}
    const e={version:1,pins:{hydros:this.#pin,morphos:this.#gesture.pin},request:q,actor,before:cp(a.checkpoint),result,...(q.holdGroups?{reservationCursor:(a.reservationEvents??[]).length}:{})},r={evidence:e,provenance:hash(e)};
