@@ -1,0 +1,2 @@
+# GESTUS VIVENS A
+Fresh MORPHOS C20 geometry and gesture target samples, exclusively owned native motor joints, bounded proportional contraction, explicit host authorization and work cap. Native stable advance with receipt and measured residual, stored in the same CAS authority. Replay requires pinned MORPHOS provider, no automatic target attainment, persistent grips, autonomous gesture schedule or private proprioceptive delivery yet. Gain and activation cost are host parameters, not inferred biology. Stable manifest unchanged.

@@ -1,6 +1,7 @@
 // FABRICATIO D admission: one authoritative world checkpoint and journal CAS.
 // No promotion of detached FAB-C23 receipts into live physical effects.
 import {createHash} from 'node:crypto';
+import {gestureRequest,prepareGesture,verifyGestureHistory} from './gestus-vivens.mjs';
 import {verifyMotionHistory} from './motus-continuus.mjs';
 import {praxisEvent,praxisState,permitsPraxis} from './praxis.mjs';
 import {reservationRequest,reservationState,reservationConflict,availableReservationResources} from './reservatio.mjs';
@@ -74,11 +75,11 @@ function continuation(q,actor,records){
  return q.resources.some(r=>prior.has(r.slotId));
 }
 export class NativeFabricationTransactions{
- #p;#f;#hydros;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#busy=false;
- constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,pin}){
+ #p;#f;#hydros;#authority;#bind;#authorize;#source;#pin;#authorizeReservation;#authorizePraxis;#gesture;#busy=false;
+ constructor({hydros,authority,bindActor,authorize,sourceHistory=null,authorizeReservation=null,authorizePraxis=null,gesture=null,pin}){
   check(hydros?.cinematicaPhysicalWorldPort?.version===5&&hydros?.fabricationPort?.version===1,'native HYDROS v5 fabrication port');
   check([authority?.load,authority?.compareAndSwap,bindActor,authorize].every(x=>typeof x==='function')&&(sourceHistory===null||typeof sourceHistory==='function')&&/^[a-f0-9]{40}$/.test(pin),'authority ports');
-  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;
+  this.#hydros=hydros;this.#p=hydros.cinematicaPhysicalWorldPort;this.#f=hydros.fabricationPort;this.#authority=authority;this.#bind=bindActor;this.#authorize=authorize;this.#source=sourceHistory;this.#pin=pin;check(authorizeReservation===null||typeof authorizeReservation==='function','reservation authorizer');this.#authorizeReservation=authorizeReservation;check(authorizePraxis===null||typeof authorizePraxis==='function','praxis authorizer');this.#authorizePraxis=authorizePraxis;check(gesture===null||typeof gesture.morphos?.bindGestureTargets==='function'&&typeof gesture.authorize==='function'&&/^[a-f0-9]{40}$/.test(gesture.pin),'gesture provider');this.#gesture=gesture;
  }
  #validateRecord(r){
   const e=r?.evidence;check(e?.version===1&&e.pin===this.#pin&&hash(e)===r.provenance,'record integrity');
@@ -119,7 +120,26 @@ export class NativeFabricationTransactions{
    reservationState(events,events.at(-1)?.request.tick??0,a.scope);
   }
   if(a.motionRecords!==undefined)verifyMotionHistory(this.#hydros,this.#pin,a.motionRecords,state,a.scope);
+  if(a.gestureRecords!==undefined){check(this.#gesture!==null,'gesture provider required');verifyGestureHistory(this.#hydros,this.#gesture.morphos,{hydros:this.#pin,morphos:this.#gesture.pin},a.gestureRecords,state,a.scope);}
   return {a,state};
+ }
+ async commitGesture(session,raw){
+  check(!this.#busy,'reentrant gesture');this.#busy=true;
+  try{
+   if(this.#gesture===null)return denied(raw,'gesture provider absent');
+   let q;try{q=gestureRequest(raw);}catch(e){if(!(e instanceof RangeError))throw e;return denied(raw,e.message);}
+   const v=session.publicView();if(v.tick!==q.tick||!v.individuals.some(a=>a.id===q.observer))return denied(q,'stale observer');
+   const {a,state}=await this.#read();if(a.scope!==q.scope)return denied(q,'scope mismatch');
+   const records=a.gestureRecords??[],old=records.find(r=>r.evidence.request.id===q.id);
+   const report=r=>({id:q.id,status:'committed',provenance:r.provenance,measurements:cp(r.evidence.result.measurements),workUJ:r.evidence.result.workUJ,durationS:r.evidence.result.durationS});
+   if(old)return eq(old.evidence.request,q)?report(old):denied(q,'id conflict');
+   if(state.revision!==q.expectedRevision)return {id:q.id,status:'revision-conflict',currentRevision:state.revision};
+   const actor=await this.#bind(q.observer,q.tick,q.scope);if(!id(actor)||await this.#gesture.authorize({request:cp(q),actor,worldRevision:state.revision})!==true)return denied(q,'unauthorized');
+   let result;try{result=prepareGesture(this.#hydros,this.#gesture.morphos,state,q,actor);}catch(e){if(!(e instanceof RangeError)&&!/^MORPHOS (GESTUS|COMPOSITIO):/.test(e.message))throw e;return denied(q,String(e));}
+   const e={version:1,pins:{hydros:this.#pin,morphos:this.#gesture.pin},request:q,actor,before:cp(a.checkpoint),result},r={evidence:e,provenance:hash(e)};
+   check(session.publicView().tick===q.tick,'barrier changed');const ok=await this.#authority.compareAndSwap(hash(a),{...cp(a),checkpoint:cp(result.prepared.checkpoint),gestureRecords:[...cp(records),r]});check(typeof ok==='boolean','CAS');
+   return ok?report(r):{id:q.id,status:'publication-conflict'};
+  }finally{this.#busy=false;}
  }
  async praxisHistory(){const {a}=await this.#read();return praxisState((a.praxisEvents??[]).map(r=>r.evidence),a.records,a.scope);}
  async changePraxis(session,raw){
