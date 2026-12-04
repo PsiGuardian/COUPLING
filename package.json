@@ -16,7 +16,8 @@
     "test:transactio": "node --test tests/transactio.test.mjs",
     "test:causalitas": "node --test tests/causalitas.test.mjs",
     "benchmark:scalabilitas": "node benchmarks/scalabilitas.mjs",
-    "test:universalis": "node --test tests/universalis.test.mjs"
+    "test:universalis": "node --test tests/universalis.test.mjs",
+    "test:plugin": "node --test tests/vendor-plugin.test.js"
   },
   "license": "MIT",
   "exports": {
@@ -49,6 +50,7 @@
     "./manipulatio": "./adapters/zeta/manipulatio.mjs",
     "./coordinatio": "./adapters/zeta/coordinatio.mjs",
     "./regulatio": "./adapters/zeta/regulatio.mjs",
-    "./stabilitas": "./adapters/zeta/stabilitas.mjs"
+    "./stabilitas": "./adapters/zeta/stabilitas.mjs",
+    "./plugin": "./plugin.js"
   }
 }
