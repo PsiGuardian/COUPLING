@@ -28,6 +28,7 @@ export const manifest=deepFreeze({
     "adapters/zeta/synergia.mjs",
     "src/causalitas.mjs",
     "src/contractus-registry.mjs",
+    "src/event-calendar.mjs",
     "src/persistentia.mjs",
     "src/physical-observation.mjs",
     "src/representation-feed.mjs",
@@ -40,9 +41,17 @@ export const manifest=deepFreeze({
   "vendorFiles": [
     "LICENSE",
     "plugin.js",
+    "src/event-calendar.mjs",
     "src/scalabilitas.mjs"
   ],
   "capabilities": [
+    {
+      "id": "event-calendar.EventCalendar",
+      "module": "src/event-calendar.mjs",
+      "symbol": "EventCalendar",
+      "kind": "coordination",
+      "dependencies": []
+    },
     {
       "id": "scalabilitas.SpatialIndex",
       "module": "src/scalabilitas.mjs",
@@ -88,6 +97,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/event-calendar.mjs":()=>import("./src/event-calendar.mjs"),
   "src/scalabilitas.mjs":()=>import("./src/scalabilitas.mjs")
 });
 const modules=new Map();
