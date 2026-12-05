@@ -9,9 +9,8 @@ export function initializeRollingTerrain(store,vehicleKey,state){
   t.put(vehicleKey,0,{state,lastCompaction:null,totals:emptyTotals()});return true;
  });
 }
-export function commitRollingTerrain({store,vehicleKey,command,step,project,plan,baseColumn,cellKey,policy}={}){
- check(store&&[step,project,plan,baseColumn,cellKey].every(f=>typeof f==='function'),'providers');
- return store.transact(t=>{
+function stageRollingTerrain(t,{vehicleKey,command,step,project,plan,baseColumn,cellKey,policy}={}){
+ check([step,project,plan,baseColumn,cellKey].every(f=>typeof f==='function'),'providers');
   const old=t.get(vehicleKey);check(old&&old.value.state.revision+1===old.revision,'vehicle checkpoint');
   const prior=old.value,r=step(prior.state,command);
   if(!r.accepted)return {accepted:false,reason:r.reason,receipt:null,compaction:null,changes:[]};
@@ -33,5 +32,13 @@ export function commitRollingTerrain({store,vehicleKey,command,step,project,plan
   check(BigInt(totals.compactionUJ)+BigInt(totals.otherLossUJ)===BigInt(totals.rollingLossUJ),'aggregate partition');
   t.put(vehicleKey,old.revision,{state:r.state,lastCompaction:summary,totals});
   return {accepted:true,retry:false,receipt:r.receipt,compaction:summary,changes,totals};
- });
+ }
+export function commitRollingTerrain({store,...event}={}){
+ check(store,'store');return store.transact(t=>stageRollingTerrain(t,event));
+}
+// Caller supplies causal order. Native refusals are nonmutating outcomes; any
+// thrown error aborts the whole batch. No hidden event scheduler or time merge.
+export function commitRollingTerrainBatch({store,events}={}){
+ check(store&&Array.isArray(events)&&events.length>0&&events.length<=64,'batch budget');
+ return store.transact(t=>Array.from(events,event=>stageRollingTerrain(t,event)));
 }

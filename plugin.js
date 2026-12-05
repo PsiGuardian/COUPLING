@@ -54,6 +54,7 @@ export const manifest=deepFreeze({
   "capabilities": [
     {"id":"transactio.initializeRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"initializeRollingTerrain","kind":"coordination","dependencies":[]},
     {"id":"transactio.commitRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"commitRollingTerrain","kind":"coordination","dependencies":[]},
+    {"id":"transactio.commitRollingTerrainBatch","module":"src/rolling-terrain-transaction.mjs","symbol":"commitRollingTerrainBatch","kind":"coordination","dependencies":[]},
     {"id":"persistentia.SparseCheckpointStore","module":"src/sparse-checkpoint.mjs","symbol":"SparseCheckpointStore","kind":"coordination","dependencies":["src/persistentia.mjs"]},
     {
       "id": "route-graph.RouteGraph",

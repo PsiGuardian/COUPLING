@@ -20,3 +20,10 @@ test('explicit read, bounded key budget, detached values and expired handles',as
 test('ten thousand unrelated rows do not expand local transaction read or write count',()=>{
  const s=new SparseCheckpointStore(':memory:');try{for(let i=0;i<10000;i+=1000)s.transact(t=>{for(let k=i;k<i+1000;k++){const id='far:'+k;t.get(id);t.put(id,0,k);}});const a=s.transact(t=>{t.get('near');t.put('near',0,1)});assert.deepEqual([a.reads,a.writes],[1,1]);for(let i=0;i<1000;i++){const r=s.transact(t=>t.put('near',t.get('near').revision,1));assert.deepEqual([r.reads,r.writes],[1,0]);}}finally{s.close();}
 });
+test('coalesced writes retain every logical revision and bound bytes; caught failure poisons batch',()=>{
+ const s=new SparseCheckpointStore(':memory:',{maxBytes:1024});try{
+ const r=s.transact(t=>{t.get('a');for(let i=0;i<20;i++)t.put('a',i,{sequence:i});assert.deepEqual(t.get('a'),{revision:20,value:{sequence:19}});});assert.deepEqual([r.reads,r.writes,r.logicalWrites],[1,1,20]);assert.equal(s.transact(t=>t.get('a')).value.revision,20);
+ assert.throws(()=>s.transact(t=>{t.put('a',t.get('a').revision,{sequence:20});t.get('b');try{t.put('b',0,'x'.repeat(1024));}catch{}}),/poisoned/);
+ assert.deepEqual(s.transact(t=>[t.get('a'),t.get('b')]).value,[{revision:20,value:{sequence:19}},null]);
+ }finally{s.close();}
+});
