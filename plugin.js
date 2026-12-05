@@ -32,6 +32,7 @@ export const manifest=deepFreeze({
     "src/persistentia.mjs",
     "src/physical-observation.mjs",
     "src/representation-feed.mjs",
+    "src/route-graph.mjs",
     "src/scalabilitas.mjs",
     "src/temporis.mjs",
     "src/transactio.mjs",
@@ -42,9 +43,17 @@ export const manifest=deepFreeze({
     "LICENSE",
     "plugin.js",
     "src/event-calendar.mjs",
+    "src/route-graph.mjs",
     "src/scalabilitas.mjs"
   ],
   "capabilities": [
+    {
+      "id": "route-graph.RouteGraph",
+      "module": "src/route-graph.mjs",
+      "symbol": "RouteGraph",
+      "kind": "coordination",
+      "dependencies": ["src/event-calendar.mjs"]
+    },
     {
       "id": "event-calendar.EventCalendar",
       "module": "src/event-calendar.mjs",
@@ -97,6 +106,7 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/route-graph.mjs":()=>import("./src/route-graph.mjs"),
   "src/event-calendar.mjs":()=>import("./src/event-calendar.mjs"),
   "src/scalabilitas.mjs":()=>import("./src/scalabilitas.mjs")
 });
