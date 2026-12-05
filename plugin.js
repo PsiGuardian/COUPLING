@@ -34,6 +34,9 @@ export const manifest=deepFreeze({
     "src/representation-feed.mjs",
     "src/route-graph.mjs",
     "src/rolling-terrain-transaction.mjs",
+    "src/checkpoint-value.mjs",
+    "src/sparse-records.mjs",
+    "src/indexed-checkpoint.mjs",
     "src/sparse-checkpoint.mjs",
     "src/scalabilitas.mjs",
     "src/temporis.mjs",
@@ -48,14 +51,20 @@ export const manifest=deepFreeze({
     "src/route-graph.mjs",
     "src/persistentia.mjs",
     "src/rolling-terrain-transaction.mjs",
+    "src/checkpoint-value.mjs",
+    "src/sparse-records.mjs",
+    "src/indexed-checkpoint.mjs",
     "src/sparse-checkpoint.mjs",
     "src/scalabilitas.mjs"
   ],
   "capabilities": [
     {"id":"transactio.initializeRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"initializeRollingTerrain","kind":"coordination","dependencies":[]},
     {"id":"transactio.commitRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"commitRollingTerrain","kind":"coordination","dependencies":[]},
+    {"id":"transactio.commitIndexedRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"commitIndexedRollingTerrain","kind":"coordination","dependencies":[]},
+    {"id":"transactio.initializeIndexedRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"initializeIndexedRollingTerrain","kind":"coordination","dependencies":[]},
     {"id":"transactio.commitRollingTerrainBatch","module":"src/rolling-terrain-transaction.mjs","symbol":"commitRollingTerrainBatch","kind":"coordination","dependencies":[]},
-    {"id":"persistentia.SparseCheckpointStore","module":"src/sparse-checkpoint.mjs","symbol":"SparseCheckpointStore","kind":"coordination","dependencies":["src/persistentia.mjs"]},
+    {"id":"persistentia.SparseCheckpointStore","module":"src/sparse-checkpoint.mjs","symbol":"SparseCheckpointStore","kind":"coordination","dependencies":["src/sparse-records.mjs","src/checkpoint-value.mjs"]},
+    {"id":"persistentia.IndexedCheckpointStore","module":"src/indexed-checkpoint.mjs","symbol":"IndexedCheckpointStore","kind":"coordination","dependencies":["src/sparse-records.mjs","src/checkpoint-value.mjs"]},
     {
       "id": "route-graph.RouteGraph",
       "module": "src/route-graph.mjs",
@@ -116,6 +125,7 @@ export const manifest=deepFreeze({
 });
 const loaders=Object.freeze({
   "src/rolling-terrain-transaction.mjs":()=>import("./src/rolling-terrain-transaction.mjs"),
+  "src/indexed-checkpoint.mjs":()=>import("./src/indexed-checkpoint.mjs"),
   "src/sparse-checkpoint.mjs":()=>import("./src/sparse-checkpoint.mjs"),
   "src/route-graph.mjs":()=>import("./src/route-graph.mjs"),
   "src/event-calendar.mjs":()=>import("./src/event-calendar.mjs"),

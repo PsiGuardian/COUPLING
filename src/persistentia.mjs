@@ -4,16 +4,8 @@ const check=b=>{if(!b)throw Error('PERSISTENTIA invalid checkpoint');};
 const id=x=>typeof x==='string'&&/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,95}$/.test(x);
 const nat=x=>Number.isSafeInteger(x)&&x>=0;
 const semver=x=>typeof x==='string'&&/^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$/.test(x);
-const maxBytes=64*1024*1024;
-function json(x,depth=0,seen=new Set()){
- check(depth<=128);
- if(x===null||typeof x==='boolean'||typeof x==='string'||typeof x==='number'&&Number.isFinite(x))return;
- check(x&&typeof x==='object'&&!seen.has(x));seen.add(x);
- if(Array.isArray(x)){check(Object.keys(x).length===x.length);for(let i=0;i<x.length;i++){check(Object.hasOwn(x,i));json(x[i],depth+1,seen);}}
- else{check([Object.prototype,null].includes(Object.getPrototypeOf(x)));for(const k of Object.keys(x))json(x[k],depth+1,seen);}
- seen.delete(x);
-}
-export function encodeCheckpointValue(x){json(x);const s=JSON.stringify(x);check(Buffer.byteLength(s)<=maxBytes);return s;}
+import {encodeCheckpointValue} from './checkpoint-value.mjs';
+export {encodeCheckpointValue};
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex');
 const copy=x=>JSON.parse(encodeCheckpointValue(x));
 function specs(ports){
