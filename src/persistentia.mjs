@@ -13,9 +13,9 @@ function json(x,depth=0,seen=new Set()){
  else{check([Object.prototype,null].includes(Object.getPrototypeOf(x)));for(const k of Object.keys(x))json(x[k],depth+1,seen);}
  seen.delete(x);
 }
-function encode(x){json(x);const s=JSON.stringify(x);check(Buffer.byteLength(s)<=maxBytes);return s;}
+export function encodeCheckpointValue(x){json(x);const s=JSON.stringify(x);check(Buffer.byteLength(s)<=maxBytes);return s;}
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex');
-const copy=x=>JSON.parse(encode(x));
+const copy=x=>JSON.parse(encodeCheckpointValue(x));
 function specs(ports){
  check(Array.isArray(ports)&&ports.length>0&&ports.length<=256);
  const rows=Array.from(ports,p=>{check(id(p?.id)&&semver(p.version)&&typeof p.capture==='function'&&typeof p.restore==='function'&&typeof p.validate==='function');return p;});
@@ -27,12 +27,12 @@ export function captureBundle({scope,ports,readBarrier}){
  const rows=specs(ports),before=readBarrier();check(nat(before));
  const components=rows.map(p=>{const state=copy(p.capture());check(p.validate(state,before)===true);return {id:p.id,version:p.version,state};});
  check(readBarrier()===before);
- const payload={schema:1,scope,barrier:before,components};return {payload,sha256:digest(encode(payload))};
+ const payload={schema:1,scope,barrier:before,components};return {payload,sha256:digest(encodeCheckpointValue(payload))};
 }
 export function verifyBundle(bundle,{scope,ports}){
  check(id(scope)&&bundle&&typeof bundle.sha256==='string'&&/^[0-9a-f]{64}$/.test(bundle.sha256));
  const payload=copy(bundle.payload),rows=specs(ports);
- check(digest(encode(payload))===bundle.sha256&&payload.schema===1&&payload.scope===scope&&nat(payload.barrier)&&Array.isArray(payload.components)&&payload.components.length===rows.length);
+ check(digest(encodeCheckpointValue(payload))===bundle.sha256&&payload.schema===1&&payload.scope===scope&&nat(payload.barrier)&&Array.isArray(payload.components)&&payload.components.length===rows.length);
  for(let i=0;i<rows.length;i++){const p=rows[i],c=payload.components[i];check(c?.id===p.id&&c.version===p.version&&p.validate(c.state,payload.barrier)===true);}
  return payload;
 }
@@ -68,7 +68,7 @@ export function migrateBundle(bundle,{from,to,migrations}){
  });
  check(table.size===0);
  const payload={schema:1,scope:old.scope,barrier:old.barrier,components};
- const migrated={payload,sha256:digest(encode(payload))};verifyBundle(migrated,to);return migrated;
+ const migrated={payload,sha256:digest(encodeCheckpointValue(payload))};verifyBundle(migrated,to);return migrated;
 }
 // Archive migration writes a separate destination. Never overwrite the source checkpoint.
 export function saveMigratedBundle(store,bundle,options){
@@ -89,7 +89,7 @@ export class CheckpointCoordinator{
   const components=[];
   for(const p of rows){const state=copy(await p.capture());check(p.validate(state,before)===true);components.push({id:p.id,version:p.version,state});}
   check(readBarrier()===before);
-  const payload={schema:1,scope,barrier:before,components};return {payload,sha256:digest(encode(payload))};
+  const payload={schema:1,scope,barrier:before,components};return {payload,sha256:digest(encodeCheckpointValue(payload))};
  }
  capture(){return this.#serial(()=>this.#capture());}
  save(store){return this.#serial(async()=>{const bundle=await this.#capture();try{return saveBundle(store,bundle,this.#options);}catch(e){this.#failed=true;throw e;}});}

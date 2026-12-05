@@ -33,6 +33,8 @@ export const manifest=deepFreeze({
     "src/physical-observation.mjs",
     "src/representation-feed.mjs",
     "src/route-graph.mjs",
+    "src/rolling-terrain-transaction.mjs",
+    "src/sparse-checkpoint.mjs",
     "src/scalabilitas.mjs",
     "src/temporis.mjs",
     "src/transactio.mjs",
@@ -44,9 +46,15 @@ export const manifest=deepFreeze({
     "plugin.js",
     "src/event-calendar.mjs",
     "src/route-graph.mjs",
+    "src/persistentia.mjs",
+    "src/rolling-terrain-transaction.mjs",
+    "src/sparse-checkpoint.mjs",
     "src/scalabilitas.mjs"
   ],
   "capabilities": [
+    {"id":"transactio.initializeRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"initializeRollingTerrain","kind":"coordination","dependencies":[]},
+    {"id":"transactio.commitRollingTerrain","module":"src/rolling-terrain-transaction.mjs","symbol":"commitRollingTerrain","kind":"coordination","dependencies":[]},
+    {"id":"persistentia.SparseCheckpointStore","module":"src/sparse-checkpoint.mjs","symbol":"SparseCheckpointStore","kind":"coordination","dependencies":["src/persistentia.mjs"]},
     {
       "id": "route-graph.RouteGraph",
       "module": "src/route-graph.mjs",
@@ -106,6 +114,8 @@ export const manifest=deepFreeze({
   ]
 });
 const loaders=Object.freeze({
+  "src/rolling-terrain-transaction.mjs":()=>import("./src/rolling-terrain-transaction.mjs"),
+  "src/sparse-checkpoint.mjs":()=>import("./src/sparse-checkpoint.mjs"),
   "src/route-graph.mjs":()=>import("./src/route-graph.mjs"),
   "src/event-calendar.mjs":()=>import("./src/event-calendar.mjs"),
   "src/scalabilitas.mjs":()=>import("./src/scalabilitas.mjs")
